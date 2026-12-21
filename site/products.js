@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "Dior",
     "name": "Sauvage",
     "category": "men",
-    "volume": "10 мл",
-    "price": 1259,
+    "volume": "20 мл",
+    "price": 2518,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/sauvage.webp",
@@ -30,6 +30,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "10 мл (отливант)",
         "price": 1259
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 2518
       }
     ]
   },
