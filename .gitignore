@@ -1,0 +1,6 @@
+products.json
+_tmp_*
+*.tmp
+__pycache__/
+*.py[cod]
+.env
