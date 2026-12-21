@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 from collections import deque
 import json
+import subprocess
 import math
 import os
 import re
@@ -77,12 +78,42 @@ VALID_MOODS = {"fresh", "romantic", "evening", "floral", "woody", "amber", "dail
 PLACEHOLDER_TOP_NOTE = "Уточняйте у консьержа"
 
 DEFAULT_BRAND = "MORENO Selection"
-
 BOT_DIR = Path(__file__).resolve().parent
 SITE_DIR = BOT_DIR.parent / "site"
+BASE_DIR = SITE_DIR
 PRODUCTS_JS_PATH = SITE_DIR / "products.js"
 PRODUCTS_JSON_PATH = BOT_DIR / "products.json"
 IMAGES_DIR = SITE_DIR / "images"
+REPO_DIR = BOT_DIR.parent
+
+
+def publish_to_site(commit_msg: str = "bot: update catalog") -> tuple[bool, str]:
+    def run_git(*args):
+        return subprocess.run(
+            ["git", *args],
+            cwd=str(REPO_DIR),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+        )
+
+    run_git("add", "site/")
+    if run_git("diff", "--cached", "--quiet").returncode == 0:
+        return True, "Изменений в site/ нет."
+
+    commit = run_git("commit", "-m", commit_msg)
+    if commit.returncode != 0:
+        return False, f"Ошибка git commit: {commit.stderr.strip()}"
+
+    push = run_git("push", "origin", "main")
+    if push.returncode != 0:
+        run_git("pull", "--rebase", "origin", "main")
+        push = run_git("push", "origin", "main")
+        if push.returncode != 0:
+            return False, f"Ошибка git push: {push.stderr.strip()}"
+
+    return True, "Отправлено на GitHub — сайт обновится через ~25 сек."
 
 TRANSLIT_MAP = {
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e",
@@ -698,8 +729,8 @@ def save_products(products: list) -> None:
             "// Автоматически обновляется скриптом add_perfume.py\n"
             f"window.MORENO_PRODUCTS = {public_json};\n",
         )
-
-
+        ok, publish_msg = publish_to_site("bot: update catalog")
+        print(publish_msg)
 def _variant_sort_key(variant: dict) -> tuple[int, float]:
     """Сортировка вариантов: сначала отливанты (по мл), потом полноразмерники (по мл)."""
     label = str(variant.get("label", "")).lower()
