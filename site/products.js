@@ -6,7 +6,7 @@ window.MORENO_PRODUCTS = [
     "name": "Sauvage",
     "category": "men",
     "volume": "100 мл",
-    "price": 16481,
+    "price": 16600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/sauvage.webp",
@@ -29,23 +29,23 @@ window.MORENO_PRODUCTS = [
     "variants": [
       {
         "label": "10 мл (отливант)",
-        "price": 1259
+        "price": 1300
       },
       {
         "label": "20 мл (отливант)",
-        "price": 2518
+        "price": 2600
       },
       {
         "label": "30 мл (отливант)",
-        "price": 3605
+        "price": 3700
       },
       {
         "label": "60 мл",
-        "price": 14126
+        "price": 14200
       },
       {
         "label": "100 мл",
-        "price": 16481
+        "price": 16600
       }
     ]
   },
@@ -55,7 +55,7 @@ window.MORENO_PRODUCTS = [
     "name": "Baccarat Rouge 540",
     "category": "unisex",
     "volume": "10 мл",
-    "price": 2289,
+    "price": 2300,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/baccarat-rouge-540-10ml.webp",
@@ -78,7 +78,7 @@ window.MORENO_PRODUCTS = [
     "variants": [
       {
         "label": "10 мл (отливант)",
-        "price": 2289
+        "price": 2300
       }
     ]
   }
