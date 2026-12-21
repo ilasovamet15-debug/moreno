@@ -1,6 +1,39 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "sauvage",
+    "brand": "Dior",
+    "name": "Sauvage",
+    "category": "men",
+    "volume": "10 мл",
+    "price": 1259,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/sauvage.webp",
+    "color": "#364C64",
+    "colorLight": "#68788A",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "Яркий свежий шлейф",
+    "mood": [
+      "fresh",
+      "bold",
+      "daily"
+    ],
+    "description": "Свежая композиция, вдохновленная открытыми пространствами под синим небом пустыни. Сочетание благородных древесных нот и искрящихся цитрусовых аккордов создает мужественный и дерзкий образ.",
+    "notes": {
+      "top": "Калабрийский бергамот, перец",
+      "heart": "Перуанский перец, лаванда, пачули, ветивер, герань, элеми",
+      "base": "Амброксан, кедр, лабданум"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1259
+      }
+    ]
+  },
+  {
     "id": "baccarat-rouge-540-10ml",
     "brand": "MFK",
     "name": "Baccarat Rouge 540",
