@@ -1,10 +1,12 @@
-name: Deploy MORENO PARFUM to Cloudflare Pages
+name: Deploy MORENO PARFUM to Cloudflare Worker
 
 on:
   push:
     branches: [main]
     paths:
       - 'site/**'
+      - 'wrangler.jsonc'
+      - '.github/workflows/deploy.yml'
 
 jobs:
   deploy:
@@ -14,9 +16,10 @@ jobs:
       deployments: write
     steps:
       - uses: actions/checkout@v4
-      - name: Deploy to Cloudflare Pages
+
+      - name: Deploy to Cloudflare Worker
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy site --project-name=moreno-parfum --branch=main
+          command: deploy
