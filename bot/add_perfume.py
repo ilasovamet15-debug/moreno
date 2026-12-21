@@ -78,10 +78,11 @@ PLACEHOLDER_TOP_NOTE = "Уточняйте у консьержа"
 
 DEFAULT_BRAND = "MORENO Selection"
 
-BASE_DIR = Path(__file__).resolve().parent
-PRODUCTS_JS_PATH = BASE_DIR / "products.js"
-PRODUCTS_JSON_PATH = BASE_DIR / "products.json"
-IMAGES_DIR = BASE_DIR / "images"
+BOT_DIR = Path(__file__).resolve().parent
+SITE_DIR = BOT_DIR.parent / "site"
+PRODUCTS_JS_PATH = SITE_DIR / "products.js"
+PRODUCTS_JSON_PATH = BOT_DIR / "products.json"
+IMAGES_DIR = SITE_DIR / "images"
 
 TRANSLIT_MAP = {
     "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e",
