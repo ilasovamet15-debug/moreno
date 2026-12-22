@@ -1,6 +1,63 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "side-effect-edp",
+    "brand": "INITIO",
+    "name": "Side Effect EDP",
+    "category": "unisex",
+    "volume": "90 мл",
+    "price": 19200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "",
+    "color": "#582338",
+    "colorLight": "#8F3958",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "cozy",
+      "bold"
+    ],
+    "description": "Гипнотический и чувственный аромат, сочетающий ноты табака, ванили и рома. Создает соблазнительный и обволакивающий образ для прохладной погоды.",
+    "notes": {
+      "top": "Корица, Ром",
+      "heart": "Табак, Древесные ноты",
+      "base": "Ваниль, Гедион"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3500
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4600
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6300
+      },
+      {
+        "label": "50 мл (отливант)",
+        "price": 14400
+      },
+      {
+        "label": "90 мл",
+        "price": 19200
+      }
+    ]
+  },
+  {
     "id": "stronger-with-you-absolutely-parfum",
     "brand": "Giorgio Armani",
     "name": "Stronger With You Absolutely Parfum",
