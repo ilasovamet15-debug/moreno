@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "stronger-with-you-intensely-men-edp",
+    "brand": "Armani",
+    "name": "Stronger With You Intensely men EDP",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 9200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/stronger-with-you-intensely-men-edp.webp",
+    "color": "#BC5823",
+    "colorLight": "#CC815A",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "сильный, шлейфовый",
+    "mood": [
+      "evening",
+      "cozy",
+      "bold"
+    ],
+    "description": "Интенсивный и чувственный восточно-фужерный аромат для мужчин, вдохновленный силой абсолютной любви. Сочетает в себе гурманские аккорды ванили, пряных нот и теплого амбрового дерева.",
+    "notes": {
+      "top": "Розовый перец, можжевельник, фиалка",
+      "heart": "Корица, лаванда, шалфей, ирис",
+      "base": "Ваниль, амбра, бобы тонка, замша"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1000
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 1600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "100 мл",
+        "price": 9200
+      }
+    ]
+  },
+  {
     "id": "stronger-with-you-powerfully",
     "brand": "GIORGIO ARMANI",
     "name": "STRONGER WITH YOU POWERFULLY",
