@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "narcotic-delight-edp",
+    "brand": "Initio",
+    "name": "Narcotic Delight EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 34400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/narcotic-delight-edp.webp",
+    "color": "#463948",
+    "colorLight": "#746A75",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "amber"
+    ],
+    "description": "Пленительный и соблазнительный аромат, объединяющий ноты вишни, табака и ванили. Создает атмосферу чувственности, смелости и роскоши.",
+    "notes": {
+      "top": "Вишня, Черный перец, Розовый перец",
+      "heart": "Цветок апельсина, Коньяк",
+      "base": "Табак, Ваниль"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 4700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 6900
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 13500
+      },
+      {
+        "label": "50 мл",
+        "price": 25200
+      },
+      {
+        "label": "100 мл",
+        "price": 34400
+      }
+    ]
+  },
+  {
     "id": "stronger-with-you-absolutely-parfum",
     "brand": "Giorgio Armani",
     "name": "Stronger With You Absolutely Parfum",
