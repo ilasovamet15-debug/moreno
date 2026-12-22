@@ -1,6 +1,62 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "aventus",
+    "brand": "Creed",
+    "name": "Aventus",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 37800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/aventus.webp",
+    "color": "#646464",
+    "colorLight": "#8A8A8A",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Aventus в стеклянном атомайзере 5 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 5400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 8900
+      },
+      {
+        "label": "30 мл",
+        "price": 10600
+      },
+      {
+        "label": "50 мл",
+        "price": 31800
+      },
+      {
+        "label": "100 мл",
+        "price": 37800
+      }
+    ]
+  },
+  {
     "id": "sauvage",
     "brand": "Dior",
     "name": "Sauvage",
