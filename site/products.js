@@ -1,6 +1,63 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "iris-debonair-edp",
+    "brand": "Creed",
+    "name": "iris Debonair EDP",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 39600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/iris-debonair-edp.webp",
+    "color": "#8284AA",
+    "colorLight": "#A1A2BF",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "floral",
+      "cozy",
+      "evening"
+    ],
+    "description": "Изысканный и элегантный аромат, в центре которого звучит благородный ирис. Композиция сочетает в себе пудровые, древесные и утонченные цветочные аккорды.",
+    "notes": {
+      "top": "Бергамот, фиалковый лист",
+      "heart": "Ирис, тосканский ирис, жасмин",
+      "base": "Кедр, мускус, амбретта"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 4000
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 7500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 10100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 13500
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 21100
+      },
+      {
+        "label": "50 мл",
+        "price": 30000
+      },
+      {
+        "label": "100 мл",
+        "price": 39600
+      }
+    ]
+  },
+  {
     "id": "aventus",
     "brand": "Creed",
     "name": "Aventus",
