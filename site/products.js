@@ -4,7 +4,7 @@ window.MORENO_PRODUCTS = [
     "id": "stronger-with-you-absolutely-parfum",
     "brand": "Giorgio Armani",
     "name": "Stronger With You Absolutely Parfum",
-    "category": "unisex",
+    "category": "men",
     "volume": "100 мл",
     "price": 10000,
     "stock": "ok",
