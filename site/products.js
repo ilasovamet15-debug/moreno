@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "rehab-edp",
+    "brand": "INITIO",
+    "name": "REHAB EDP",
+    "category": "unisex",
+    "volume": "90 мл",
+    "price": 19200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/rehab-edp.webp",
+    "color": "#CAC3B1",
+    "colorLight": "#D7D2C4",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "cozy",
+      "daily",
+      "woody"
+    ],
+    "description": "Изысканный древесно-фужерный аромат, который сочетает в себе свежесть лаванды и бергамота с глубокими и теплыми нотами пачули, кедра и ванили. Композиция создана для тех, кто ценит гармонию и элегантность в парфюмерии.",
+    "notes": {
+      "top": "бергамот, лаванда",
+      "heart": "кедр, ветивер, пачули",
+      "base": "мускус, сандал, ваниль"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1600
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3900
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4800
+      },
+      {
+        "label": "30 мл",
+        "price": 7400
+      },
+      {
+        "label": "90 мл",
+        "price": 19200
+      }
+    ]
+  },
+  {
     "id": "narcotic-delight-edp",
     "brand": "Initio",
     "name": "Narcotic Delight EDP",
