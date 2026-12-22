@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "stronger-with-you-powerfully",
+    "brand": "GIORGIO ARMANI",
+    "name": "STRONGER WITH YOU POWERFULLY",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 13200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/stronger-with-you-powerfully.webp",
+    "color": "#91352B",
+    "colorLight": "#AC6760",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "cozy"
+    ],
+    "description": "Интенсивный и притягательный мужской аромат, подчеркивающий силу характера и страсть. Сочетает в себе теплые пряные и глубокие древесные аккорды.",
+    "notes": {
+      "top": "кардамон, розовый перец",
+      "heart": "лаванда, шалфей",
+      "base": "ваниль, кедр, амбра"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 1900
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "30 мл",
+        "price": 5000
+      },
+      {
+        "label": "50 мл",
+        "price": 11800
+      },
+      {
+        "label": "100 мл",
+        "price": 13200
+      }
+    ]
+  },
+  {
     "id": "iris-debonair-edp",
     "brand": "Creed",
     "name": "iris Debonair EDP",
