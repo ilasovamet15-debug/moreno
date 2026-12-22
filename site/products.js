@@ -52,6 +52,14 @@ window.MORENO_PRODUCTS = [
         "price": 14400
       },
       {
+        "label": "30 мл",
+        "price": 6600
+      },
+      {
+        "label": "50 мл",
+        "price": 14800
+      },
+      {
         "label": "90 мл",
         "price": 19200
       }
