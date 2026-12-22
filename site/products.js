@@ -1,6 +1,58 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "stronger-with-you-absolutely-parfum",
+    "brand": "Giorgio Armani",
+    "name": "Stronger With You Absolutely Parfum",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 10000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/stronger-with-you-absolutely-parfum.webp",
+    "color": "#C75634",
+    "colorLight": "#D58066",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный полноразмерный флакон Stronger With You Absolutely Parfum (50 мл). Проверка батч-кода перед отправкой.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1200
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "30 мл",
+        "price": 5000
+      },
+      {
+        "label": "50 мл",
+        "price": 9400
+      },
+      {
+        "label": "100 мл",
+        "price": 10000
+      }
+    ]
+  },
+  {
     "id": "stronger-with-you-intensely-men-edp",
     "brand": "Armani",
     "name": "Stronger With You Intensely men EDP",
