@@ -1,29 +1,26 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Telegram-бот для загрузки товаров на сайт MORENO PARFUM.
-- Поддерживает секционный формат ("отливант" / "полноразмер", ниже "объём - цена").
-- При добавлении нового парфюма автоматически запрашивает через Gemini API пирамиду нот,
-  описание, стойкость, шлейф и теги для Сомелье.
-- Команды: /list, /del, /delvar, /fixbg, /fillai, /testai, /id.
+Telegram-бот для загрузки и управления товарами MORENO PARFUM.
+- Чтение ключей из .env (BOT_TOKEN, GEMINI_API_KEY, GEMINI_PROXY).
+- Автоопределение отливант/полноразмер (ddgs + Gemini с контекстом соседних позиций).
+- Расширенное меню /edit: тип объёма, статус наличия (В наличии / Мало / Нет), категория (муж/жен/унисекс).
+- Ручная смена цены: /price <id> <объём> <цена>.
+- Уведомления об ошибках git push и Gemini API прямо в чат админа.
 """
 
 from __future__ import annotations
 
 import html as html_lib
+import os
 import re
 from pathlib import Path
 import telebot
+from telebot import types
 
 import add_perfume as ap
 
-# ==============================================================================
-# НАСТРОЙКИ БОТА
-# ==============================================================================
-import os
 BOT_TOKEN = os.environ.get("BOT_TOKEN", "").strip()
-
-# Укажите ваш цифровой Telegram ID (например: [123456789]), чтобы только вы управляли сайтом.
 ADMIN_IDS: list[int] = [5264949549]
 
 bot = telebot.TeleBot(BOT_TOKEN)
@@ -45,30 +42,31 @@ CATEGORY_MAP = {
     "unisex": "unisex", "унисекс": "unisex", "у": "unisex",
     "sets": "sets", "набор": "sets", "наборы": "sets",
 }
-
+CATEGORY_RU = {"men": "Мужской", "women": "Женский", "unisex": "Унисекс", "sets": "Набор", "decants": "Отливанты"}
 VOL_UNIT_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(?:мл|ml)\b", re.IGNORECASE)
 
 
 def esc(text: object) -> str:
-    """Безопасное экранирование текста для Telegram parse_mode='HTML'."""
     return html_lib.escape(str(text if text is not None else ""), quote=False)
 
 
-def is_admin(message) -> bool:
+def fmt_rub(val: float | int) -> str:
+    return f"{int(round(val)):,}".replace(",", " ")
+
+
+def is_admin(obj) -> bool:
     if not ADMIN_IDS:
         return True
-    user = getattr(message, "from_user", None)
+    user = getattr(obj, "from_user", None)
     return bool(user and user.id in ADMIN_IDS)
 
 
 def _normalize_header(line: str) -> str:
-    return re.sub(r"^[\s\-–—•*:.,]+|[\s\-–—•*:.,]+$", "", line.strip().lower())
+    return re.sub(r"^[\s\-–—•\*:.,]+|[\s\-–—•\*:.,]+$", "", line.strip().lower())
 
 
 def _parse_section_header(line: str) -> bool | None:
     cleaned = _normalize_header(line)
-    if not cleaned:
-        return None
     if cleaned in DECANT_HEADERS:
         return True
     if cleaned in FULLSIZE_HEADERS:
@@ -95,140 +93,122 @@ def _parse_variant_line(line: str) -> tuple[str, float, bool | None] | None:
     m_vol = VOL_UNIT_RE.search(line)
     if not m_vol:
         return None
-
-    vol_num = m_vol.group(1).replace(",", ".")
-    volume_raw = f"{vol_num} мл"
-
+    volume_raw = f"{m_vol.group(1).replace(',', '.')} мл"
     rest = (line[:m_vol.start()] + " " + line[m_vol.end():]).strip()
     inline_type = _extract_inline_type(rest)
-
     cleaned = re.sub(
         r"(?:не\s*отливант|полноразмер\w*|\bполн\b|флакон\w*|\bфл\b|full[\s-]?size|\bfull\b|"
-        r"отливант\w*|отлив\b|\bотл\b|атомайзер\w*|пробник\w*|decant\w*|sample\w*|"
-        r"руб\.?|р\.?|₽|\(|\))",
-        " ",
-        rest,
-        flags=re.IGNORECASE,
+        r"отливант\w*|отлив\b|\bотл\b|атомайзер\w*|пробник\w*|decant\w*|sample\w*|руб\.?|р\.?|₽|\(|\))",
+        " ", rest, flags=re.IGNORECASE,
     )
     cleaned = re.sub(r"[\-–—:=]+", " ", cleaned).strip()
-
     m_price = re.search(r"\d+(?:\s+\d{3})*(?:[.,]\d+)?", cleaned)
     if not m_price:
         return None
-
-    price_str = m_price.group(0).replace(" ", "").replace(",", ".")
-    base_price = float(price_str)
-    if base_price <= 0:
-        return None
-
-    return volume_raw, base_price, inline_type
+    base_price = float(m_price.group(0).replace(" ", "").replace(",", "."))
+    return (volume_raw, base_price, inline_type) if base_price > 0 else None
 
 
 def parse_message_payload(text: str) -> dict:
     lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
     if len(lines) < 2:
-        raise ValueError(
-            "Слишком короткое сообщение. Пример:\n"
-            "Sauvage\n"
-            "отливант\n"
-            "10 мл - 1100\n"
-            "20 мл - 2200\n"
-            "полноразмер\n"
-            "60 мл - 12000\n"
-            "100 мл - 14000\n"
-            "Dior\n"
-            "муж"
-        )
-
+        raise ValueError("Слишком короткое сообщение. Пример:\nSauvage\n10 мл - 1100\n100 мл - 14000\nDior\nмуж")
     name: str | None = None
     brand = ap.DEFAULT_BRAND
     category = ""
     current_section: bool | None = None
-    variants: list[tuple[str, float, bool]] = []
+    variants: list[tuple[str, float, bool | None]] = []
     other_lines: list[str] = []
-    untyped_lines: list[str] = []
 
     for line in lines:
         sec = _parse_section_header(line)
         if sec is not None:
             current_section = sec
             continue
-
         low_clean = _normalize_header(line)
         if low_clean in CATEGORY_MAP:
             category = CATEGORY_MAP[low_clean]
             continue
-
         parsed_var = _parse_variant_line(line)
         if parsed_var is not None:
             vol_raw, base_price, inline_type = parsed_var
-            resolved_type = inline_type if inline_type is not None else current_section
-            if resolved_type is None:
-                untyped_lines.append(line)
-            else:
-                variants.append((vol_raw, base_price, resolved_type))
+            variants.append((vol_raw, base_price, inline_type if inline_type is not None else current_section))
             continue
-
         if name is None:
             name = line
         else:
             other_lines.append(line)
 
     if not name:
-        raise ValueError("Не указано название парфюма (например, Sauvage).")
-
-    if untyped_lines:
-        bad = "\n".join(f"• {x}" for x in untyped_lines)
-        raise ValueError(
-            "Не указан тип (отливант или полноразмер) перед строками:\n"
-            f"{bad}\n\n"
-            "Напишите сначала строку «отливант» или «полноразмер», а ниже объёмы и цены."
-        )
-
+        raise ValueError("Не указано название парфюма.")
     if not variants:
         raise ValueError("Не найдено ни одной строки формата «объём - цена».")
-
     if other_lines:
         brand = other_lines[0]
+    return {"name": name, "brand": brand, "category": category, "variants": variants}
 
-    return {
-        "name": name,
-        "brand": brand,
-        "category": category,
-        "variants": variants,
-    }
+
+def _build_edit_keyboard(product: dict) -> types.InlineKeyboardMarkup:
+    kb = types.InlineKeyboardMarkup(row_width=3)
+    p_hash = ap.product_id_hash(product.get("id", ""))
+    for idx, v in enumerate(product.get("variants") or []):
+        is_dec = ap._variant_is_decant(v)
+        vol = ap._clean_volume_from_label(v.get("label", ""))
+        btn_text = f"🔄 {vol}: Отливант → Полноразмер" if is_dec else f"🔄 {vol}: Полноразмер → Отливант"
+        kb.row(types.InlineKeyboardButton(text=btn_text, callback_data=f"tv:{p_hash}:{idx}"))
+
+    cur_stock = product.get("stock", "ok")
+    stock_label = ap.STOCK_STATES.get(cur_stock, "В наличии")
+    kb.row(types.InlineKeyboardButton(text=f"📍 Наличие: {stock_label} (сменить)", callback_data=f"st:{p_hash}"))
+    kb.row(
+        types.InlineKeyboardButton(text="Муж" + (" ✓" if product.get("category") == "men" else ""), callback_data=f"ct:{p_hash}:men"),
+        types.InlineKeyboardButton(text="Жен" + (" ✓" if product.get("category") == "women" else ""), callback_data=f"ct:{p_hash}:women"),
+        types.InlineKeyboardButton(text="Унисекс" + (" ✓" if product.get("category") == "unisex" else ""), callback_data=f"ct:{p_hash}:unisex"),
+    )
+    return kb
+
+
+def _format_card_edit_text(product: dict, note: str = "") -> str:
+    all_vars = "\n".join(f" • {esc(v['label'])} — <b>{fmt_rub(v['price'])} ₽</b>" for v in product.get("variants", []))
+    cat_ru = CATEGORY_RU.get(product.get("category", ""), product.get("category", ""))
+    stock_ru = product.get("stockText") or ap.STOCK_STATES.get(product.get("stock", "ok"), "В наличии")
+    note_block = f"{note}\n\n" if note else ""
+    return (
+        f"{note_block}"
+        f"📦 <b>{esc(product.get('name'))}</b> ({esc(product.get('brand'))})\n"
+        f"• Категория: {esc(cat_ru)} | Статус: <b>{esc(stock_ru)}</b>\n"
+        f"• Объёмы на сайте:\n{all_vars}\n\n"
+        f"ID: <code>{esc(product.get('id'))}</code>\n"
+        f"<i>Кнопки ниже меняют тип объёма, наличие и категорию. Цена вручную:</i> <code>/price {esc(product.get('id'))} 100 16500</code>"
+    )
+
+
+def _publish_status_line(ok: bool, msg: str) -> str:
+    return f"🚀 {esc(msg)}" if ok else f"⚠️ <b>Сбой публикации:</b> {esc(msg)}"
 
 
 @bot.message_handler(commands=["start", "help"])
 def cmd_start(message):
     if not is_admin(message):
-        bot.reply_to(message, "⛔ У вас нет доступа к этому боту.")
+        bot.reply_to(message, "⛔ У вас нет доступа.")
         return
-
-    ai_status = "✅ подключён" if ap.has_gemini_key() else "⚠️ ключ не вставлен в add_perfume.py"
+    ai_status = "✅ подключён" if ap.has_gemini_key() else "⚠️ ключ не задан"
     bot.reply_to(
         message,
-        "✨ <b>MORENO PARFUM — Загрузчик товаров</b>\n"
-        f"🤖 ИИ (Gemini): {ai_status}\n\n"
-        "<b>Отправьте фото парфюма с подписью:</b>\n\n"
-        "<code>Sauvage\n"
-        "отливант\n"
-        "10 мл - 1100\n"
-        "20 мл - 2200\n"
-        "полноразмер\n"
-        "60 мл - 12000\n"
-        "100 мл - 14000\n"
-        "Dior\n"
-        "муж</code>\n\n"
-        "• ИИ сам найдёт в сети пирамиду нот, описание, стойкость, шлейф и теги для Сомелье.\n\n"
+        "✨ <b>MORENO PARFUM — Загрузчик</b>\n"
+        f"🤖 Gemini: {ai_status}\n"
+        f"💰 Округление вверх: отливанты до <b>{ap.ROUND_TO_DECANT} ₽</b>, полноразмеры до <b>{ap.ROUND_TO_FULLSIZE} ₽</b>\n\n"
         "<b>Команды:</b>\n"
         "/list — список товаров\n"
-        "/fillai — заполнить ноты через ИИ у всех старых товаров\n"
-        "/testai — проверить работу ключа Gemini API\n"
-        "/fixbg — перевести все фото в .webp и убрать фон\n"
+        "/edit <code>id</code> — тип объёма, наличие, категория\n"
+        "/price <code>id</code> <code>100</code> <code>16500</code> — цена вручную\n"
+        "/recalc — пересчитать все цены с бэкапом\n"
+        "/fillai — заполнить ноты через ИИ\n"
+        "/testai — проверить Gemini API\n"
+        "/fixbg — фото в .webp без фона\n"
         "/del <code>id</code> — удалить карточку\n"
-        "/delvar <code>id</code> <code>10 мл</code> — удалить один объём\n"
-        "/id — узнать ваш Telegram ID",
+        "/delvar <code>id</code> <code>10 мл</code> — удалить объём\n"
+        "/id — ваш Telegram ID",
         parse_mode="HTML",
     )
 
@@ -244,8 +224,63 @@ def cmd_testai(message):
         return
     bot.reply_to(message, "⏳ Проверяю Gemini API...")
     ok, msg = ap.test_gemini_connection()
-    prefix = "✅ " if ok else "❌ "
-    bot.send_message(message.chat.id, prefix + esc(msg), parse_mode="HTML")
+    bot.send_message(message.chat.id, ("✅ " if ok else "❌ ") + esc(msg), parse_mode="HTML")
+
+
+@bot.message_handler(commands=["recalc"])
+def cmd_recalc(message):
+    if not is_admin(message):
+        return
+    bot.reply_to(message, "⏳ Создаю бэкап и пересчитываю цены...")
+    cards, variants, pub_ok, pub_msg = ap.recalculate_all_prices(auto_publish=True)
+    if variants == 0:
+        bot.send_message(message.chat.id, "✅ Все цены уже актуальны.")
+    else:
+        bot.send_message(
+            message.chat.id,
+            f"✅ Пересчитано карточек: <b>{cards}</b> (объёмов: <b>{variants}</b>).\n{_publish_status_line(pub_ok, pub_msg)}",
+            parse_mode="HTML",
+        )
+
+
+@bot.message_handler(commands=["price"])
+def cmd_price(message):
+    if not is_admin(message):
+        return
+    parts = message.text.split(maxsplit=3)
+    if len(parts) < 4:
+        bot.reply_to(message, "Формат: <code>/price id объём цена</code>\nПример: <code>/price sauvage 100 16500</code>", parse_mode="HTML")
+        return
+    try:
+        prod_id, vol_q = parts[1].strip(), parts[2].strip()
+        new_p = int(round(float(parts[3].replace(" ", "").replace(",", "."))))
+        res = ap.set_variant_price_manual(prod_id, vol_q, new_p, auto_publish=True)
+    except Exception as err:
+        bot.reply_to(message, f"❌ {esc(err)}", parse_mode="HTML")
+        return
+    bot.reply_to(
+        message,
+        f"✅ <b>{esc(res['product']['name'])}</b> ({esc(res['label'])}): "
+        f"{fmt_rub(res['old_price'])} ₽ → <b>{fmt_rub(res['new_price'])} ₽</b>\n"
+        f"{_publish_status_line(res['publish_ok'], res['publish_msg'])}",
+        parse_mode="HTML",
+    )
+
+
+@bot.message_handler(commands=["edit"])
+def cmd_edit(message):
+    if not is_admin(message):
+        return
+    parts = message.text.split(maxsplit=1)
+    if len(parts) < 2:
+        bot.reply_to(message, "Укажите ID: <code>/edit sauvage</code>", parse_mode="HTML")
+        return
+    prod_id = parts[1].strip()
+    target = next((p for p in ap.load_products() if p.get("id") == prod_id), None)
+    if not target:
+        bot.reply_to(message, f"❌ Товар <code>{esc(prod_id)}</code> не найден.", parse_mode="HTML")
+        return
+    bot.reply_to(message, _format_card_edit_text(target, "✏️ <b>Редактирование карточки</b>"), parse_mode="HTML", reply_markup=_build_edit_keyboard(target))
 
 
 @bot.message_handler(commands=["fillai"])
@@ -253,125 +288,171 @@ def cmd_fillai(message):
     if not is_admin(message):
         return
     if not ap.has_gemini_key():
-        bot.reply_to(message, "❌ Сначала вставьте ключ <code>GEMINI_API_KEY</code> в файл <code>add_perfume.py</code>.", parse_mode="HTML")
+        bot.reply_to(message, "❌ Ключ <code>GEMINI_API_KEY</code> не задан.", parse_mode="HTML")
         return
-    bot.reply_to(message, "⏳ ИИ заполняет ноты и описания для товаров без пирамиды...")
-    with ap.CATALOG_LOCK:
-        updated, total = ap.enrich_existing_products(force=False)
-    bot.send_message(
-        message.chat.id,
-        f"✅ Готово! ИИ обновил <b>{updated}</b> из <b>{total}</b> товаров. Обновите сайт (F5).",
-        parse_mode="HTML",
-    )
+    bot.reply_to(message, "⏳ ИИ заполняет ноты и описания...")
+    updated, total = ap.enrich_existing_products(force=False)
+    err_note = f"\n⚠️ Ошибка ИИ: {esc(ap.LAST_AI_ERROR)}" if ap.LAST_AI_ERROR else ""
+    bot.send_message(message.chat.id, f"✅ Обновлено: <b>{updated}</b> из <b>{total}</b>.{err_note}", parse_mode="HTML")
 
 
 @bot.message_handler(commands=["fixbg"])
 def cmd_fixbg(message):
     if not is_admin(message):
         return
-    with ap.CATALOG_LOCK:
-        count = ap.fix_existing_backgrounds()
-    bot.reply_to(message, f"✅ Обработано фото: <b>{count}</b> (.webp без фона). Обновите сайт (F5).", parse_mode="HTML")
+    count = ap.fix_existing_backgrounds()
+    bot.reply_to(message, f"✅ Обработано фото: <b>{count}</b> (.webp без фона).", parse_mode="HTML")
 
 
 @bot.message_handler(commands=["list"])
 def cmd_list(message):
     if not is_admin(message):
         return
-
     products = ap.load_products()
     if not products:
         bot.reply_to(message, "Каталог пуст.")
         return
-
     lines = [f"<b>Товары на сайте ({len(products)} шт.):</b>\n"]
     for i, p in enumerate(products, 1):
         img = "📷" if p.get("image") else "🎨"
-        vars_list = ", ".join(f"{esc(v['label'])} ({v['price']} ₽)" for v in p.get("variants", []))
-        lines.append(
-            f"{i}. {img} <b>{esc(p.get('name'))}</b> [{esc(p.get('brand'))}]\n"
-            f"   Объёмы: {vars_list}\n"
-            f"   ID: <code>{esc(p.get('id'))}</code>"
-        )
-
+        st = {"low": "⚠️", "out": "⛔"}.get(p.get("stock"), "✅")
+        vars_list = ", ".join(f"{esc(v['label'])} ({fmt_rub(v['price'])} ₽)" for v in p.get("variants", []))
+        lines.append(f"{i}. {img}{st} <b>{esc(p.get('name'))}</b> [{esc(p.get('brand'))}]\n   {vars_list}\n   <code>/edit {esc(p.get('id'))}</code>")
     text = "\n".join(lines)
-    for chunk_start in range(0, len(text), 3800):
-        bot.send_message(message.chat.id, text[chunk_start:chunk_start + 3800], parse_mode="HTML")
+    for start in range(0, len(text), 3800):
+        bot.send_message(message.chat.id, text[start:start + 3800], parse_mode="HTML")
 
 
 @bot.message_handler(commands=["del"])
 def cmd_del(message):
     if not is_admin(message):
         return
-
     parts = message.text.split(maxsplit=1)
     if len(parts) < 2:
-        bot.reply_to(message, "Укажите ID товара: <code>/del sauvage</code>", parse_mode="HTML")
+        bot.reply_to(message, "Укажите ID: <code>/del sauvage</code>", parse_mode="HTML")
         return
-
     del_id = parts[1].strip()
     with ap.CATALOG_LOCK:
+        ap.backup_products_json("del")
         products = ap.load_products()
         new_list = [p for p in products if p.get("id") != del_id]
         if len(new_list) == len(products):
-            bot.reply_to(message, f"❌ Товар с ID <code>{esc(del_id)}</code> не найден.", parse_mode="HTML")
+            bot.reply_to(message, f"❌ Товар <code>{esc(del_id)}</code> не найден.", parse_mode="HTML")
         else:
-            ap.save_products(new_list)
-            bot.reply_to(message, f"🗑 Карточка <code>{esc(del_id)}</code> удалена с сайта.", parse_mode="HTML")
+            ok, msg = ap.save_products(new_list, commit_msg=f"bot: delete {del_id}")
+            bot.reply_to(message, f"🗑 Карточка <code>{esc(del_id)}</code> удалена.\n{_publish_status_line(ok, msg)}", parse_mode="HTML")
 
 
 @bot.message_handler(commands=["delvar"])
 def cmd_delvar(message):
     if not is_admin(message):
         return
-
     parts = message.text.split(maxsplit=2)
     if len(parts) < 3:
-        bot.reply_to(
-            message,
-            "Формат: <code>/delvar id_товара объём</code>\nПример: <code>/delvar sauvage 10 мл</code>",
-            parse_mode="HTML",
-        )
+        bot.reply_to(message, "Формат: <code>/delvar id_товара 10 мл</code>", parse_mode="HTML")
         return
-
     prod_id, vol_query = parts[1].strip(), parts[2].strip().lower()
     with ap.CATALOG_LOCK:
+        ap.backup_products_json("delvar")
         products = ap.load_products()
         target = next((p for p in products if p.get("id") == prod_id), None)
         if not target:
             bot.reply_to(message, f"❌ Товар <code>{esc(prod_id)}</code> не найден.", parse_mode="HTML")
             return
-
         variants = target.get("variants") or []
         new_variants = [v for v in variants if vol_query not in v.get("label", "").lower()]
         if len(new_variants) == len(variants):
-            bot.reply_to(message, f"❌ Объём «{esc(parts[2])}» не найден в карточке {esc(target['name'])}.", parse_mode="HTML")
+            bot.reply_to(message, f"❌ Объём «{esc(parts[2])}» не найден.", parse_mode="HTML")
             return
-
         if not new_variants:
             products = [p for p in products if p.get("id") != prod_id]
-            ap.save_products(products)
-            bot.reply_to(message, f"🗑 Это был последний объём — карточка <code>{esc(prod_id)}</code> удалена.", parse_mode="HTML")
+            ok, msg = ap.save_products(products, commit_msg=f"bot: delete {prod_id}")
+            bot.reply_to(message, f"🗑 Удалён последний объём — карточка удалена.\n{_publish_status_line(ok, msg)}", parse_mode="HTML")
             return
-
         target["variants"] = new_variants
         ap._sync_card_primary_display(target)
-        ap.save_products(products)
-    vars_str = ", ".join(f"{esc(v['label'])} — {v['price']} ₽" for v in target["variants"])
-    bot.reply_to(
-        message,
-        f"✂️ Объём удалён из <b>{esc(target['name'])}</b>.\nОставшиеся объёмы: {vars_str}",
-        parse_mode="HTML",
-    )
+        ok, msg = ap.save_products(products, commit_msg=f"bot: remove variant {prod_id}")
+        bot.reply_to(message, f"✂️ Объём удалён из <b>{esc(target['name'])}</b>.\n{_publish_status_line(ok, msg)}", parse_mode="HTML")
+
+
+@bot.callback_query_handler(func=lambda call: bool(call.data and call.data.startswith(("tv:", "st:", "ct:"))))
+def on_edit_callback(call):
+    if not is_admin(call):
+        bot.answer_callback_query(call.id, "⛔ Нет доступа.", show_alert=True)
+        return
+    parts = call.data.split(":")
+    action, p_hash = parts[0], parts[1]
+    target = ap.find_product_by_hash(ap.load_products(), p_hash)
+    if not target:
+        bot.answer_callback_query(call.id, "Товар не найден.", show_alert=True)
+        return
+
+    try:
+        if action == "tv":
+            res = ap.toggle_variant_type(target["id"], int(parts[2]), auto_publish=True)
+            kind = "отливант" if res["new_is_decant"] else "полноразмер"
+            note = f"✅ {esc(res['old_label'])} → <b>{esc(res['new_label'])}</b> ({kind}, <b>{fmt_rub(res['new_price'])} ₽</b>)\n{_publish_status_line(res['publish_ok'], res['publish_msg'])}"
+            toast = f"{kind}: {fmt_rub(res['new_price'])} ₽"
+        elif action == "st":
+            res = ap.set_product_stock(target["id"], None, auto_publish=True)
+            note = f"✅ Статус обновлён: <b>{esc(res['stockText'])}</b>\n{_publish_status_line(res['publish_ok'], res['publish_msg'])}"
+            toast = f"Статус: {res['stockText']}"
+        else:
+            res = ap.set_product_category(target["id"], parts[2], auto_publish=True)
+            cat_ru = CATEGORY_RU.get(res["category"], res["category"])
+            note = f"✅ Категория: <b>{esc(cat_ru)}</b>\n{_publish_status_line(res['publish_ok'], res['publish_msg'])}"
+            toast = f"Категория: {cat_ru}"
+    except Exception as err:
+        bot.answer_callback_query(call.id, f"❌ {err}", show_alert=True)
+        return
+
+    bot.answer_callback_query(call.id, toast)
+    try:
+        bot.edit_message_text(
+            _format_card_edit_text(res["product"], note),
+            chat_id=call.message.chat.id,
+            message_id=call.message.message_id,
+            parse_mode="HTML",
+            reply_markup=_build_edit_keyboard(res["product"]),
+        )
+    except Exception:
+        pass
 
 
 def handle_add_product(message, text: str, temp_photo_path: str = ""):
     results = []
     was_existing_card = False
     ai_used_any = False
+    ai_cls_info = None
+    reasons_by_idx: dict[int, str] = {}
+    status_msg = None
 
     try:
         payload = parse_message_payload(text)
+        untyped_indices: list[int] = []
+        untyped_for_ai: list[tuple[str, float, float]] = []
+        known_context: list[tuple[float, float, bool]] = []
+
+        for idx, (vol_raw, base_price, is_dec) in enumerate(payload["variants"]):
+            ml, _ = ap.parse_volume_ml(vol_raw)
+            if is_dec is None:
+                untyped_indices.append(idx)
+                untyped_for_ai.append((vol_raw, ml, base_price))
+            else:
+                known_context.append((ml, base_price, is_dec))
+
+        if untyped_for_ai:
+            status_msg = bot.reply_to(message, "⏳ Проверяю объёмы в сети и считаю цены...")
+            ai_cls_info = ap.classify_variants_via_ai(payload["name"], payload["brand"], untyped_for_ai, known_context=known_context)
+            resolved = list(payload["variants"])
+            for local_i, orig_idx in enumerate(untyped_indices):
+                dec_flag, reason = ai_cls_info["decisions"][local_i]
+                vr, bp, _ = resolved[orig_idx]
+                resolved[orig_idx] = (vr, bp, dec_flag)
+                reasons_by_idx[orig_idx] = reason
+            payload["variants"] = resolved
+
+        total_vars = len(payload["variants"])
         for idx, (volume_raw, base_price, is_decant) in enumerate(payload["variants"]):
             res = ap.add_perfume(
                 name=payload["name"],
@@ -382,6 +463,7 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
                 category_override=payload["category"],
                 is_decant_override=is_decant,
                 use_ai=(idx == 0),
+                auto_publish=(idx == total_vars - 1),
             )
             if idx == 0:
                 was_existing_card = res["merged"]
@@ -397,46 +479,43 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
                 Path(temp_photo_path).unlink()
             except OSError:
                 pass
+        if status_msg is not None:
+            try:
+                bot.delete_message(status_msg.chat.id, status_msg.message_id)
+            except Exception:
+                pass
 
-    product = results[-1]["product"]
-    header = "🔄 <b>Карточка обновлена!</b>" if was_existing_card else "✅ <b>Новая карточка добавлена на сайт!</b>"
+    last = results[-1]
+    product = last["product"]
+    header = "🔄 <b>Карточка обновлена!</b>" if was_existing_card else "✅ <b>Новая карточка добавлена!</b>"
 
-    added_lines = []
-    for r in results:
-        c = r["calc"]
-        kind_ru = "отливант" if r["is_decant"] else "полноразмер"
-        base_str = f"{c['base_price']:,.0f}".replace(",", " ")
-        final_str = f"{c['final_price']:,}".replace(",", " ")
-        added_lines.append(
-            f"   • <b>{esc(r['variant_label'])}</b> ({kind_ru}): "
-            f"{base_str} ₽ → +{int(c['markup_rate'] * 100)}% и +9% = <b>{final_str} ₽</b>"
-        )
+    added_lines = [
+        f" • <b>{esc(r['variant_label'])}</b> ({'отливант' if r['is_decant'] else 'полноразмер'}"
+        f"{f' — <i>{esc(reasons_by_idx[i])}</i>' if i in reasons_by_idx else ''}): "
+        f"{fmt_rub(r['calc']['base_price'])} ₽ → <b>{fmt_rub(r['calc']['final_price'])} ₽</b>"
+        for i, r in enumerate(results)
+    ]
+    all_vars = "\n".join(f" • {esc(v['label'])} — <b>{fmt_rub(v['price'])} ₽</b>" for v in product.get("variants", []))
 
-    all_vars_lines = "\n".join(
-        f"   • {esc(v['label'])} — <b>{v['price']:,} ₽</b>".replace(",", " ")
-        for v in product.get("variants", [])
-    )
+    off_vols = ""
+    if ai_cls_info and ai_cls_info.get("official_volumes_ml"):
+        vols_str = ", ".join(f"{v} мл" for v in ai_cls_info["official_volumes_ml"])
+        off_vols = f"🌐 Заводские флаконы ({'поиск + ИИ' if ai_cls_info.get('used_web') else 'ИИ'}): <b>{esc(vols_str)}</b>\n"
 
-    notes = product.get("notes") or {}
-    ai_block = ""
-    if ai_used_any:
-        ai_block = (
-            f"\n🤖 <b>ИИ определил пирамиду:</b>\n"
-            f"   • Верх: {esc(notes.get('top', '—'))}\n"
-            f"   • Сердце: {esc(notes.get('heart', '—'))}\n"
-            f"   • База: {esc(notes.get('base', '—'))}\n"
-        )
+    err_line = f"\n⚠️ <i>ИИ: {esc(ap.LAST_AI_ERROR)}</i>" if (ap.LAST_AI_ERROR and not ai_used_any) else ""
+    pub_line = _publish_status_line(last.get("publish_ok", True), last.get("publish_msg", ""))
 
     bot.reply_to(
         message,
         f"{header}\n\n"
         f"• Парфюм: <b>{esc(product['name'])}</b> ({esc(product['brand'])})\n"
-        f"• Категория: {esc(product['category'])}\n"
-        f"{ai_block}\n"
-        f"🧮 <b>Расчёт добавленных объёмов:</b>\n" + "\n".join(added_lines) + "\n\n"
-        f"📦 <b>Все объёмы в карточке на сайте:</b>\n{all_vars_lines}\n\n"
-        f"ID: <code>{esc(product['id'])}</code>",
+        f"• Категория: {esc(CATEGORY_RU.get(product['category'], product['category']))}\n"
+        f"{off_vols}\n"
+        f"🧮 <b>Расчёт:</b>\n" + "\n".join(added_lines) + "\n\n"
+        f"📦 <b>Все объёмы:</b>\n{all_vars}\n\n"
+        f"{pub_line}{err_line}\nID: <code>{esc(product['id'])}</code>",
         parse_mode="HTML",
+        reply_markup=_build_edit_keyboard(product),
     )
 
 
@@ -444,30 +523,13 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
 def on_photo(message):
     if not is_admin(message):
         return
-
     if not message.caption:
-        bot.reply_to(
-            message,
-            "Добавьте подпись к фото:\n\n"
-            "<code>Sauvage\n"
-            "отливант\n"
-            "10 мл - 1100\n"
-            "20 мл - 2200\n"
-            "полноразмер\n"
-            "60 мл - 12000\n"
-            "100 мл - 14000\n"
-            "Dior</code>",
-            parse_mode="HTML",
-        )
+        bot.reply_to(message, "Добавьте подпись к фото:\n<code>Sauvage\n10 мл - 1100\n100 мл - 14000\nDior</code>", parse_mode="HTML")
         return
-
     file_info = bot.get_file(message.photo[-1].file_id)
-    downloaded = bot.download_file(file_info.file_path)
-
     ext = Path(file_info.file_path).suffix or ".jpg"
-    temp_path = ap.BASE_DIR / f"_tmp_{message.message_id}{ext}"
-    temp_path.write_bytes(downloaded)
-
+    temp_path = ap.BOT_DIR / f"_tmp_{message.message_id}{ext}"
+    temp_path.write_bytes(bot.download_file(file_info.file_path))
     handle_add_product(message, message.caption, str(temp_path))
 
 
@@ -475,15 +537,21 @@ def on_photo(message):
 def on_text(message):
     if not is_admin(message):
         return
-
+    if message.text.startswith("/edit_"):
+        prod_id = message.text[len("/edit_"):].strip()
+        target = next((p for p in ap.load_products() if p.get("id") == prod_id), None)
+        if target:
+            bot.reply_to(message, _format_card_edit_text(target, "✏️ <b>Редактирование карточки</b>"), parse_mode="HTML", reply_markup=_build_edit_keyboard(target))
+        else:
+            bot.reply_to(message, f"❌ Товар <code>{esc(prod_id)}</code> не найден.", parse_mode="HTML")
+        return
     if message.text.startswith("/"):
         return
-
     handle_add_product(message, message.text, "")
 
 
 if __name__ == "__main__":
     if not BOT_TOKEN:
-        raise RuntimeError("Укажите BOT_TOKEN в переменных окружения (BOT_TOKEN).")
+        raise RuntimeError("Укажите BOT_TOKEN в файле .env или переменных окружения.")
     print("Бот MORENO PARFUM запущен! Нажмите Ctrl+C для остановки.")
     bot.infinity_polling(timeout=30, long_polling_timeout=30)

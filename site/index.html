@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>MORENO PARFUM — Оригинал, который чувствуется</title>
+  <meta name="description" content="MORENO PARFUM — оригинальная нишевая и люксовая парфюмерия, отливанты от 10 мл и подарочные наборы. Проверка батч-кода, доставка СДЭК по России." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MORENO PARFUM — Оригинал, который чувствуется" />
+  <meta property="og:description" content="Оригинальная парфюмерия и отливанты от 10 мл с проверкой батч-кода и доставкой СДЭК по РФ." />
+  <meta property="og:image" content="images/logo.webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -962,7 +967,10 @@
         grid.innerHTML = list.map(p => {
           const isFav = state.favorites.has(p.id);
           const offer = getDisplayOffer(p);
-          const stockClass = p.stock === 'low' ? 'low' : 'ok';
+          const stockClass = p.stock === 'out' ? 'out' : (p.stock === 'low' ? 'low' : 'ok');
+          const variantsList = getProductVariants(p);
+          const minPrice = variantsList.length ? Math.min(...variantsList.map(v => v.price)) : offer.price;
+          const showFrom = variantsList.length > 1 && minPrice < offer.price;
           const badge = shortConcentration(p.concentration);
           return `
             <article class="product-card" data-product-id="${escapeHTML(p.id)}">
@@ -984,8 +992,13 @@
                   </span>
                 </div>
                 <div class="card-footer">
-                  <div class="card-price">${formatPrice(offer.price)}</div>
-                  <button type="button" class="btn-primary" data-add-cart="${escapeHTML(p.id)}">В корзину</button>
+                  <div class="card-price-wrap">
+                    <div class="card-price">${formatPrice(offer.price)}</div>
+                    ${showFrom ? `<span class="card-price-from">от ${formatPrice(minPrice)}</span>` : ''}
+                  </div>
+                  ${p.stock === 'out'
+                    ? `<button type="button" class="btn-out-of-stock" data-open-product="${escapeHTML(p.id)}">Уточнить</button>`
+                    : `<button type="button" class="btn-primary" data-add-cart="${escapeHTML(p.id)}">В корзину</button>`}
                 </div>
               </div>
             </article>
@@ -2005,6 +2018,7 @@
           const openProd = target.closest('[data-open-product]');
           if (openProd) {
             renderProductModal(openProd.dataset.openProduct);
+            history.replaceState(null, '', '#' + encodeURIComponent(openProd.dataset.openProduct));
             openOverlay('product-modal');
             return;
           }
@@ -2272,6 +2286,8 @@
         initLogoFlowers();
         initMobileUX();
         initEvents();
+        const initHash = decodeURIComponent((location.hash || '').slice(1));
+        if (initHash && getProductById(initHash)) { renderProductModal(initHash); openOverlay('product-modal'); }
       });
     })();
   </script>

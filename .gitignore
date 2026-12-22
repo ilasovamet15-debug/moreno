@@ -1,6 +1,9 @@
-products.json
-_tmp_*
-*.tmp
+# Секреты и закупочные цены
+.env
+bot/products.json
+bot/backups/
+
+# Временные и служебные файлы Python
 __pycache__/
 *.py[cod]
-.env
+bot/_tmp_*
