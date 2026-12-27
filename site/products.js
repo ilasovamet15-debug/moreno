@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "acqua-di-gio-pour-homme-edt",
+    "brand": "GIORGIO ARMANI",
+    "name": "Acqua di Gio Pour Homme EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 6000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/acqua-di-gio-pour-homme-edt.webp",
+    "color": "#CFCFC6",
+    "colorLight": "#DBDBD4",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "romantic"
+    ],
+    "description": "Легендарный цитрусово-водный аромат, вдохновленный красотой острова Пантеллерия. Воплощает свежесть морского бриза и теплоту средиземноморского солнца.",
+    "notes": {
+      "top": "лайм, лимон, бергамот, жасмин, апельсин, мандарин, нероли",
+      "heart": "морские ноты, жасмин, калон, персик, фрезия, гиацинт, цикламен, розмарин, фиалка, кориандр",
+      "base": "белый мускус, кедр, дубовый мох, пачули, амбра"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 1500
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "30 мл",
+        "price": 2800
+      },
+      {
+        "label": "50 мл",
+        "price": 5200
+      },
+      {
+        "label": "100 мл",
+        "price": 6000
+      }
+    ]
+  },
+  {
     "id": "la-vie-est-belle-edp",
     "brand": "LANCOME",
     "name": "La Vie Est Belle EDP",
