@@ -1134,7 +1134,7 @@ window.MORENO_PRODUCTS = [
     "id": "libre-edp",
     "brand": "YVES SAINT LAURENT",
     "name": "Libre EDP",
-    "category": "unisex",
+    "category": "women",
     "volume": "90 мл",
     "price": 13600,
     "stock": "ok",
@@ -1143,17 +1143,18 @@ window.MORENO_PRODUCTS = [
     "color": "#D9B16D",
     "colorLight": "#E2C491",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
+      "floral",
+      "bold",
       "evening"
     ],
-    "description": "Оригинальный аромат Libre EDP в стеклянном атомайзере 5 мл.",
+    "description": "Смелый и свободолюбивый женский аромат, в котором французская лаванда сочетается с чувственным марокканским апельсиновым цветом. Это элегантная композиция для современной женщины, которая живет по собственным правилам.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Мандарин, лаванда, черная смородина и петитгрейн",
+      "heart": "Жасмин, лаванда и апельсиновый цвет",
+      "base": "Мадагаскарская ваниль, кедр, серая амбра и мускус"
     },
     "variants": [
       {
