@@ -324,7 +324,7 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/guidance-edp.webp",
-    "color": "#DAB4AB",
+    "color": "#DAB3AB",
     "colorLight": "#E3C6C0",
     "concentration": "Eau de Parfum",
     "longevity": "10-12 часов",
