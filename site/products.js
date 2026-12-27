@@ -663,8 +663,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/ganymede-edp.webp",
-    "color": "#D3B57C",
-    "colorLight": "#DEC79C",
+    "color": "#D5B57B",
+    "colorLight": "#DFC79C",
     "concentration": "Eau de Parfum",
     "longevity": "10–12 часов",
     "sillage": "мощный и шлейфовый",
@@ -699,6 +699,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл (отливант)",
         "price": 9900
+      },
+      {
+        "label": "30 мл",
+        "price": 10200
       },
       {
         "label": "100 мл",
