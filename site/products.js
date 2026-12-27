@@ -1,29 +1,634 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
-    "id": "rehab-edp",
-    "brand": "INITIO",
-    "name": "REHAB EDP",
-    "category": "unisex",
-    "volume": "90 мл",
-    "price": 19200,
+    "id": "la-vie-est-belle-edp",
+    "brand": "LANCOME",
+    "name": "La Vie Est Belle EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 10200,
     "stock": "ok",
     "stockText": "В наличии",
-    "image": "images/rehab-edp.webp",
-    "color": "#CAC3B1",
-    "colorLight": "#D7D2C4",
+    "image": "images/la-vie-est-belle-edp.webp",
+    "color": "#E5BEB2",
+    "colorLight": "#EBCEC5",
     "concentration": "Eau de Parfum",
     "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "sillage": "умеренный и шлейфовый",
     "mood": [
-      "daily",
-      "evening"
+      "romantic",
+      "floral",
+      "cozy"
     ],
-    "description": "Оригинальный полноразмерный флакон REHAB EDP (90 мл). Проверка батч-кода перед отправкой.",
+    "description": "Знаковый гурманский аромат, воспевающий радость жизни и свободу. Композиция построена вокруг благородного звучания ириса, окруженного фруктовыми и сладкими аккордами.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Черная смородина, груша",
+      "heart": "Ирис, жасмин, цветок апельсина",
+      "base": "Пачули, тонка бобы, ваниль, пралине"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2600
+      },
+      {
+        "label": "30 мл",
+        "price": 8400
+      },
+      {
+        "label": "50 мл",
+        "price": 7400
+      },
+      {
+        "label": "75 мл",
+        "price": 9400
+      },
+      {
+        "label": "100 мл",
+        "price": 10200
+      }
+    ]
+  },
+  {
+    "id": "oud-maracuja-extrait-de-parfum",
+    "brand": "MAISON CRIVELLI",
+    "name": "Oud Maracuja Extrait de Parfum",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 44400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/oud-maracuja-extrait-de-parfum.webp",
+    "color": "#956E5F",
+    "colorLight": "#AF9287",
+    "concentration": "Extrait de Parfum",
+    "longevity": "12+ часов",
+    "sillage": "мощный, шлейфовый",
+    "mood": [
+      "evening",
+      "bold",
+      "amber"
+    ],
+    "description": "Контрастный и дерзкий аромат, объединяющий звучание экзотической маракуйи, глубокого уда и кожи. Создан парфюмером Жорди Фернандесом в результате впечатления от дегустации плодов маракуйи в тропическом лесу.",
+    "notes": {
+      "top": "маракуйя, турецкая роза, шафран",
+      "heart": "акигалавуд, пачули, бензоин",
+      "base": "уд, кожа, ваниль, лабданум, амбра"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1800
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 8800
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 11500
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 17100
+      },
+      {
+        "label": "50 мл",
+        "price": 25800
+      },
+      {
+        "label": "100 мл",
+        "price": 44400
+      }
+    ]
+  },
+  {
+    "id": "blue-talisman-edp",
+    "brand": "EX NIHILO",
+    "name": "Blue Talisman EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 36200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/blue-talisman-edp.webp",
+    "color": "#516D8C",
+    "colorLight": "#7C91A8",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "bold"
+    ],
+    "description": "Современный и гипнотический аромат, созданный в честь десятилетия бренда. Сочетает в себе свежие фруктовые ноты и глубокое древесно-амбровое звучание.",
+    "notes": {
+      "top": "Мандарин, Бергамот, Груша, Имбирь",
+      "heart": "Цветок апельсина, Петалия",
+      "base": "Амброфикс, Акигалавуд, Мускус"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 4400
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 7800
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 9200
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 12500
+      },
+      {
+        "label": "50 мл",
+        "price": 22400
+      },
+      {
+        "label": "100 мл",
+        "price": 36200
+      }
+    ]
+  },
+  {
+    "id": "valaya-edp",
+    "brand": "PARFUMS DE MARLY",
+    "name": "Valaya EDP",
+    "category": "women",
+    "volume": "75 мл",
+    "price": 21800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/valaya-edp.webp",
+    "color": "#F6F6F5",
+    "colorLight": "#F8F8F7",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "floral",
+      "daily"
+    ],
+    "description": "Элегантный и современный женский аромат с интимным мускусным характером и легкими цветочными нотами. Передает ощущение чистоты, нежности и роскоши.",
+    "notes": {
+      "top": "альдегиды, белый персик, бергамот, мандарин",
+      "heart": "ландыш, петалия, нивеоли, магония, белые цветы",
+      "base": "мускус, амброксан, акигалавуд, ваниль"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 6100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 7400
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 13000
+      },
+      {
+        "label": "75 мл",
+        "price": 21800
+      }
+    ]
+  },
+  {
+    "id": "ombre-nomade-edp",
+    "brand": "LOUIS VUITTON",
+    "name": "Ombre Nomade EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 56000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/ombre-nomade-edp.webp",
+    "color": "#513523",
+    "colorLight": "#7C675A",
+    "concentration": "Eau de Parfum",
+    "longevity": "более 12 часов",
+    "sillage": "очень сильный шлейф",
+    "mood": [
+      "evening",
+      "amber",
+      "bold"
+    ],
+    "description": "Роскошный восточно-древесный аромат, в котором благородное звучание уда переплетается с глубокими нотами кожи, малины и бензоина. Создан мастером-парфюмером Жаком Кавалье-Беллетрудом.",
+    "notes": {
+      "top": "малина, герань",
+      "heart": "береза, ладан, роза",
+      "base": "уд, амбровое дерево, бензоин"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 4700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 11100
+      },
+      {
+        "label": "100 мл",
+        "price": 56000
+      }
+    ]
+  },
+  {
+    "id": "guidance-edp",
+    "brand": "AMOUAGE",
+    "name": "Guidance EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 27200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/guidance-edp.webp",
+    "color": "#DAB4AB",
+    "colorLight": "#E3C6C0",
+    "concentration": "Eau de Parfum",
+    "longevity": "10-12 часов",
+    "sillage": "уверенный шлейф",
+    "mood": [
+      "cozy",
+      "evening",
+      "floral"
+    ],
+    "description": "Интерпретация фирменного стиля Amouage с акцентом на грушу, османтус и сандал. Создает обволакивающий, многогранный и запоминающийся шлейф.",
+    "notes": {
+      "top": "Груша, Франжипани, Орех, Озтано",
+      "heart": "Османтус, Роза, Жасмин самбак, Серая амбра",
+      "base": "Сандал, Ваниль, Акигалавууд, Ладан, Лабданум"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 5000
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 6200
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 9200
+      },
+      {
+        "label": "100 мл",
+        "price": 27200
+      }
+    ]
+  },
+  {
+    "id": "imagination-edp",
+    "brand": "LOUIS VUITTON",
+    "name": "Imagination EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 54400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/imagination-edp.webp",
+    "color": "#B1CCCF",
+    "colorLight": "#C4D8DB",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "amber"
+    ],
+    "description": "Изысканный цитрусово-амбровый аромат, вдохновленный творческой свободой и полетом фантазии. Гармонично сочетает в себе свежесть цитрусов, пряность имбиря и глубину благородных древесных нот.",
+    "notes": {
+      "top": "Калабрийский бергамот, цитрон, сицилийский апельсин",
+      "heart": "Нигерийский имбирь, цейлонская корица, нероли",
+      "base": "Китайский черный чай, амброксан, гуаяк, ладан"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 4600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 6700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 9000
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 13800
+      },
+      {
+        "label": "50 мл (отливант)",
+        "price": 24100
+      },
+      {
+        "label": "100 мл",
+        "price": 54400
+      }
+    ]
+  },
+  {
+    "id": "black-opium-edp",
+    "brand": "YVES SAINT LAURENT",
+    "name": "Black Opium EDP",
+    "category": "women",
+    "volume": "30 мл",
+    "price": 6200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/black-opium-edp.webp",
+    "color": "#B17962",
+    "colorLight": "#C49A89",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "amber"
+    ],
+    "description": "Легендарный гурманский аромат с ярким кофейным аккордом и чувственными нотами ванили и белых цветов. Создан для дерзких, уверенных в себе женщин и идеально подходит для прохладной погоды.",
+    "notes": {
+      "top": "груша, розовый перец, цветок апельсина",
+      "heart": "кофе, жасмин, горький миндаль, лакричник",
+      "base": "ваниль, пачули, кедр, кашемировое дерево"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1200
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "30 мл",
+        "price": 6200
+      }
+    ]
+  },
+  {
+    "id": "khamrah-edp",
+    "brand": "LATTAFA",
+    "name": "Khamrah EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 2800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/khamrah-edp.webp",
+    "color": "#CDA163",
+    "colorLight": "#D9B88A",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "evening",
+      "cozy",
+      "amber"
+    ],
+    "description": "Роскошный восточно-пряный аромат с гурманскими акцентами корицы, фиников и пралине. Обволакивающая и теплая композиция с глубоким древесным шлейфом.",
+    "notes": {
+      "top": "Корица, Мускатный орех, Бергамот",
+      "heart": "Финики, Пралине, Тубероза, Ландыш",
+      "base": "Ваниль, Бобы тонка, Бензоин, Мирра, Амбра, Древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "100 мл",
+        "price": 2800
+      }
+    ]
+  },
+  {
+    "id": "good-girl-edp",
+    "brand": "CAROLINA HERRERA",
+    "name": "Good Girl EDP",
+    "category": "women",
+    "volume": "150 мл",
+    "price": 19000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/good-girl-edp.webp",
+    "color": "#4F4F59",
+    "colorLight": "#7B7B82",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "amber"
+    ],
+    "description": "Культовый аромат с контрастным звучанием светлых и темных нот, символизирующий двойственность женской натуры. Заключен в узнаваемый флакон в виде элегантной туфельки на шпильке.",
+    "notes": {
+      "top": "миндаль, кофе, бергамот, лимон",
+      "heart": "тубероза, жасмин самбак, цветок апельсина, корень ириса, болгарская роза",
+      "base": "бобы тонка, какао, ваниль, пралине, сандал, амбра, мускус, кашемировое дерево, корица, пачули, кедр"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 1700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "30 мл",
+        "price": 9800
+      },
+      {
+        "label": "150 мл",
+        "price": 19000
+      }
+    ]
+  },
+  {
+    "id": "paradoxe-edp",
+    "brand": "PRADA",
+    "name": "Paradoxe EDP",
+    "category": "women",
+    "volume": "90 мл",
+    "price": 14800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/paradoxe-edp.webp",
+    "color": "#E5B6A5",
+    "colorLight": "#EBC8BB",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "floral",
+      "romantic",
+      "daily"
+    ],
+    "description": "Цветочный амбровый аромат, сочетающий в себе классическую элегантность и современное звучание. Переосмысление женственности через контраст свежих нот нероли и теплой амбры.",
+    "notes": {
+      "top": "Груша, Танжерин, Бергамот",
+      "heart": "Цвет апельсина, Жасмин самбак, Нероли",
+      "base": "Бурбонская ваниль, Амбра, Белый мускус, Бензоин"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "30 мл",
+        "price": 6200
+      },
+      {
+        "label": "90 мл",
+        "price": 14800
+      }
+    ]
+  },
+  {
+    "id": "bois-imperial-edp",
+    "brand": "ESSENTIAL PARFUMS",
+    "name": "Bois Imperial EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 10000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/bois-imperial-edp.webp",
+    "color": "#D6CDBC",
+    "colorLight": "#E0D9CC",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "сильный, шлейфовый",
+    "mood": [
+      "woody",
+      "bold",
+      "daily"
+    ],
+    "description": "Современный древесно-пряный аромат с ярким звучанием акигалавуда и ветивера. Создан парфюмером Квентином Бишем на основе экологически чистых компонентов.",
+    "notes": {
+      "top": "Базилик, черный перец",
+      "heart": "Ветивер, пачули",
+      "base": "Акигалавуд, амброксан, кедр"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 1500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3400
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 4500
+      },
+      {
+        "label": "100 мл",
+        "price": 10000
+      }
+    ]
+  },
+  {
+    "id": "ganymede-edp",
+    "brand": "MARC-ANTOINE BARROIS",
+    "name": "Ganymede EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 20000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/ganymede-edp.webp",
+    "color": "#D3B57C",
+    "colorLight": "#DEC79C",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "мощный и шлейфовый",
+    "mood": [
+      "evening",
+      "bold",
+      "amber"
+    ],
+    "description": "Элегантный и футуристичный аромат, сочетающий минеральные и древесные ноты с акцентами кожи и мандарина. Создан парфюмером Квентином Бишом как ода изысканной гармонии.",
+    "notes": {
+      "top": "мандарин, лист фиалки",
+      "heart": "османтус, минеральные ноты, бессмертник",
+      "base": "акигалавууд, кожа"
     },
     "variants": [
       {
@@ -32,23 +637,648 @@ window.MORENO_PRODUCTS = [
       },
       {
         "label": "10 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 5000
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 9900
+      },
+      {
+        "label": "100 мл",
+        "price": 20000
+      }
+    ]
+  },
+  {
+    "id": "reflection-man-edp",
+    "brand": "AMOUAGE",
+    "name": "Reflection Man EDP",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 25200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/reflection-man-edp.webp",
+    "color": "#E7E7E6",
+    "colorLight": "#EDEDEC",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "floral",
+      "daily"
+    ],
+    "description": "Элегантный и утонченный древесно-цветочный аромат с ярким свежим началом и глубоким древесным шлейфом. Воплощает классическую мужественность в современном исполнении.",
+    "notes": {
+      "top": "розмарин, красный перец, петитгрейн",
+      "heart": "корень ириса, жасмин, нероли, иланг-иланг",
+      "base": "сандал, ветивер, кедр, пачули"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2400
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 4400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 5600
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 7900
+      },
+      {
+        "label": "100 мл",
+        "price": 25200
+      }
+    ]
+  },
+  {
+    "id": "santal-33-edp",
+    "brand": "LE LABO",
+    "name": "Santal 33 EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 35800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/santal-33-edp.webp",
+    "color": "#B8B2A1",
+    "colorLight": "#C9C5B8",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "woody",
+      "cozy",
+      "bold"
+    ],
+    "description": "Культовый древесно-пряный аромат, вдохновленный романтикой американского запада и духом свободы. Композиция построена вокруг нот австралийского сандала, кедра, кожи и фиалки.",
+    "notes": {
+      "top": "Фиалка, ирис",
+      "heart": "Амброкс, амбра, кардамон",
+      "base": "Сандал, кедр, кожа"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2400
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 5900
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 9100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 11400
+      },
+      {
+        "label": "100 мл",
+        "price": 35800
+      }
+    ]
+  },
+  {
+    "id": "replica-by-the-fireplace-edt",
+    "brand": "MAISON MARGIELA",
+    "name": "Replica By the Fireplace EDT",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 15200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/replica-by-the-fireplace-edt.webp",
+    "color": "#CAA881",
+    "colorLight": "#D7BDA0",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный теплый",
+    "mood": [
+      "cozy",
+      "evening",
+      "woody"
+    ],
+    "description": "Аромат воссоздает уютную атмосферу потрескивающего камина и морозной зимней ночи за окном. Композиция раскрывается нотами пряной гвоздики, каштана и теплой ванили.",
+    "notes": {
+      "top": "Гвоздика, Розовый перец, Апельсиновый цвет",
+      "heart": "Каштан, Гваяковое дерево, Можжевельник",
+      "base": "Ваниль, Перуанский бальзам, Кашмеран"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1200
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 1800
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4100
+      },
+      {
+        "label": "30 мл",
+        "price": 10000
+      },
+      {
+        "label": "100 мл",
+        "price": 15200
+      }
+    ]
+  },
+  {
+    "id": "chance-eau-tendre-edt",
+    "brand": "CHANEL",
+    "name": "Chance Eau Tendre EDT",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 19800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/chance-eau-tendre-edt.webp",
+    "color": "#D9C4C4",
+    "colorLight": "#E2D2D2",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный, нежный",
+    "mood": [
+      "fresh",
+      "romantic",
+      "daily"
+    ],
+    "description": "Цветочно-фруктовый аромат, сочетающий в себе свежесть грейпфрута и айвы с мягкостью жасмина и белого мускуса. Изящная и легкая композиция для повседневного использования.",
+    "notes": {
+      "top": "грейпфрут, айва",
+      "heart": "жасмин, гиацинт",
+      "base": "белый мускус, ирис, кедр, амбра"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1300
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4100
+      },
+      {
+        "label": "35 мл",
+        "price": 11800
+      },
+      {
+        "label": "50 мл",
+        "price": 15000
+      },
+      {
+        "label": "100 мл",
+        "price": 19800
+      }
+    ]
+  },
+  {
+    "id": "elysium-pour-homme-parfum-cologne",
+    "brand": "ROJA PARFUMS",
+    "name": "Elysium Pour Homme Parfum Cologne",
+    "category": "men",
+    "volume": "30 мл",
+    "price": 6800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/elysium-pour-homme-parfum-cologne.webp",
+    "color": "#848A85",
+    "colorLight": "#A2A7A3",
+    "concentration": "Parfum Cologne",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "bold"
+    ],
+    "description": "Изысканный фужерный аромат с ярким цитрусовым началом и глубокой древесно-амбровой базой. Воплощение свежести, элегантности и абсолютного успеха.",
+    "notes": {
+      "top": "Лимон, бергамот, грейпфрут, лайм, тимьян, полынь, гальбанум",
+      "heart": "Ландыш, роза, жасмин, яблоко, черная смородина, розовый перец, нагармота",
+      "base": "Ветивер, кедр, ягоды можжевельника, серая амбра, бензоин, ваниль, лабданум, кожа, мускус"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
         "price": 2600
       },
       {
         "label": "15 мл (отливант)",
-        "price": 3900
+        "price": 3700
       },
       {
         "label": "20 мл (отливант)",
-        "price": 4800
+        "price": 5000
       },
       {
         "label": "30 мл (отливант)",
-        "price": 7200
+        "price": 6800
+      }
+    ]
+  },
+  {
+    "id": "delina-edp",
+    "brand": "PARFUMS DE MARLY",
+    "name": "Delina EDP",
+    "category": "women",
+    "volume": "75 мл",
+    "price": 21200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/delina-edp.webp",
+    "color": "#DBBBB7",
+    "colorLight": "#E4CCC9",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Уверенный шлейф",
+    "mood": [
+      "romantic",
+      "floral",
+      "daily"
+    ],
+    "description": "Изысканный и чувственный цветочный аромат, в котором доминируют ноты турецкой розы, пиона и свежих фруктовых аккордов. Роскошная композиция подчеркивает женственность и обладает исключительной стойкостью.",
+    "notes": {
+      "top": "Личи, ревень, бергамот, мускатный орех",
+      "heart": "Турецкая роза, пион, мускус, петалия, ваниль",
+      "base": "Кашмеран, кедр, гаитянский ветивер, ладан"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 5300
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 7000
+      },
+      {
+        "label": "30 мл",
+        "price": 15400
+      },
+      {
+        "label": "75 мл",
+        "price": 21200
+      }
+    ]
+  },
+  {
+    "id": "molecule-01-edt",
+    "brand": "ESCENTRIC MOLECULES",
+    "name": "Molecule 01 EDT",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 14200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/molecule-01-edt.webp",
+    "color": "#B0B0AC",
+    "colorLight": "#C3C3C0",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "Интимный, тонкий",
+    "mood": [
+      "fresh",
+      "daily",
+      "cozy"
+    ],
+    "description": "Инновационный аромат построен вокруг единственной молекулы Iso E Super, которая создает неуловимый, но притягательный древесный шлейф. Парфюм раскрывается индивидуально на коже каждого человека, подчеркивая естественный запах.",
+    "notes": {
+      "top": "Iso E Super",
+      "heart": "Iso E Super",
+      "base": "Iso E Super"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1500
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3800
+      },
+      {
+        "label": "30 мл",
+        "price": 6000
+      },
+      {
+        "label": "100 мл",
+        "price": 14200
+      }
+    ]
+  },
+  {
+    "id": "blanche-edp",
+    "brand": "BYREDO",
+    "name": "Blanche EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 24800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/blanche-edp.webp",
+    "color": "#B1AF9C",
+    "colorLight": "#C4C3B4",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "romantic",
+      "daily"
+    ],
+    "description": "Аромат-посвящение белого цвету, чистоте и невинности. Альдегидные ноты переплетаются с нежными аккордами фиалки и мускуса.",
+    "notes": {
+      "top": "Альдегиды, Роза центифолия",
+      "heart": "Пион, Фиалка",
+      "base": "Мускус, Сандал"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1200
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6000
+      },
+      {
+        "label": "50 мл",
+        "price": 13800
+      },
+      {
+        "label": "100 мл",
+        "price": 24800
+      }
+    ]
+  },
+  {
+    "id": "libre-edp",
+    "brand": "YVES SAINT LAURENT",
+    "name": "Libre EDP",
+    "category": "unisex",
+    "volume": "90 мл",
+    "price": 13600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/libre-edp.webp",
+    "color": "#D9B16D",
+    "colorLight": "#E2C491",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Libre EDP в стеклянном атомайзере 5 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1200
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 1900
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2600
+      },
+      {
+        "label": "30 мл",
+        "price": 4600
+      },
+      {
+        "label": "50 мл",
+        "price": 8800
       },
       {
         "label": "90 мл",
-        "price": 19200
+        "price": 13600
+      }
+    ]
+  },
+  {
+    "id": "fleur-narcotique-edp",
+    "brand": "EX NIHILO",
+    "name": "Fleur Narcotique EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 17800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/fleur-narcotique-edp.webp",
+    "color": "#C4B594",
+    "colorLight": "#D2C7AE",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Fleur Narcotique EDP в стеклянном атомайзере 5 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4600
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6000
+      },
+      {
+        "label": "50 мл",
+        "price": 14000
+      },
+      {
+        "label": "100 мл",
+        "price": 17800
+      }
+    ]
+  },
+  {
+    "id": "good-girl-gone-bad-edp",
+    "brand": "KILIAN",
+    "name": "Good Girl Gone Bad EDP",
+    "category": "women",
+    "volume": "250 мл",
+    "price": 72400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/good-girl-gone-bad-edp.webp",
+    "color": "#CFB48D",
+    "colorLight": "#DBC6A9",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "floral",
+      "romantic",
+      "evening"
+    ],
+    "description": "Искушающий цветочный аромат, в котором невинные ноты османтуса и флердоранжа постепенно сменяются соблазнительным и дерзким звучанием туберозы и нарцисса.",
+    "notes": {
+      "top": "жасмин, майская роза, османтус",
+      "heart": "тубероза, нарцисс, цветы апельсина",
+      "base": "амбра, кедр"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 6700
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 12600
+      },
+      {
+        "label": "10 мл",
+        "price": 27200
+      },
+      {
+        "label": "100 мл",
+        "price": 29600
+      },
+      {
+        "label": "250 мл",
+        "price": 72400
+      }
+    ]
+  },
+  {
+    "id": "lost-cherry-edp",
+    "brand": "TOM FORD",
+    "name": "Lost Cherry EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 37800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/lost-cherry-edp.webp",
+    "color": "#A96E6F",
+    "colorLight": "#BE9293",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный полноразмерный флакон Lost Cherry EDP (50 мл). Проверка батч-кода перед отправкой.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "50 мл",
+        "price": 29600
+      },
+      {
+        "label": "100 мл",
+        "price": 37800
       }
     ]
   },
