@@ -610,8 +610,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/bois-imperial-edp.webp",
-    "color": "#D6CDBC",
-    "colorLight": "#E0D9CC",
+    "color": "#D5CCBA",
+    "colorLight": "#DFD8CB",
     "concentration": "Eau de Parfum",
     "longevity": "10–12 часов",
     "sillage": "сильный, шлейфовый",
@@ -646,6 +646,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл (отливант)",
         "price": 4500
+      },
+      {
+        "label": "10 мл",
+        "price": 1600
       },
       {
         "label": "100 мл",
@@ -720,8 +724,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/reflection-man-edp.webp",
-    "color": "#E7E7E6",
-    "colorLight": "#EDEDEC",
+    "color": "#A3A29E",
+    "colorLight": "#BAB9B6",
     "concentration": "Eau de Parfum",
     "longevity": "8–10 часов",
     "sillage": "умеренный шлейф",
