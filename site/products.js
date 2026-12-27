@@ -173,8 +173,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/blue-talisman-edp.webp",
-    "color": "#516D8C",
-    "colorLight": "#7C91A8",
+    "color": "#506D8C",
+    "colorLight": "#7B91A8",
     "concentration": "Eau de Parfum",
     "longevity": "8–10 часов",
     "sillage": "умеренный шлейф",
@@ -209,6 +209,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл (отливант)",
         "price": 12500
+      },
+      {
+        "label": "30 мл",
+        "price": 13000
       },
       {
         "label": "50 мл",
