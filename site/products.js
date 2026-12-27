@@ -230,8 +230,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/valaya-edp.webp",
-    "color": "#F6F6F5",
-    "colorLight": "#F8F8F7",
+    "color": "#C9C9C4",
+    "colorLight": "#D6D6D2",
     "concentration": "Eau de Parfum",
     "longevity": "8–10 часов",
     "sillage": "умеренный шлейф",
@@ -266,6 +266,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл (отливант)",
         "price": 13000
+      },
+      {
+        "label": "30 мл",
+        "price": 13400
       },
       {
         "label": "75 мл",
