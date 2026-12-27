@@ -36,6 +36,10 @@ window.MORENO_PRODUCTS = [
         "price": 2000
       },
       {
+        "label": "30 мл (отливант)",
+        "price": 2700
+      },
+      {
         "label": "30 мл",
         "price": 2800
       },
