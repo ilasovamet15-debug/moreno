@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "terre-d-hermès-edt",
+    "brand": "HERMÈS",
+    "name": "Terre d'Hermès EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 7400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/terre-d-hermès-edt.webp",
+    "color": "#DDCBA4",
+    "colorLight": "#E5D8BA",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "woody"
+    ],
+    "description": "Древесно-пряный аромат для мужчин, соединяющий в себе ноты земли и неба. Создан Жан-Клодом Элленом в 2006 году.",
+    "notes": {
+      "top": "Апельсин, Грейпфрут",
+      "heart": "Перец, Пеларгония",
+      "base": "Ветивер, Кедр, Пачули, Бензоин"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 1900
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "30 мл",
+        "price": 3400
+      },
+      {
+        "label": "50 мл",
+        "price": 6200
+      },
+      {
+        "label": "100 мл",
+        "price": 7400
+      }
+    ]
+  },
+  {
     "id": "bleu-de-chanel-edp",
     "brand": "CHANEL",
     "name": "Bleu de Chanel EDP",
