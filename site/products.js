@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "light-blue-edt",
+    "brand": "DOLCE & GABBANA",
+    "name": "Light Blue EDT",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 6400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/light-blue-edt.webp",
+    "color": "#B2CAD9",
+    "colorLight": "#C5D7E2",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный свежий",
+    "mood": [
+      "fresh",
+      "daily",
+      "romantic"
+    ],
+    "description": "Легендарный цитрусово-цветочный аромат, воплощающий легкость и беззаботность средиземноморского лета. Искрящиеся ноты сицилийского лимона и зеленого яблока гармонично переплетаются с аккордами бамбука и белой розы.",
+    "notes": {
+      "top": "Сицилийский лимон, колокольчик, яблоко Granny Smith",
+      "heart": "Бамбук, жасмин, белая роза",
+      "base": "Кедр, мускус, амбра"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 1700
+      },
+      {
+        "label": "50 мл",
+        "price": 3600
+      },
+      {
+        "label": "100 мл",
+        "price": 6400
+      }
+    ]
+  },
+  {
     "id": "mon-guerlain-edp",
     "brand": "GUERLAIN",
     "name": "Mon Guerlain EDP",
