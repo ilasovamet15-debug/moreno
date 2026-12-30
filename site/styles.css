@@ -679,7 +679,7 @@ main {
   height: 100%;
   object-fit: contain;
   padding: 18px 14px 14px;
-  filter: drop-shadow(0 14px 20px rgba(35, 24, 28, 0.15));
+  filter: drop-shadow(0 6px 12px rgba(35, 24, 28, 0.1));
   transition: transform 0.45s var(--ease-lux);
 }
 
@@ -697,7 +697,7 @@ main {
 
 .modal-bottle-stage.has-photo .product-photo {
   padding: 6px;
-  filter: drop-shadow(0 20px 28px rgba(35, 24, 28, 0.2));
+  filter: drop-shadow(0 8px 14px rgba(35, 24, 28, 0.12));
 }
 
 .cart-thumb.has-photo {
