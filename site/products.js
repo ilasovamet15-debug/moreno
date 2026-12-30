@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "bal-d-afrique-edp",
+    "brand": "BYREDO",
+    "name": "Bal d'Afrique EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 30600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/bal-d-afrique-edp.webp",
+    "color": "#B6B497",
+    "colorLight": "#C8C6B1",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "woody",
+      "daily"
+    ],
+    "description": "Яркий и теплый аромат, вдохновленный парижской культурой конца 1930-х годов и авангардным искусством Африки. Сочетает в себе парижский авангард и африканскую культуру через уникальную композицию.",
+    "notes": {
+      "top": "Бархатцы, бергамот, бучу, лимон, нероли",
+      "heart": "Цикламен, лепестки фиалки, жасмин",
+      "base": "Черная амбра, мускус, ветивер, марокканский кедр"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5900
+      },
+      {
+        "label": "50 мл",
+        "price": 13000
+      },
+      {
+        "label": "100 мл",
+        "price": 30600
+      }
+    ]
+  },
+  {
     "id": "tobacco-vanille-edp",
     "brand": "TOM FORD",
     "name": "Tobacco Vanille EDP",
