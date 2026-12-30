@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "my-way-edp",
+    "brand": "GIORGIO ARMANI",
+    "name": "My Way EDP",
+    "category": "women",
+    "volume": "90 мл",
+    "price": 10200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/my-way-edp.webp",
+    "color": "#C0A2AA",
+    "colorLight": "#CFB9BF",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "floral",
+      "daily",
+      "romantic"
+    ],
+    "description": "Современный цветочный аромат, созданный для женщин, которые стремятся познавать мир и открывать новые горизонты. Комната наполняется звучанием бергамота, апельсинового цвета, туберозы и белого мускуса.",
+    "notes": {
+      "top": "Калабрийский бергамот и апельсиновый цвет из Египта",
+      "heart": "Тубероза и индийский жасмин",
+      "base": "Мадагаскарская ваниль, виргинский кедр и белый мускус"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3500
+      },
+      {
+        "label": "30 мл",
+        "price": 5600
+      },
+      {
+        "label": "90 мл",
+        "price": 10200
+      }
+    ]
+  },
+  {
     "id": "n-5-edp",
     "brand": "CHANEL",
     "name": "N°5 EDP",
