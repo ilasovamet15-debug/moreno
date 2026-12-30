@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "dior-homme-intense-edp",
+    "brand": "DIOR",
+    "name": "Dior Homme Intense EDP",
+    "category": "men",
+    "volume": "15 мл",
+    "price": 3500,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/dior-homme-intense-edp.webp",
+    "color": "#8B6132",
+    "colorLight": "#A88865",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "cozy",
+      "woody"
+    ],
+    "description": "Интенсивный и элегантный аромат с благородным звучанием ириса, амбровыми и древесными аккордами. Воплощение мужественности и парижского шика.",
+    "notes": {
+      "top": "Лаванда",
+      "heart": "Ирис, Амбретта, Груша",
+      "base": "Вирджинский кедр, Ветивер"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3500
+      }
+    ]
+  },
+  {
     "id": "la-nuit-de-l-homme-edt",
     "brand": "YVES SAINT LAURENT",
     "name": "La Nuit de L'Homme EDT",
@@ -1548,39 +1585,44 @@ window.MORENO_PRODUCTS = [
     "id": "idôle-edp",
     "brand": "LANCÔME",
     "name": "Idôle EDP",
-    "category": "unisex",
+    "category": "women",
     "volume": "50 мл",
-    "price": 9400,
+    "price": 9600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/idôle-edp.webp",
-    "color": "#E9C5BC",
-    "colorLight": "#EED3CC",
+    "color": "#EFC7BE",
+    "colorLight": "#F3D5CE",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
-      "evening"
+      "fresh",
+      "floral",
+      "daily"
     ],
-    "description": "Оригинальный аромат Idôle EDP в стеклянном атомайзере 20 мл.",
+    "description": "Современный чистый цветочный аромат, созданный для целеустремленных и уверенных в себе женщин. Композиция построена вокруг благородного аккорда розы и светлого мускуса.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "бергамот, груша",
+      "heart": "роза, жасмин",
+      "base": "белый мускус, ваниль, пачули, кедр"
     },
     "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2700
+      },
       {
         "label": "20 мл (отливант)",
         "price": 2700
       },
       {
         "label": "30 мл (отливант)",
-        "price": 4800
+        "price": 4900
       },
       {
         "label": "50 мл",
-        "price": 9400
+        "price": 9600
       }
     ]
   },
