@@ -6,7 +6,7 @@ window.MORENO_PRODUCTS = [
     "name": "Silver Mountain Water EDP",
     "category": "unisex",
     "volume": "100 мл",
-    "price": 26200,
+    "price": 16500,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/silver-mountain-water-edp.webp",
@@ -44,7 +44,7 @@ window.MORENO_PRODUCTS = [
       },
       {
         "label": "100 мл",
-        "price": 26200
+        "price": 16500
       }
     ]
   },
