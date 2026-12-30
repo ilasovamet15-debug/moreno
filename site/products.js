@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "bleu-de-chanel-edp",
+    "brand": "CHANEL",
+    "name": "Bleu de Chanel EDP",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 20600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/bleu-de-chanel-edp.webp",
+    "color": "#2C3844",
+    "colorLight": "#606972",
+    "concentration": "Eau de Parfum",
+    "longevity": "7–9 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "evening",
+      "woody"
+    ],
+    "description": "Древесно-ароматический парфюм с глубоким и чувственным характером, в котором свежесть цитрусов гармонично переплетается с амброво-кедровыми нотами. Благородная композиция воплощает абсолютную свободу и мужественность.",
+    "notes": {
+      "top": "Грейпфрут, лимон, мята, розовый перец, бергамот, альдегиды, кориандр",
+      "heart": "Имбирь, мускатный орех, жасмин, дыня",
+      "base": "Ладан, амбра, кедр, сандал, пачули, лабданум, древесный янтарь"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2800
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3600
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5300
+      },
+      {
+        "label": "50 мл",
+        "price": 16200
+      },
+      {
+        "label": "100 мл",
+        "price": 20600
+      }
+    ]
+  },
+  {
     "id": "silver-mountain-water-edp",
     "brand": "CREED",
     "name": "Silver Mountain Water EDP",
