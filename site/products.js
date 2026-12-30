@@ -1,6 +1,99 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "black-phantom-edp",
+    "brand": "KILIAN",
+    "name": "Black Phantom EDP",
+    "category": "decants",
+    "volume": "30 мл",
+    "price": 13800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/black-phantom-edp.webp",
+    "color": "#BAA580",
+    "colorLight": "#CBBB9F",
+    "concentration": "Отливант EDP",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Black Phantom EDP в стеклянном атомайзере 10 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 4600
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 6000
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 13800
+      }
+    ]
+  },
+  {
+    "id": "molecule-02-edt",
+    "brand": "ESCENTRIC MOLECULES",
+    "name": "Molecule 02 EDT",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 58000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/molecule-02-edt.webp",
+    "color": "#E4CEB8",
+    "colorLight": "#EADAC9",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "Интимный и тонкий",
+    "mood": [
+      "fresh",
+      "daily",
+      "cozy"
+    ],
+    "description": "Инновационный аромат, построенный на чистой концентрации молекулы амброксан. Обладает утонченным, теплым и минеральным звучанием с легким мускусным оттенком.",
+    "notes": {
+      "top": "Амброксан",
+      "heart": "Амброксан",
+      "base": "Амброксан"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3000
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3600
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5200
+      },
+      {
+        "label": "100 мл",
+        "price": 58000
+      }
+    ]
+  },
+  {
     "id": "bitter-peach-edp",
     "brand": "TOM FORD",
     "name": "Bitter Peach EDP",
