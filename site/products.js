@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "y-le-parfum",
+    "brand": "YVES SAINT LAURENT",
+    "name": "Y Le Parfum",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 13200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/y-le-parfum.webp",
+    "color": "#343434",
+    "colorLight": "#666666",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "fresh",
+      "evening",
+      "bold"
+    ],
+    "description": "Интенсивный и дерзкий мужской аромат, сочетающий в себе свежесть лаванды и герани с глубокими древесными нотами кедра и ладана.",
+    "notes": {
+      "top": "Яблоко, Альдегиды, Имбирь, Грейпфрут",
+      "heart": "Лаванда, Шалфей, Герань",
+      "base": "Кедр, Ладан, Бобы тонка, Пачули"
+    },
+    "variants": [
+      {
+        "label": "60 мл",
+        "price": 11600
+      },
+      {
+        "label": "100 мл",
+        "price": 13200
+      }
+    ]
+  },
+  {
     "id": "rehab-edp",
     "brand": "INITIO",
     "name": "REHAB EDP",
