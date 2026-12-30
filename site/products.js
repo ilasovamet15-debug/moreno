@@ -49,22 +49,22 @@ window.MORENO_PRODUCTS = [
     "id": "platinum-égoïste-edt",
     "brand": "CHANEL",
     "name": "Platinum Égoïste EDT",
-    "category": "decants",
-    "volume": "30 мл",
-    "price": 5800,
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 24600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/platinum-égoïste-edt.webp",
     "color": "#D8D8D3",
     "colorLight": "#E1E1DE",
-    "concentration": "Отливант EDP",
+    "concentration": "Eau de Parfum",
     "longevity": "8–12 часов",
     "sillage": "Умеренный",
     "mood": [
       "daily",
       "evening"
     ],
-    "description": "Оригинальный аромат Platinum Égoïste EDT в стеклянном атомайзере 10 мл.",
+    "description": "Оригинальный аромат Platinum Égoïste EDT. Проверка батч-кода перед отправкой.",
     "notes": {
       "top": "Уточняйте у консьержа",
       "heart": "Оригинальная композиция",
@@ -86,6 +86,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл (отливант)",
         "price": 5800
+      },
+      {
+        "label": "100 мл",
+        "price": 24600
       }
     ]
   },
