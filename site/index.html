@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230222104" />
+  <link rel="stylesheet" href="styles.css?v=20261230223500" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -87,6 +87,7 @@
             <button type="button" class="filter-pill" data-category="men">Мужчинам</button>
             <button type="button" class="filter-pill" data-category="unisex">Унисекс</button>
             <button type="button" class="filter-pill" data-category="decants">Отливанты</button>
+            <button type="button" class="filter-pill" data-category="testers">Тестеры</button>
             <button type="button" class="filter-pill" data-category="sets">Наборы</button>
           </div>
 
@@ -337,7 +338,7 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20261230222104"></script>
+  <script src="products.js?v=20261230223500"></script>
 
   <script>
     (() => {
@@ -353,6 +354,7 @@
       const MAX_FLOWER_PARTICLES = 220;
       const MAX_MIST_PARTICLES = 220;
       const DECANT_RE = /отливант|атомайзер|пробник|decant|sample/i;
+      const TESTER_RE = /тестер|tester/i;
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const DEFAULT_PRODUCTS = [
@@ -673,11 +675,38 @@
         return getProductVariants(product).some(isDecantVariant);
       }
 
+      function isTesterVariant(variant) {
+        return Boolean(variant && TESTER_RE.test(String(variant.label || '')));
+      }
+
+      function hasTesterOption(product) {
+        if (!product) return false;
+        return getProductVariants(product).some(isTesterVariant);
+      }
+
+      function getCategoryLabel(category) {
+        const map = { women: 'Женский', men: 'Мужской', unisex: 'Унисекс', sets: 'Набор' };
+        return map[String(category || '').toLowerCase()] || '';
+      }
+
+      function cleanSillage(sillage) {
+        const s = String(sillage || '').trim();
+        if (!s) return 'выраженный';
+        let out = s.replace(/(?:^|[\s,]+)шлейф(?=$|[\s,]+)/gi, ' ');
+        out = out.replace(/(?:,\s*|\s+и\s+)шлейфовый(?=$|[\s,]+)/gi, '');
+        out = out.replace(/^\s*,\s*|\s*,\s*$/g, '').replace(/\s{2,}/g, ' ').trim();
+        return out || s;
+      }
+
       function getDisplayOffer(product) {
         const variants = getProductVariants(product);
         if (state.category === 'decants') {
           const decant = variants.find(isDecantVariant);
           if (decant) return { volume: decant.label, price: decant.price, variantLabel: decant.label };
+        }
+        if (state.category === 'testers') {
+          const tester = variants.find(isTesterVariant);
+          if (tester) return { volume: tester.label, price: tester.price, variantLabel: tester.label };
         }
         const match = variants.find(v => v.price === Number(product.price)) || variants[variants.length - 1];
         return {
@@ -941,6 +970,8 @@
 
         if (state.category === 'decants') {
           list = list.filter(hasDecantOption);
+        } else if (state.category === 'testers') {
+          list = list.filter(hasTesterOption);
         } else if (state.category !== 'all') {
           list = list.filter(p => p.category === state.category);
         }
@@ -972,10 +1003,12 @@
           const minPrice = variantsList.length ? Math.min(...variantsList.map(v => v.price)) : offer.price;
           const showFrom = variantsList.length > 1 && minPrice < offer.price;
           const badge = shortConcentration(p.concentration);
+          const genderLabel = getCategoryLabel(p.category);
           return `
             <article class="product-card" data-product-id="${escapeHTML(p.id)}">
               <div class="card-visual ${p.image ? 'has-photo' : ''}" data-open-product="${escapeHTML(p.id)}">
                 ${badge ? `<span class="card-conc-badge">${escapeHTML(badge)}</span>` : ''}
+                ${genderLabel ? `<span class="card-gender-badge">${escapeHTML(genderLabel)}</span>` : ''}
                 <button type="button" class="fav-btn ${isFav ? 'active' : ''}" data-toggle-fav="${escapeHTML(p.id)}" aria-label="В избранное">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
                 </button>
@@ -1216,6 +1249,8 @@
         let defaultIdx = -1;
         if (state.category === 'decants') {
           defaultIdx = variants.findIndex(isDecantVariant);
+        } else if (state.category === 'testers') {
+          defaultIdx = variants.findIndex(isTesterVariant);
         }
         if (defaultIdx === -1) {
           defaultIdx = variants.findIndex(v => v.price === Number(p.price));
@@ -1234,7 +1269,8 @@
         const variants = getProductVariants(p);
         const v = variants[state.modalVariantIdx] || variants[0];
         const info = document.getElementById('modal-info-col');
-        const stockClass = p.stock === 'low' ? 'low' : 'ok';
+        const stockClass = p.stock === 'out' ? 'out' : (p.stock === 'low' ? 'low' : 'ok');
+        const genderLabel = getCategoryLabel(p.category);
 
         info.innerHTML = `
           <div class="modal-eyebrow">${escapeHTML(p.brand)} • ${escapeHTML(p.concentration || 'Eau de Parfum')}</div>
@@ -1242,8 +1278,9 @@
           <p class="modal-desc">${escapeHTML(p.description || '')}</p>
 
           <div class="modal-specs">
+            ${genderLabel ? `<span class="modal-spec-chip gender-chip">${escapeHTML(genderLabel)}</span>` : ''}
             <span class="modal-spec-chip">Стойкость: <strong>${escapeHTML(p.longevity || '8–12 часов')}</strong></span>
-            <span class="modal-spec-chip">Шлейф: <strong>${escapeHTML(p.sillage || 'Шлейфовый')}</strong></span>
+            <span class="modal-spec-chip">Шлейф: <strong>${escapeHTML(cleanSillage(p.sillage))}</strong></span>
           </div>
 
           <div class="pyramid-box">

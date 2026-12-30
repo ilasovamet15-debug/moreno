@@ -2582,3 +2582,41 @@ main {
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 .btn-out-of-stock:hover { border-color: var(--accent); color: var(--accent); }
+/* === MORENO UPGRADE: gender badges & modal specs === */
+.card-gender-badge {
+  position: absolute;
+  bottom: 10px;
+  left: 11px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(252, 251, 248, 0.88);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--accent-border);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.modal-specs {
+  gap: 8px;
+}
+
+.modal-spec-chip.gender-chip {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  .card-gender-badge {
+    bottom: 8px;
+    left: 8px;
+    padding: 2px 7px;
+    font-size: 0.58rem;
+  }
+}
