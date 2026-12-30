@@ -54,17 +54,18 @@ window.MORENO_PRODUCTS = [
     "color": "#2F3F55",
     "colorLight": "#636F7F",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный и шлейфовый",
     "mood": [
-      "daily",
-      "evening"
+      "evening",
+      "cozy",
+      "bold"
     ],
-    "description": "Оригинальный аромат Layton EDP в стеклянном атомайзере 10 мл.",
+    "description": "Роскошный восточно-цветочный аромат, сочетающий свежесть цитрусов, пряность специй и теплоту благородных древесных нот с изысканным ванильным акцентом.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Яблоко, Бергамот, Лаванда, Мандарин",
+      "heart": "Герань, Фиалка, Жасмин",
+      "base": "Ваниль, Кардамон, Сандал, Гваяк, Пачули, Розовый перец"
     },
     "variants": [
       {
@@ -159,17 +160,18 @@ window.MORENO_PRODUCTS = [
     "color": "#DEBB70",
     "colorLight": "#E6CC93",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
-      "evening"
+      "floral",
+      "amber",
+      "cozy"
     ],
-    "description": "Оригинальный аромат Soleil Blanc EDP в стеклянном атомайзере 10 мл.",
+    "description": "Чувственный солнечный аромат, наполненный нотами белых цветов, кокоса и амбры. Переносит на роскошный тропический пляж.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "фисташки, бергамот, кардамон, розовый перец",
+      "heart": "тубероза, иланг-иланг, жасмин",
+      "base": "кокос, амбра, бобы тонка, бензоин"
     },
     "variants": [
       {
@@ -292,7 +294,7 @@ window.MORENO_PRODUCTS = [
     "id": "l-interdit-edp",
     "brand": "GIVENCHY",
     "name": "L'Interdit EDP",
-    "category": "unisex",
+    "category": "women",
     "volume": "80 мл",
     "price": 11800,
     "stock": "ok",
@@ -301,17 +303,18 @@ window.MORENO_PRODUCTS = [
     "color": "#CEAC97",
     "colorLight": "#DAC0B1",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный и шлейфовый",
     "mood": [
-      "daily",
-      "evening"
+      "evening",
+      "floral",
+      "bold"
     ],
-    "description": "Оригинальный аромат L'Interdit EDP в стеклянном атомайзере 10 мл.",
+    "description": "Смелый и элегантный аромат, в котором классическая цветочная белая композиция контрастирует с темными древесными аккордами. Воплощение изысканности и дерзкой женственности от французского дома моды.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Груша и Бергамот",
+      "heart": "Тубероза, Апельсиновый цвет и Жасмин",
+      "base": "Пачули, Ваниль, Амброксан и Ветивер"
     },
     "variants": [
       {
@@ -349,17 +352,18 @@ window.MORENO_PRODUCTS = [
     "color": "#BAA580",
     "colorLight": "#CBBB9F",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "10–12 часов",
+    "sillage": "сильный шлейф",
     "mood": [
-      "daily",
-      "evening"
+      "evening",
+      "bold",
+      "cozy"
     ],
-    "description": "Оригинальный аромат Black Phantom EDP в стеклянном атомайзере 10 мл.",
+    "description": "Роскошный гурманский аромат с нотами рома, кофе и темного шоколада. Вдохновлен пиратскими историями и алхимией.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "ром, сахарный тростник",
+      "heart": "темный шоколад, кофе, карамель, миндаль",
+      "base": "сандал, гелиотроп, ветивер"
     },
     "variants": [
       {
@@ -474,7 +478,7 @@ window.MORENO_PRODUCTS = [
     "id": "fahrenheit-edt",
     "brand": "DIOR",
     "name": "Fahrenheit EDT",
-    "category": "unisex",
+    "category": "men",
     "volume": "100 мл",
     "price": 11800,
     "stock": "ok",
@@ -482,18 +486,19 @@ window.MORENO_PRODUCTS = [
     "image": "images/fahrenheit-edt.webp",
     "color": "#AB6643",
     "colorLight": "#C08C72",
-    "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
-      "evening"
+      "bold",
+      "evening",
+      "woody"
     ],
-    "description": "Оригинальный аромат Fahrenheit EDT в стеклянном атомайзере 10 мл.",
+    "description": "Легендарный древесно-цветочный аромат с контрастными нотами кожи, фиалки и мандарина. Революционная композиция, сочетающая свежесть и теплоту.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Мандарин, Лаванда, Боярышник, Ромашка, Кедр, Бергамот, Лимон",
+      "heart": "Лист фиалки, Мускатный орех, Жасмин, Гвоздика, Сандал, Жимолость, Кедр",
+      "base": "Кожа, Ветивер, Мускус, Амбра, Пачули, Бобы тонка"
     },
     "variants": [
       {
@@ -572,17 +577,17 @@ window.MORENO_PRODUCTS = [
     "color": "#584E3E",
     "colorLight": "#817A6E",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
-      "evening"
+      "evening",
+      "cozy"
     ],
-    "description": "Оригинальный аромат Oud Wood EDP в стеклянном атомайзере 5 мл.",
+    "description": "Роскошный древесный аромат с редкими нотами уда, экзотического дерева и специй. Создает загадочную и элегантную атмосферу.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Палисандр, Кардамон, Китайский перец",
+      "heart": "Уд, Санндаловое дерево, Ветивер",
+      "base": "Бобы тонка, Амбра, Ваниль"
     },
     "variants": [
       {
@@ -701,7 +706,7 @@ window.MORENO_PRODUCTS = [
     "id": "j-adore-edp",
     "brand": "DIOR",
     "name": "J'adore EDP",
-    "category": "unisex",
+    "category": "women",
     "volume": "50 мл",
     "price": 14800,
     "stock": "ok",
@@ -710,17 +715,18 @@ window.MORENO_PRODUCTS = [
     "color": "#D8C092",
     "colorLight": "#E1CFAD",
     "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
+      "floral",
+      "romantic",
       "evening"
     ],
-    "description": "Оригинальный аромат J'adore EDP в стеклянном атомайзере 5 мл.",
+    "description": "Легендарный цветочный аромат, прославляющий абсолютную женственность и роскошь. Композиция построена вокруг гармоничного букета из благородных нот иланг-иланга, дамасской розы и грасского жасмина.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "груша, дыня, магнолия, персик, мандарин, бергамот",
+      "heart": "жасмин, ландыш, тубероза, фрезия, роза, орхидея, слива, фиалка",
+      "base": "мускус, ваниль, техасский кедр, ежевика"
     },
     "variants": [
       {
@@ -1281,7 +1287,7 @@ window.MORENO_PRODUCTS = [
     "id": "eros-edt",
     "brand": "VERSACE",
     "name": "Eros EDT",
-    "category": "unisex",
+    "category": "men",
     "volume": "200 мл",
     "price": 9800,
     "stock": "ok",
@@ -1289,18 +1295,19 @@ window.MORENO_PRODUCTS = [
     "image": "images/eros-edt.webp",
     "color": "#356F78",
     "colorLight": "#679399",
-    "concentration": "Eau de Parfum",
-    "longevity": "8–12 часов",
-    "sillage": "Шлейфовый",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
     "mood": [
-      "daily",
-      "evening"
+      "fresh",
+      "evening",
+      "bold"
     ],
-    "description": "Оригинальный полноразмерный флакон Eros EDT (30 мл). Проверка батч-кода перед отправкой.",
+    "description": "Яркий и страстный аромат, вдохновленный древнегреческой мифологией. Сочетает в себе свежие цитрусовые ноты, древесные аккорды и чувственную ваниль.",
     "notes": {
-      "top": "Уточняйте у консьержа",
-      "heart": "Оригинальная композиция",
-      "base": "Стойкий шлейф"
+      "top": "Мята, зеленое яблоко, лимон",
+      "heart": "Бобы тонка, амброксан, герань",
+      "base": "Мадагаскарская ваниль, кедр, ветивер, дубовый мох"
     },
     "variants": [
       {
