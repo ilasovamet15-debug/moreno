@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "VERSACE",
     "name": "Eros EDT",
     "category": "unisex",
-    "volume": "50 мл",
-    "price": 5000,
+    "volume": "200 мл",
+    "price": 9800,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/eros-edt.webp",
@@ -33,6 +33,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "50 мл",
         "price": 5000
+      },
+      {
+        "label": "200 мл",
+        "price": 9800
       }
     ]
   },
