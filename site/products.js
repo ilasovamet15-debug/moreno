@@ -4,15 +4,15 @@ window.MORENO_PRODUCTS = [
     "id": "black-phantom-edp",
     "brand": "KILIAN",
     "name": "Black Phantom EDP",
-    "category": "decants",
-    "volume": "30 мл",
-    "price": 13800,
+    "category": "unisex",
+    "volume": "50 мл",
+    "price": 20600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/black-phantom-edp.webp",
     "color": "#BAA580",
     "colorLight": "#CBBB9F",
-    "concentration": "Отливант EDP",
+    "concentration": "Eau de Parfum",
     "longevity": "8–12 часов",
     "sillage": "Шлейфовый",
     "mood": [
@@ -41,6 +41,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл (отливант)",
         "price": 13800
+      },
+      {
+        "label": "50 мл",
+        "price": 20600
       }
     ]
   },
