@@ -1,6 +1,54 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "l-interdit-edp",
+    "brand": "GIVENCHY",
+    "name": "L'Interdit EDP",
+    "category": "unisex",
+    "volume": "80 мл",
+    "price": 11800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/l-interdit-edp.webp",
+    "color": "#CEAC97",
+    "colorLight": "#DAC0B1",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат L'Interdit EDP в стеклянном атомайзере 10 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6100
+      },
+      {
+        "label": "50 мл",
+        "price": 11000
+      },
+      {
+        "label": "80 мл",
+        "price": 11800
+      }
+    ]
+  },
+  {
     "id": "black-phantom-edp",
     "brand": "KILIAN",
     "name": "Black Phantom EDP",
@@ -2035,8 +2083,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/santal-33-edp.webp",
-    "color": "#B8B1A0",
-    "colorLight": "#C9C4B7",
+    "color": "#BEB7A3",
+    "colorLight": "#CEC9BA",
     "concentration": "Eau de Parfum",
     "longevity": "10–12 часов",
     "sillage": "умеренный шлейф",
@@ -2058,15 +2106,15 @@ window.MORENO_PRODUCTS = [
       },
       {
         "label": "10 мл (отливант)",
-        "price": 4200
+        "price": 4300
       },
       {
         "label": "15 мл (отливант)",
-        "price": 5900
+        "price": 6000
       },
       {
         "label": "20 мл (отливант)",
-        "price": 9100
+        "price": 9200
       },
       {
         "label": "30 мл (отливант)",
