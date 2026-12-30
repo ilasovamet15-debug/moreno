@@ -251,7 +251,7 @@ window.MORENO_PRODUCTS = [
         "price": 1600
       },
       {
-        "label": "30 мл (тестер)",
+        "label": "30 мл (отливант)",
         "price": 3600
       },
       {
