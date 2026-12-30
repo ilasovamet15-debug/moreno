@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "DIOR",
     "name": "Dior Homme Intense EDP",
     "category": "men",
-    "volume": "15 мл",
-    "price": 3500,
+    "volume": "100 мл",
+    "price": 16800,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/dior-homme-intense-edp.webp",
@@ -34,6 +34,22 @@ window.MORENO_PRODUCTS = [
       {
         "label": "15 мл (отливант)",
         "price": 3500
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3800
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6500
+      },
+      {
+        "label": "50 мл",
+        "price": 15200
+      },
+      {
+        "label": "100 мл",
+        "price": 16800
       }
     ]
   },
