@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "TOM FORD",
     "name": "Soleil Blanc EDP",
     "category": "unisex",
-    "volume": "30 мл",
-    "price": 7600,
+    "volume": "100 мл",
+    "price": 11800,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/soleil-blanc-edp.webp",
@@ -37,6 +37,14 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл",
         "price": 7600
+      },
+      {
+        "label": "50 мл",
+        "price": 9200
+      },
+      {
+        "label": "100 мл",
+        "price": 11800
       }
     ]
   },
