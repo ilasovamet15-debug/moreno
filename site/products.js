@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "tobacco-vanille-edp",
+    "brand": "TOM FORD",
+    "name": "Tobacco Vanille EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 28200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/tobacco-vanille-edp.webp",
+    "color": "#91784F",
+    "colorLight": "#AC997B",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "сильный, шлейфовый",
+    "mood": [
+      "evening",
+      "cozy",
+      "bold"
+    ],
+    "description": "Роскошный и теплый аромат с нотами табачных листьев, специй и сладких гурманских аккордов. Воссоздает атмосферу классического английского клуба для джентльменов.",
+    "notes": {
+      "top": "Табачный лист, специи",
+      "heart": "Бобы тонка, цветок табака, ваниль, какао",
+      "base": "Сухофрукты, древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "30 мл",
+        "price": 13800
+      },
+      {
+        "label": "50 мл",
+        "price": 18800
+      },
+      {
+        "label": "100 мл",
+        "price": 28200
+      }
+    ]
+  },
+  {
     "id": "y-edp",
     "brand": "YVES SAINT LAURENT",
     "name": "Y EDP",
