@@ -1,6 +1,54 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "silver-mountain-water-edp",
+    "brand": "CREED",
+    "name": "Silver Mountain Water EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 26200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/silver-mountain-water-edp.webp",
+    "color": "#CECECF",
+    "colorLight": "#DADADB",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Silver Mountain Water EDP в стеклянном атомайзере 15 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 4400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 6100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 8700
+      },
+      {
+        "label": "50 мл",
+        "price": 23200
+      },
+      {
+        "label": "100 мл",
+        "price": 26200
+      }
+    ]
+  },
+  {
     "id": "acqua-di-gio-pour-homme-edt",
     "brand": "GIORGIO ARMANI",
     "name": "Acqua di Gio Pour Homme EDT",
