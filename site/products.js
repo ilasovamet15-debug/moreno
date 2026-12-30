@@ -1,6 +1,47 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "angel-edp",
+    "brand": "MUGLER",
+    "name": "Angel EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 6200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/angel-edp.webp",
+    "color": "#B4C6D9",
+    "colorLight": "#C6D4E2",
+    "concentration": "Eau de Parfum",
+    "longevity": "10-12 часов",
+    "sillage": "очень сильный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "cozy"
+    ],
+    "description": "Легендарный восточно-гурманский аромат, сочетающий ноты сладкой ванили, пачули и красных ягод. Создает чувственный, узнаваемый и невероятно стойкий шлейф.",
+    "notes": {
+      "top": "сладкая вата, кокос, дыня, бергамот, жасмин, мандарин",
+      "heart": "мед, абрикос, ежевика, слива, орхидея, персик, жасмин, красные ягоды, роза",
+      "base": "пачули, шоколад, карамель, ваниль, бобы тонка, амбра, мускус"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "100 мл",
+        "price": 6200
+      }
+    ]
+  },
+  {
     "id": "terre-d-hermès-edt",
     "brand": "HERMÈS",
     "name": "Terre d'Hermès EDT",
