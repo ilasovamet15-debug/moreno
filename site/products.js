@@ -1,6 +1,75 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "bright-crystal-edt",
+    "brand": "VERSACE",
+    "name": "Bright Crystal EDT",
+    "category": "women",
+    "volume": "15 мл",
+    "price": 1600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/bright-crystal-edt.webp",
+    "color": "#D7AEBA",
+    "colorLight": "#E1C2CB",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный, шлейфовый",
+    "mood": [
+      "fresh",
+      "romantic",
+      "daily"
+    ],
+    "description": "Легкий и свежий цветочно-фруктовый аромат, создающий ощущение сияющей женственности. Идеальный выбор для повседневного использования в теплое время года.",
+    "notes": {
+      "top": "Юзу, гранат, ледяной аккорд",
+      "heart": "Пион, лотос, магнолия",
+      "base": "Мускус, махагони, амбра"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 1600
+      }
+    ]
+  },
+  {
+    "id": "j-adore-edp",
+    "brand": "DIOR",
+    "name": "J'adore EDP",
+    "category": "unisex",
+    "volume": "50 мл",
+    "price": 14800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/j-adore-edp.webp",
+    "color": "#D8C092",
+    "colorLight": "#E1CFAD",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат J'adore EDP в стеклянном атомайзере 5 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1300
+      },
+      {
+        "label": "50 мл",
+        "price": 14800
+      }
+    ]
+  },
+  {
     "id": "l-imperatrice-3-edt",
     "brand": "DOLCE & GABBANA",
     "name": "L'Imperatrice 3 EDT",
