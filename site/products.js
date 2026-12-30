@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "TOM FORD",
     "name": "Bitter Peach EDP",
     "category": "unisex",
-    "volume": "10 мл",
-    "price": 2800,
+    "volume": "50 мл",
+    "price": 28000,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/bitter-peach-edp.webp",
@@ -30,6 +30,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "10 мл (отливант)",
         "price": 2800
+      },
+      {
+        "label": "50 мл",
+        "price": 28000
       }
     ]
   },
