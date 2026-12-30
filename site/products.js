@@ -1,6 +1,50 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "fahrenheit-edt",
+    "brand": "DIOR",
+    "name": "Fahrenheit EDT",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 11800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/fahrenheit-edt.webp",
+    "color": "#AB6643",
+    "colorLight": "#C08C72",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Fahrenheit EDT в стеклянном атомайзере 10 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5800
+      },
+      {
+        "label": "100 мл",
+        "price": 11800
+      }
+    ]
+  },
+  {
     "id": "hacivat-extrait-de-parfum",
     "brand": "NISHANE",
     "name": "Hacivat Extrait de Parfum",
