@@ -1,6 +1,107 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "layton-edp",
+    "brand": "PARFUMS DE MARLY",
+    "name": "Layton EDP",
+    "category": "unisex",
+    "volume": "75 мл",
+    "price": 17800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/layton-edp.webp",
+    "color": "#2F3F55",
+    "colorLight": "#636F7F",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Layton EDP в стеклянном атомайзере 10 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3300
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4300
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6100
+      },
+      {
+        "label": "75 мл",
+        "price": 17800
+      }
+    ]
+  },
+  {
+    "id": "oud-for-greatness-edp",
+    "brand": "INITIO PARFUMS PRIVÉS",
+    "name": "Oud for Greatness EDP",
+    "category": "unisex",
+    "volume": "90 мл",
+    "price": 20800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/oud-for-greatness-edp.webp",
+    "color": "#72644C",
+    "colorLight": "#958A78",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "мощный и шлейфовый",
+    "mood": [
+      "evening",
+      "woody",
+      "bold"
+    ],
+    "description": "Роскошный восточно-древесный аромат, вдохновленный магической силой уда. Композиция сочетает в себе ноты натурального масла уда, шафрана и пачули, создавая гипнотическую и величественную ауру.",
+    "notes": {
+      "top": "Лаванда, Шафран, Мускатный орех",
+      "heart": "Натуральный экстракт уда, Дерево агар",
+      "base": "Пачули, Мускус"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 3100
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 4300
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 5400
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 8600
+      },
+      {
+        "label": "50 мл (отливант)",
+        "price": 15300
+      },
+      {
+        "label": "90 мл",
+        "price": 20800
+      }
+    ]
+  },
+  {
     "id": "soleil-blanc-edp",
     "brand": "TOM FORD",
     "name": "Soleil Blanc EDP",
