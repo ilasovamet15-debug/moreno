@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "silver-mountain-water-edp",
+    "brand": "CREED",
+    "name": "Silver Mountain Water EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 26200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/silver-mountain-water-edp.webp",
+    "color": "#CFCFD0",
+    "colorLight": "#DBDBDB",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "bold"
+    ],
+    "description": "Бодрящий аромат, вдохновленный свежестью альпийских ручьев и морозным горным воздухом. Сочетает цитрусовые ноты с аккордами зеленого чая и черной смородины.",
+    "notes": {
+      "top": "Бергамот, мандарин, нероли",
+      "heart": "Зеленый чай, черная смородина",
+      "base": "Сандал, мускус, петитгрейн, гальбанум"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 4400
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 6100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 8700
+      },
+      {
+        "label": "50 мл",
+        "price": 23200
+      },
+      {
+        "label": "100 мл",
+        "price": 26200
+      }
+    ]
+  },
+  {
     "id": "for-her-edp",
     "brand": "NARCISO RODRIGUEZ",
     "name": "For Her EDP",
