@@ -1,6 +1,92 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "ombre-leather-edp",
+    "brand": "TOM FORD",
+    "name": "Ombre Leather EDP",
+    "category": "unisex",
+    "volume": "30 мл",
+    "price": 5400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/ombre-leather-edp.webp",
+    "color": "#343434",
+    "colorLight": "#666666",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "cozy"
+    ],
+    "description": "Роскошный и глубокий аромат, сочетающий в себе насыщенные кожаные ноты и теплые цветочные аккорды. Передает дух свободы и бескрайних просторов американского Запада.",
+    "notes": {
+      "top": "Кардамон",
+      "heart": "Кожа и Жасмин Самбак",
+      "base": "Пачули, Амбра и Мох"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2600
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3400
+      },
+      {
+        "label": "30 мл",
+        "price": 5400
+      }
+    ]
+  },
+  {
+    "id": "flowerbomb-edp",
+    "brand": "VIKTOR & ROLF",
+    "name": "Flowerbomb EDP",
+    "category": "women",
+    "volume": "50 мл",
+    "price": 6200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/flowerbomb-edp.webp",
+    "color": "#DCB7B4",
+    "colorLight": "#E4C9C6",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "floral",
+      "romantic",
+      "evening"
+    ],
+    "description": "Интенсивный и чувственный цветочный взрыв, сочетающий сладость и элегантность. Культовый аромат, создающий ощущение цветущего сада.",
+    "notes": {
+      "top": "Чай, бергамот, османтус",
+      "heart": "Орхидея, жасмин, роза, фрезия, апельсиновый цвет",
+      "base": "Пачули, мускус, ваниль"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "30 мл",
+        "price": 5000
+      },
+      {
+        "label": "50 мл",
+        "price": 6200
+      }
+    ]
+  },
+  {
     "id": "my-way-edp",
     "brand": "GIORGIO ARMANI",
     "name": "My Way EDP",
