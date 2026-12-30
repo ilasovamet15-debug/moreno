@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "allure-homme-sport-edt",
+    "brand": "CHANEL",
+    "name": "Allure Homme Sport EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 23600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/allure-homme-sport-edt.webp",
+    "color": "#BA9597",
+    "colorLight": "#CBAFB1",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "Умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "woody"
+    ],
+    "description": "Энергичный и чувственный аромат для мужчин, сочетающий свежие цитрусовые ноты с глубокими древесными аккордами. Идеально подходит для активного образа жизни и повседневного использования.",
+    "notes": {
+      "top": "Мандарин, апельсин, морские ноты, альдегиды",
+      "heart": "Нероли, кедр, перец",
+      "base": "Бобы тонка, амбра, ветивер, белый мускус, элеми"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2200
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2900
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5700
+      },
+      {
+        "label": "100 мл",
+        "price": 23600
+      }
+    ]
+  },
+  {
     "id": "l-interdit-edp",
     "brand": "GIVENCHY",
     "name": "L'Interdit EDP",
