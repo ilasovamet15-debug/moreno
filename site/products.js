@@ -50,8 +50,8 @@ window.MORENO_PRODUCTS = [
     "brand": "KILIAN",
     "name": "Angels' Share EDP",
     "category": "unisex",
-    "volume": "20 мл",
-    "price": 7400,
+    "volume": "100 мл",
+    "price": 33000,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/angels-share-edp.webp",
@@ -87,6 +87,14 @@ window.MORENO_PRODUCTS = [
       {
         "label": "20 мл (отливант)",
         "price": 7400
+      },
+      {
+        "label": "30 мл",
+        "price": 13400
+      },
+      {
+        "label": "100 мл",
+        "price": 33000
       }
     ]
   },
