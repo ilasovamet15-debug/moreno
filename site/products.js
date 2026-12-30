@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "TOM FORD",
     "name": "Ombre Leather EDP",
     "category": "unisex",
-    "volume": "30 мл",
-    "price": 5400,
+    "volume": "100 мл",
+    "price": 15600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/ombre-leather-edp.webp",
@@ -38,6 +38,14 @@ window.MORENO_PRODUCTS = [
       {
         "label": "30 мл",
         "price": 5400
+      },
+      {
+        "label": "50 мл",
+        "price": 11800
+      },
+      {
+        "label": "100 мл",
+        "price": 15600
       }
     ]
   },
