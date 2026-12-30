@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "la-nuit-de-l-homme-edt",
+    "brand": "YVES SAINT LAURENT",
+    "name": "La Nuit de L'Homme EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 12600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/la-nuit-de-l-homme-edt.webp",
+    "color": "#7C725D",
+    "colorLight": "#9C9585",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный, интимный",
+    "mood": [
+      "evening",
+      "romantic",
+      "cozy"
+    ],
+    "description": "Элегантный и соблазнительный аромат с контрастными нотами свежести и пряностей. Создает чувственный и загадочный мужской образ для вечернего времени.",
+    "notes": {
+      "top": "Кардамон",
+      "heart": "Лаванда, Виргинский кедр, Бергамот",
+      "base": "Ветивер, Кумарин"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 3000
+      },
+      {
+        "label": "100 мл",
+        "price": 12600
+      }
+    ]
+  },
+  {
     "id": "sì-edp",
     "brand": "GIORGIO ARMANI",
     "name": "Sì EDP",
