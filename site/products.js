@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "n-5-edp",
+    "brand": "CHANEL",
+    "name": "N°5 EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 14800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/n-5-edp.webp",
+    "color": "#DFBB6C",
+    "colorLight": "#E7CC90",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "evening",
+      "floral"
+    ],
+    "description": "Легендарный альдегидно-цветочный аромат, ставший символом абсолютной элегантности и женственности. Роскошная композиция построена вокруг гармонии майской розы и жасмина с пудровым акцентом.",
+    "notes": {
+      "top": "альдегиды, иланг-иланг, нероли, бергамот, персик",
+      "heart": "ирис, жасмин, роза, ландыш",
+      "base": "сандал, ваниль, дубовый мох, пачули, ветивер"
+    },
+    "variants": [
+      {
+        "label": "50 мл",
+        "price": 19000
+      },
+      {
+        "label": "100 мл",
+        "price": 14800
+      }
+    ]
+  },
+  {
     "id": "light-blue-edt",
     "brand": "DOLCE & GABBANA",
     "name": "Light Blue EDT",
