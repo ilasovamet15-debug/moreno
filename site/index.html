@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261230235044" />
+  <link rel="stylesheet" href="styles.css?v=20261230235900" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -338,7 +338,7 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20261230235044"></script>
+  <script src="products.js?v=20261230235900"></script>
 
   <script>
     (() => {
@@ -607,6 +607,50 @@
         'Creed': { origin: 'Париж', desc: 'Аристократическое парфюмерное наследие и редкие натуральные ингредиенты.' }
       };
 
+      const BRAND_ALIASES = {
+        'armani': 'Giorgio Armani',
+        'giorgio armani': 'Giorgio Armani',
+        'creed': 'Creed',
+        'chanel': 'Chanel',
+        'dior': 'Dior',
+        'christian dior': 'Dior',
+        'tom ford': 'Tom Ford',
+        'mfk': 'Maison Francis Kurkdjian',
+        'maison francis kurkdjian': 'Maison Francis Kurkdjian',
+        'ysl': 'Yves Saint Laurent',
+        'yves saint laurent': 'Yves Saint Laurent',
+        'pdm': 'Parfums de Marly',
+        'parfums de marly': 'Parfums de Marly',
+        'initio': 'Initio',
+        'initio parfums prives': 'Initio',
+        'kilian': 'Kilian',
+        'by kilian': 'Kilian',
+        'dolce & gabbana': 'Dolce & Gabbana',
+        'dolce&gabbana': 'Dolce & Gabbana',
+        'd&g': 'Dolce & Gabbana',
+        'louis vuitton': 'Louis Vuitton',
+        'lv': 'Louis Vuitton',
+        'ex nihilo': 'Ex Nihilo',
+        'amouage': 'Amouage',
+        'byredo': 'Byredo',
+        'carolina herrera': 'Carolina Herrera',
+        'escentric molecules': 'Escentric Molecules',
+        'lancome': 'Lancome',
+        'lattafa': 'Lattafa',
+        'le labo': 'Le Labo',
+        'maison crivelli': 'Maison Crivelli',
+        'maison margiela': 'Maison Margiela',
+        'marc-antoine barrois': 'Marc-Antoine Barrois',
+        'narciso rodriguez': 'Narciso Rodriguez',
+        'prada': 'Prada',
+        'roja': 'Roja Parfums',
+        'roja parfums': 'Roja Parfums'
+      };
+
+      const KNOWN_BRAND_META_BY_KEY = Object.fromEntries(
+        Object.entries(KNOWN_BRAND_META).map(([k, v]) => [k.toLowerCase(), v])
+      );
+
       const SOMMELIER_STEPS = [
         {
           question: 'Какое настроение вы ищете в аромате?',
@@ -663,6 +707,17 @@
         const valid = raw.filter(v => v && typeof v.label === 'string' && Number.isFinite(Number(v.price)));
         if (valid.length) return valid.map(v => ({ label: v.label, price: Number(v.price) }));
         return [{ label: String(product.volume || '100 мл'), price: Number(product.price) || 0 }];
+      }
+
+      function normalizeBrandName(raw) {
+        const clean = String(raw || '').replace(/\s+/g, ' ').trim();
+        if (!clean) return '';
+        const low = clean.toLowerCase();
+        return BRAND_ALIASES[low] || clean;
+      }
+
+      function getBrandKey(raw) {
+        return normalizeBrandName(raw).toLowerCase();
       }
 
       function isDecantVariant(variant) {
@@ -977,7 +1032,8 @@
         }
 
         if (state.activeBrand) {
-          list = list.filter(p => p.brand === state.activeBrand);
+          const targetBrandKey = getBrandKey(state.activeBrand);
+          list = list.filter(p => getBrandKey(p.brand) === targetBrandKey);
         }
 
         if (state.sort === 'price-asc') list.sort((a, b) => getDisplayOffer(a).price - getDisplayOffer(b).price);
@@ -1043,22 +1099,31 @@
 
       function renderBrands() {
         const grid = document.getElementById('brands-grid');
-        const counts = new Map();
+        const groups = new Map();
         PRODUCTS.forEach(p => {
-          const name = String(p?.brand || '').trim();
-          if (!name) return;
-          counts.set(name, (counts.get(name) || 0) + 1);
+          const display = normalizeBrandName(p?.brand);
+          if (!display) return;
+          const key = display.toLowerCase();
+          const cur = groups.get(key);
+          if (!cur) {
+            groups.set(key, { name: display, count: 1 });
+          } else {
+            cur.count += 1;
+            const curAllUpper = cur.name === cur.name.toUpperCase();
+            const newAllUpper = display === display.toUpperCase();
+            if (curAllUpper && !newAllUpper) cur.name = display;
+          }
         });
 
-        const brandList = Array.from(counts.entries())
-          .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
-          .map(([name, count]) => {
-            const meta = KNOWN_BRAND_META[name];
-            const word = pluralRu(count, 'аромат', 'аромата', 'ароматов');
+        const brandList = Array.from(groups.entries())
+          .sort((a, b) => b[1].count - a[1].count || a[1].name.localeCompare(b[1].name))
+          .map(([key, info]) => {
+            const meta = KNOWN_BRAND_META_BY_KEY[key];
+            const word = pluralRu(info.count, 'аромат', 'аромата', 'ароматов');
             return {
-              name,
-              origin: meta ? meta.origin : `${count} ${word}`,
-              desc: meta ? meta.desc : `Оригинальные композиции бренда ${name} в каталоге MORENO PARFUM.`
+              name: info.name,
+              origin: meta ? `${meta.origin} • ${info.count} ${word}` : `${info.count} ${word}`,
+              desc: meta ? meta.desc : `Оригинальные композиции бренда ${info.name} в каталоге MORENO PARFUM.`
             };
           });
 
@@ -1393,6 +1458,7 @@
           ? PRODUCTS.filter(p =>
               String(p.name || '').toLowerCase().includes(q) ||
               String(p.brand || '').toLowerCase().includes(q) ||
+              normalizeBrandName(p.brand).toLowerCase().includes(q) ||
               String(p.notes?.top || '').toLowerCase().includes(q) ||
               String(p.notes?.heart || '').toLowerCase().includes(q) ||
               String(p.notes?.base || '').toLowerCase().includes(q)
