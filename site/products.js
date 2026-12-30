@@ -1,6 +1,91 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "soleil-blanc-edp",
+    "brand": "TOM FORD",
+    "name": "Soleil Blanc EDP",
+    "category": "unisex",
+    "volume": "30 мл",
+    "price": 7600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/soleil-blanc-edp.webp",
+    "color": "#DEBB70",
+    "colorLight": "#E6CC93",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Soleil Blanc EDP в стеклянном атомайзере 10 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "30 мл",
+        "price": 7600
+      }
+    ]
+  },
+  {
+    "id": "alien-edp",
+    "brand": "MUGLER",
+    "name": "Alien EDP",
+    "category": "women",
+    "volume": "60 мл",
+    "price": 7400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/alien-edp.webp",
+    "color": "#6C4B6C",
+    "colorLight": "#907890",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "мощный шлейф",
+    "mood": [
+      "evening",
+      "amber",
+      "bold"
+    ],
+    "description": "Легендарный восточно-древесный аромат, построенный вокруг яркой ноты жасмина самбак и глубоких амброво-древесных аккордов. Создает загадочный и гипнотический образ.",
+    "notes": {
+      "top": "Жасмин самбак",
+      "heart": "Кашешное дерево",
+      "base": "Белая амбра"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1800
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2400
+      },
+      {
+        "label": "30 мл",
+        "price": 4600
+      },
+      {
+        "label": "60 мл",
+        "price": 7400
+      }
+    ]
+  },
+  {
     "id": "allure-homme-sport-edt",
     "brand": "CHANEL",
     "name": "Allure Homme Sport EDT",
