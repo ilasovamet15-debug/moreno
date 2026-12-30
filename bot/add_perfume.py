@@ -5,11 +5,10 @@
 - Автоматически читает ключи из .env (без сторонних библиотек).
 - Автоматически вырезает фон (через rembg или встроенный flood-fill) и сохраняет лёгкий прозрачный .webp.
 - Определяет отливант/полноразмер через поиск в сети (ddgs с GEMINI_PROXY) + Gemini API.
-- Передаёт в ИИ контекст соседних уже подписанных объёмов для точной проверки спорных 30–35 мл.
-- Округляет цены вверх в пользу магазина (100 ₽ для отливантов, 200 ₽ для полноразмеров).
+- Поддерживает тестеры (явная подпись в сообщении): наценка 5%, налог 9%, округление вверх до 100 ₽.
+- Округляет цены вверх в пользу магазина (100 ₽ для отливантов и тестеров, 200 ₽ для полноразмеров).
 - Потокобезопасное обновление каталога (CATALOG_LOCK) и бэкапы bot/products.json перед правками.
 - Автоматический cache-busting (products.js?v=... и styles.css?v=...) в site/index.html при публикации.
-- Возвращает ошибки git/AI наружу для отправки уведомлений в Telegram.
 """
 
 from __future__ import annotations
@@ -74,15 +73,30 @@ _load_dotenv_file(BOT_DIR / ".env")
 # ==============================================================================
 TAX_RATE = 0.09          # Налог: 9%
 DECANT_MARKUP = 0.05     # Наценка на отливанты: 5%
+TESTER_MARKUP = 0.05     # Наценка на тестеры: 5% (как на отливанты)
 FULLSIZE_MARKUP = 0.08   # Наценка на полноразмерники: 8%
 
 DECANT_MAX_ML = 20       # Запасное правило (если нет интернета/ключа): <= 20 мл = отливант
-DECANT_KEYWORDS = ("отливант", "отл", "атомайзер", "пробник", "decant", "sample", "тестер 5", "тестер 10")
+DECANT_KEYWORDS = ("отливант", "отл", "атомайзер", "пробник", "decant", "sample")
+TESTER_KEYWORDS = ("тестер", "тест", "tester")
 SET_KEYWORDS = ("набор", "set", "discovery")
+
+VARIANT_TYPE_CYCLE = ("decant", "fullsize", "tester")
+VARIANT_TYPE_RU = {
+    "decant": "отливант",
+    "tester": "тестер",
+    "fullsize": "полноразмер",
+}
+VARIANT_TYPE_TITLE = {
+    "decant": "Отливант",
+    "tester": "Тестер",
+    "fullsize": "Полноразмер",
+}
 
 CALC_MODE = "sequential"  # "sequential" | "additive" | "gross"
 
 ROUND_TO_DECANT = 100
+ROUND_TO_TESTER = 100
 ROUND_TO_FULLSIZE = 200
 
 AUTO_REMOVE_BG = True
@@ -233,6 +247,16 @@ def normalize_name(text: str) -> str:
     return " ".join(cleaned.split())
 
 
+def _normalize_variant_type(value: str | bool | None) -> str | None:
+    if isinstance(value, bool):
+        return "decant" if value else "fullsize"
+    if isinstance(value, str):
+        v = value.strip().lower()
+        if v in ("decant", "tester", "fullsize"):
+            return v
+    return None
+
+
 def parse_volume_ml(volume_raw: str) -> tuple[float, str]:
     text = str(volume_raw).strip().replace(",", ".")
     match = re.search(r"(\d+(?:\.\d+)?)", text)
@@ -245,30 +269,61 @@ def parse_volume_ml(volume_raw: str) -> tuple[float, str]:
     return ml, f"{ml_str} мл"
 
 
-def detect_is_decant(name: str, volume_raw: str, ml: float, is_decant_override: bool | None = None) -> bool:
-    if is_decant_override is not None:
-        return bool(is_decant_override)
+def detect_variant_type(
+    name: str,
+    volume_raw: str,
+    ml: float,
+    type_override: str | bool | None = None,
+) -> str:
+    override = _normalize_variant_type(type_override)
+    if override is not None:
+        return override
     combined = f"{name} {volume_raw}".lower()
     if any(kw in combined for kw in SET_KEYWORDS) or re.search(r"\d+\s*[xх×]\s*\d+", combined):
-        return False
+        return "fullsize"
+    if re.search(r"(?:тестер\w*|\bтест\b|tester\w*)", combined):
+        return "tester"
     if any(kw in combined for kw in DECANT_KEYWORDS):
-        return True
-    return ml <= DECANT_MAX_ML
+        return "decant"
+    return "decant" if ml <= DECANT_MAX_ML else "fullsize"
 
 
-def round_price_up(raw_price: float, is_decant: bool) -> int:
-    step = ROUND_TO_DECANT if is_decant else ROUND_TO_FULLSIZE
+def detect_is_decant(name: str, volume_raw: str, ml: float, is_decant_override: bool | None = None) -> bool:
+    return detect_variant_type(name, volume_raw, ml, type_override=is_decant_override) == "decant"
+
+
+def _round_step_for_type(variant_type: str | bool) -> int:
+    vtype = _normalize_variant_type(variant_type) or "fullsize"
+    if vtype == "decant":
+        return ROUND_TO_DECANT
+    if vtype == "tester":
+        return ROUND_TO_TESTER
+    return ROUND_TO_FULLSIZE
+
+
+def _markup_for_type(variant_type: str | bool) -> float:
+    vtype = _normalize_variant_type(variant_type) or "fullsize"
+    if vtype == "decant":
+        return DECANT_MARKUP
+    if vtype == "tester":
+        return TESTER_MARKUP
+    return FULLSIZE_MARKUP
+
+
+def round_price_up(raw_price: float, variant_type: str | bool) -> int:
+    step = _round_step_for_type(variant_type)
     clean = round(float(raw_price), 2)
     if step and step > 1:
         return int(math.ceil(clean / step) * step)
     return int(math.ceil(clean))
 
 
-def calculate_price(base_price: float, is_decant: bool) -> dict:
+def calculate_price(base_price: float, variant_type: str | bool) -> dict:
     if base_price <= 0:
         raise ValueError("Закупочная цена должна быть больше 0.")
 
-    markup_rate = DECANT_MARKUP if is_decant else FULLSIZE_MARKUP
+    vtype = _normalize_variant_type(variant_type) or "fullsize"
+    markup_rate = _markup_for_type(vtype)
 
     if CALC_MODE == "additive":
         raw_final = base_price * (1 + markup_rate + TAX_RATE)
@@ -286,10 +341,11 @@ def calculate_price(base_price: float, is_decant: bool) -> dict:
         tax_amount = raw_final - with_markup
 
     raw_rounded_rub = int(math.floor(raw_final + 0.5))
-    final_price = round_price_up(raw_final, is_decant)
-    round_step = ROUND_TO_DECANT if is_decant else ROUND_TO_FULLSIZE
+    final_price = round_price_up(raw_final, vtype)
+    round_step = _round_step_for_type(vtype)
 
     return {
+        "variant_type": vtype,
         "base_price": base_price,
         "markup_rate": markup_rate,
         "markup_amount": round(markup_amount, 2),
@@ -862,20 +918,88 @@ def save_products(products: list, auto_publish: bool = True, commit_msg: str = "
         return True, "Сохранено локально."
 
 
-def _variant_sort_key(variant: dict) -> tuple[int, float]:
+def _variant_type(variant: dict) -> str:
     label = str(variant.get("label", "")).lower()
-    is_dec = 0 if any(k in label for k in ("отливант", "атомайзер", "пробник", "decant")) else 1
-    m = re.search(r"(\d+(?:\.\d+)?)", label.replace(",", "."))
-    return (is_dec, float(m.group(1)) if m else 9999.0)
+    if any(k in label for k in ("тестер", "tester")):
+        return "tester"
+    if any(k in label for k in ("отливант", "атомайзер", "пробник", "decant")):
+        return "decant"
+    return "fullsize"
 
 
 def _variant_is_decant(variant: dict) -> bool:
+    return _variant_type(variant) == "decant"
+
+
+def _variant_is_tester(variant: dict) -> bool:
+    return _variant_type(variant) == "tester"
+
+
+def _format_variant_label(base_vol: str, variant_type: str) -> str:
+    if variant_type == "decant":
+        return f"{base_vol} (отливант)"
+    if variant_type == "tester":
+        return f"{base_vol} (тестер)"
+    return base_vol
+
+
+def _variant_sort_key(variant: dict) -> tuple[int, float]:
+    vtype = _variant_type(variant)
+    rank = 0 if vtype == "decant" else (1 if vtype == "tester" else 2)
     label = str(variant.get("label", "")).lower()
-    return any(k in label for k in ("отливант", "атомайзер", "пробник", "decant"))
+    m = re.search(r"(\d+(?:\.\d+)?)", label.replace(",", "."))
+    return (rank, float(m.group(1)) if m else 9999.0)
 
 
 def _clean_volume_from_label(label: str) -> str:
     return re.sub(r"\s*\(.*?\)\s*", "", str(label or "")).strip() or str(label or "")
+
+
+def _next_available_variant_type(product: dict, variant_index: int) -> str | None:
+    variants = product.get("variants") or []
+    if variant_index < 0 or variant_index >= len(variants):
+        return None
+    cur_var = variants[variant_index]
+    cur_type = _variant_type(cur_var)
+    base_vol = _clean_volume_from_label(cur_var.get("label", ""))
+    other_labels = {
+        str(v.get("label") or "")
+        for idx, v in enumerate(variants)
+        if idx != variant_index
+    }
+    start = VARIANT_TYPE_CYCLE.index(cur_type) if cur_type in VARIANT_TYPE_CYCLE else 0
+    for offset in (1, 2):
+        cand = VARIANT_TYPE_CYCLE[(start + offset) % len(VARIANT_TYPE_CYCLE)]
+        if _format_variant_label(base_vol, cand) not in other_labels:
+            return cand
+    return None
+
+
+def _match_variant(variants: list[dict], vol_query: str) -> dict | None:
+    q = vol_query.strip().lower()
+    if not q:
+        return None
+    q_clean = re.sub(r"[()]", " ", q)
+    q_tokens = [t for t in q_clean.split() if t]
+
+    if re.search(r"(?:тестер\w*|\bтест\b|tester\w*)", q_clean):
+        pools = [[v for v in variants if _variant_type(v) == "tester"]]
+    elif re.search(r"(?:отливант\w*|отлив\b|\bотл\b|атомайзер\w*|пробник\w*|decant\w*)", q_clean):
+        pools = [[v for v in variants if _variant_type(v) == "decant"]]
+    else:
+        pools = [
+            [v for v in variants if _variant_type(v) == "fullsize"],
+            [v for v in variants if _variant_type(v) == "tester"],
+            [v for v in variants if _variant_type(v) == "decant"],
+        ]
+
+    for pool in pools:
+        for v in pool:
+            lbl = str(v.get("label", "")).lower()
+            lbl_clean = re.sub(r"[()]", " ", lbl)
+            if q in lbl or (q_tokens and all(tok in lbl_clean for tok in q_tokens)):
+                return v
+    return None
 
 
 def _sync_card_primary_display(product: dict) -> None:
@@ -884,9 +1008,17 @@ def _sync_card_primary_display(product: dict) -> None:
         return
     variants.sort(key=_variant_sort_key)
     product["variants"] = variants
-    fullsizes = [v for v in variants if not _variant_is_decant(v)]
-    primary = fullsizes[-1] if fullsizes else variants[-1]
-    product["volume"] = _clean_volume_from_label(primary["label"])
+    fullsizes = [v for v in variants if _variant_type(v) == "fullsize"]
+    testers = [v for v in variants if _variant_type(v) == "tester"]
+    if fullsizes:
+        primary = fullsizes[-1]
+        product["volume"] = _clean_volume_from_label(primary["label"])
+    elif testers:
+        primary = testers[-1]
+        product["volume"] = primary["label"]
+    else:
+        primary = variants[-1]
+        product["volume"] = _clean_volume_from_label(primary["label"])
     product["price"] = primary["price"]
 
 
@@ -949,8 +1081,7 @@ def set_variant_price_manual(product_id: str, vol_query: str, new_price: int, au
         target = next((p for p in products if p.get("id") == product_id), None)
         if not target:
             raise ValueError(f"Товар '{product_id}' не найден.")
-        q = vol_query.strip().lower()
-        matched = next((v for v in (target.get("variants") or []) if q in str(v.get("label", "")).lower()), None)
+        matched = _match_variant(target.get("variants") or [], vol_query)
         if not matched:
             raise ValueError(f"Объём «{vol_query}» не найден.")
         old_price = int(matched.get("price") or 0)
@@ -959,6 +1090,7 @@ def set_variant_price_manual(product_id: str, vol_query: str, new_price: int, au
         meta_vars = dict(meta.get("variants") or {})
         lbl = str(matched["label"])
         vm = dict(meta_vars.get(lbl) or {})
+        vm["type"] = _variant_type(matched)
         vm["final_price"] = int(new_price)
         vm["manual_override"] = True
         meta_vars[lbl] = vm
@@ -968,7 +1100,12 @@ def set_variant_price_manual(product_id: str, vol_query: str, new_price: int, au
         return {"product": target, "label": lbl, "old_price": old_price, "new_price": int(new_price), "publish_ok": pub_ok, "publish_msg": pub_msg}
 
 
-def toggle_variant_type(product_id: str, variant_index: int, auto_publish: bool = True) -> dict:
+def toggle_variant_type(
+    product_id: str,
+    variant_index: int,
+    auto_publish: bool = True,
+    target_type: str | None = None,
+) -> dict:
     with CATALOG_LOCK:
         products = load_products()
         target = next((p for p in products if p.get("id") == product_id), None)
@@ -981,9 +1118,12 @@ def toggle_variant_type(product_id: str, variant_index: int, auto_publish: bool 
         var = variants[variant_index]
         old_label = str(var.get("label") or "")
         old_price = int(var.get("price") or 0)
-        new_is_decant = not _variant_is_decant(var)
         base_vol = _clean_volume_from_label(old_label)
-        new_label = f"{base_vol} (отливант)" if new_is_decant else base_vol
+
+        new_type = _normalize_variant_type(target_type) or _next_available_variant_type(target, variant_index)
+        if new_type is None:
+            raise ValueError(f"Все типы для объёма «{base_vol}» уже есть в этой карточке.")
+        new_label = _format_variant_label(base_vol, new_type)
 
         for idx, other in enumerate(variants):
             if idx != variant_index and str(other.get("label") or "") == new_label:
@@ -1002,24 +1142,24 @@ def toggle_variant_type(product_id: str, variant_index: int, auto_publish: bool 
                 pass
 
         if base_price is not None:
-            calc = calculate_price(base_price, new_is_decant)
+            calc = calculate_price(base_price, new_type)
             new_price = calc["final_price"]
             meta_vars[new_label] = {
-                "type": "decant" if new_is_decant else "fullsize",
+                "type": new_type,
                 "base_price": base_price,
                 "markup_percent": int(calc["markup_rate"] * 100),
                 "tax_percent": int(calc["tax_rate"] * 100),
                 "final_price": new_price,
             }
         else:
-            new_price = round_price_up(old_price, new_is_decant)
-            meta_vars[new_label] = {"type": "decant" if new_is_decant else "fullsize", "final_price": new_price}
+            new_price = round_price_up(old_price, new_type)
+            meta_vars[new_label] = {"type": new_type, "final_price": new_price}
 
         var["label"] = new_label
         var["price"] = new_price
         target["_meta"] = {"variants": meta_vars}
 
-        if not new_is_decant:
+        if new_type != "decant":
             if target.get("category") == "decants":
                 target["category"] = "unisex"
             if target.get("concentration") == "Отливант EDP":
@@ -1033,7 +1173,8 @@ def toggle_variant_type(product_id: str, variant_index: int, auto_publish: bool 
             "new_label": new_label,
             "old_price": old_price,
             "new_price": new_price,
-            "new_is_decant": new_is_decant,
+            "new_type": new_type,
+            "new_is_decant": new_type == "decant",
             "publish_ok": pub_ok,
             "publish_msg": pub_msg,
         }
@@ -1052,7 +1193,7 @@ def recalculate_all_prices(auto_publish: bool = True) -> tuple[int, int, bool, s
             for v in (p.get("variants") or []):
                 lbl = str(v.get("label") or "")
                 old_price = int(v.get("price") or 0)
-                is_dec = _variant_is_decant(v)
+                vtype = _variant_type(v)
                 vm = meta_vars.get(lbl)
                 if isinstance(vm, dict) and vm.get("manual_override"):
                     continue
@@ -1065,17 +1206,17 @@ def recalculate_all_prices(auto_publish: bool = True) -> tuple[int, int, bool, s
                     except (TypeError, ValueError):
                         pass
                 if base_price is not None:
-                    calc = calculate_price(base_price, is_dec)
+                    calc = calculate_price(base_price, vtype)
                     new_price = calc["final_price"]
                     meta_vars[lbl] = {
-                        "type": "decant" if is_dec else "fullsize",
+                        "type": vtype,
                         "base_price": base_price,
                         "markup_percent": int(calc["markup_rate"] * 100),
                         "tax_percent": int(calc["tax_rate"] * 100),
                         "final_price": new_price,
                     }
                 else:
-                    new_price = round_price_up(old_price, is_dec)
+                    new_price = round_price_up(old_price, vtype)
                 if new_price != old_price:
                     v["price"] = new_price
                     changed_variants += 1
@@ -1127,19 +1268,29 @@ def add_perfume(
     category_override: str = "",
     description: str = "",
     is_decant_override: bool | None = None,
+    variant_type_override: str | None = None,
     use_ai: bool = True,
     auto_publish: bool = True,
 ) -> dict:
     ml, volume_label = parse_volume_ml(volume_raw)
 
-    if is_decant_override is None and use_ai and AI_AUTO_DETECT_TYPE and has_gemini_key():
-        ai_cls = classify_variants_via_ai(name, brand, [(volume_raw, ml, base_price)])
-        is_decant = ai_cls["decisions"][0][0]
-    else:
-        is_decant = detect_is_decant(name, volume_raw, ml, is_decant_override=is_decant_override)
+    explicit_type = _normalize_variant_type(variant_type_override)
+    if explicit_type is None:
+        explicit_type = _normalize_variant_type(is_decant_override)
 
-    calc = calculate_price(base_price, is_decant)
-    variant_label = f"{volume_label} (отливант)" if is_decant else volume_label
+    if explicit_type is not None:
+        vtype = explicit_type
+    elif re.search(r"(?:тестер\w*|\bтест\b|tester\w*)", f"{name} {volume_raw}".lower()):
+        vtype = "tester"
+    elif use_ai and AI_AUTO_DETECT_TYPE and has_gemini_key():
+        ai_cls = classify_variants_via_ai(name, brand, [(volume_raw, ml, base_price)])
+        vtype = "decant" if ai_cls["decisions"][0][0] else "fullsize"
+    else:
+        vtype = detect_variant_type(name, volume_raw, ml)
+
+    is_decant = vtype == "decant"
+    calc = calculate_price(base_price, vtype)
+    variant_label = _format_variant_label(volume_label, vtype)
     clean_brand = brand.strip() or DEFAULT_BRAND
     ai_used = False
 
@@ -1160,7 +1311,7 @@ def add_perfume(
 
             if clean_brand != DEFAULT_BRAND and existing.get("brand") == DEFAULT_BRAND:
                 existing["brand"] = clean_brand
-            if not is_decant:
+            if vtype != "decant":
                 if category_override in ("women", "men", "unisex", "sets"):
                     existing["category"] = category_override
                 elif existing.get("category") == "decants":
@@ -1189,7 +1340,7 @@ def add_perfume(
             meta = existing.get("_meta") or {}
             meta_vars = dict(meta.get("variants") or {})
             meta_vars[variant_label] = {
-                "type": "decant" if is_decant else "fullsize",
+                "type": vtype,
                 "base_price": base_price,
                 "markup_percent": int(calc["markup_rate"] * 100),
                 "tax_percent": int(calc["tax_rate"] * 100),
@@ -1200,7 +1351,8 @@ def add_perfume(
             pub_ok, pub_msg = save_products(products, auto_publish=auto_publish, commit_msg=f"bot: update {product_id}")
             return {
                 "product": existing, "merged": True, "calc": calc,
-                "variant_label": variant_label, "is_decant": is_decant,
+                "variant_label": variant_label, "variant_type": vtype,
+                "is_decant": is_decant, "is_tester": vtype == "tester",
                 "ai_used": ai_used, "publish_ok": pub_ok, "publish_msg": pub_msg,
             }
 
@@ -1215,21 +1367,28 @@ def add_perfume(
         image_path = prepare_photo(photo_input, product_id)
         color_main, color_light = extract_photo_colors(image_path)
 
-        if is_decant:
+        if vtype == "decant":
             category = category_override if category_override in ("women", "men", "unisex", "sets") else "decants"
             concentration = "Отливант EDP"
             default_desc = f"Оригинальный аромат {name} в стеклянном атомайзере {volume_label}."
+            display_vol = volume_label
+        elif vtype == "tester":
+            category = category_override if category_override in ("women", "men", "unisex", "sets") else "unisex"
+            concentration = "Eau de Parfum"
+            default_desc = f"Оригинальный тестер {name} ({volume_label}). Проверка батч-кода перед отправкой."
+            display_vol = variant_label
         else:
             category = category_override if category_override in ("women", "men", "unisex", "sets") else "unisex"
             concentration = "Eau de Parfum"
             default_desc = f"Оригинальный полноразмерный флакон {name} ({volume_label}). Проверка батч-кода перед отправкой."
+            display_vol = volume_label
 
         new_product = {
             "id": product_id,
             "brand": clean_brand,
             "name": name.strip(),
             "category": category,
-            "volume": volume_label,
+            "volume": display_vol,
             "price": calc["final_price"],
             "stock": "ok",
             "stockText": "В наличии",
@@ -1246,7 +1405,7 @@ def add_perfume(
             "_meta": {
                 "variants": {
                     variant_label: {
-                        "type": "decant" if is_decant else "fullsize",
+                        "type": vtype,
                         "base_price": base_price,
                         "markup_percent": int(calc["markup_rate"] * 100),
                         "tax_percent": int(calc["tax_rate"] * 100),
@@ -1266,7 +1425,8 @@ def add_perfume(
         pub_ok, pub_msg = save_products(products, auto_publish=auto_publish, commit_msg=f"bot: add {product_id}")
         return {
             "product": new_product, "merged": False, "calc": calc,
-            "variant_label": variant_label, "is_decant": is_decant,
+            "variant_label": variant_label, "variant_type": vtype,
+            "is_decant": is_decant, "is_tester": vtype == "tester",
             "ai_used": ai_used, "publish_ok": pub_ok, "publish_msg": pub_msg,
         }
 
@@ -1288,10 +1448,10 @@ def interactive_loop() -> None:
             except ValueError as err:
                 print(f"Ошибка: {err}")
                 continue
-            t_in = input("Отливант? [д/н/Enter=авто]: ").strip().lower()
-            is_dec = True if t_in in ("д", "да", "y") else (False if t_in in ("н", "нет", "n") else None)
+            t_in = input("Тип? [о=отливант / т=тестер / п=полноразмер / Enter=авто]: ").strip().lower()
+            vtype = {"о": "decant", "д": "decant", "т": "tester", "п": "fullsize", "н": "fullsize"}.get(t_in)
             photo = input("Фото (путь/URL): ").strip()
-            res = add_perfume(name, volume_raw, base_price, photo, brand, is_decant_override=is_dec)
+            res = add_perfume(name, volume_raw, base_price, photo, brand, variant_type_override=vtype)
             print(f"Готово: {res['product']['name']} — {res['calc']['final_price']} ₽ ({res['publish_msg']})")
         elif choice == "2":
             for i, p in enumerate(load_products(), 1):

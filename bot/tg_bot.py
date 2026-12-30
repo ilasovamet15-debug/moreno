@@ -4,9 +4,9 @@
 Telegram-бот для загрузки и управления товарами MORENO PARFUM.
 - Чтение ключей из .env (BOT_TOKEN, GEMINI_API_KEY, GEMINI_PROXY).
 - Автоопределение отливант/полноразмер (ddgs + Gemini с контекстом соседних позиций).
-- Расширенное меню /edit: тип объёма, статус наличия (В наличии / Мало / Нет), категория (муж/жен/унисекс).
+- Поддержка тестеров по явной подписи (строка «100 мл тестер - 8500» или заголовок «Тестеры»).
+- Расширенное меню /edit: тип объёма (Отливант / Полноразмер / Тестер), наличие, категория.
 - Ручная смена цены: /price <id> <объём> <цена>.
-- Уведомления об ошибках git push и Gemini API прямо в чат админа.
 """
 
 from __future__ import annotations
@@ -29,6 +29,9 @@ DECANT_HEADERS = {
     "отливант", "отливанты", "отлив", "отл",
     "атомайзер", "атомайзеры", "пробник", "пробники",
     "decant", "decants", "sample", "samples", "да", "отливант да",
+}
+TESTER_HEADERS = {
+    "тестер", "тестеры", "тест", "tester", "testers",
 }
 FULLSIZE_HEADERS = {
     "полноразмер", "полноразмеры", "полноразмерник", "полноразмерники",
@@ -65,31 +68,38 @@ def _normalize_header(line: str) -> str:
     return re.sub(r"^[\s\-–—•\*:.,]+|[\s\-–—•\*:.,]+$", "", line.strip().lower())
 
 
-def _parse_section_header(line: str) -> bool | None:
+def _parse_section_header(line: str) -> str | None:
     cleaned = _normalize_header(line)
+    if cleaned in TESTER_HEADERS:
+        return "tester"
     if cleaned in DECANT_HEADERS:
-        return True
+        return "decant"
     if cleaned in FULLSIZE_HEADERS:
-        return False
+        return "fullsize"
     return None
 
 
-def _extract_inline_type(text: str) -> bool | None:
+def _extract_inline_type(text: str) -> str | None:
     low = text.strip().lower()
     if not low:
         return None
-    if _normalize_header(low) in DECANT_HEADERS:
-        return True
-    if _normalize_header(low) in FULLSIZE_HEADERS:
-        return False
+    norm = _normalize_header(low)
+    if norm in TESTER_HEADERS:
+        return "tester"
+    if norm in DECANT_HEADERS:
+        return "decant"
+    if norm in FULLSIZE_HEADERS:
+        return "fullsize"
+    if re.search(r"(?:тестер\w*|\bтест\b|tester\w*)", low):
+        return "tester"
     if re.search(r"(?:не\s*отливант|полноразмер\w*|\bполн\b|флакон\w*|\bфл\b|full[\s-]?size|\bfull\b)", low):
-        return False
+        return "fullsize"
     if re.search(r"(?:отливант\w*|отлив\b|\bотл\b|атомайзер\w*|пробник\w*|decant\w*|sample\w*)", low):
-        return True
+        return "decant"
     return None
 
 
-def _parse_variant_line(line: str) -> tuple[str, float, bool | None] | None:
+def _parse_variant_line(line: str) -> tuple[str, float, str | None] | None:
     m_vol = VOL_UNIT_RE.search(line)
     if not m_vol:
         return None
@@ -97,7 +107,8 @@ def _parse_variant_line(line: str) -> tuple[str, float, bool | None] | None:
     rest = (line[:m_vol.start()] + " " + line[m_vol.end():]).strip()
     inline_type = _extract_inline_type(rest)
     cleaned = re.sub(
-        r"(?:не\s*отливант|полноразмер\w*|\bполн\b|флакон\w*|\bфл\b|full[\s-]?size|\bfull\b|"
+        r"(?:тестер\w*|\bтест\b|tester\w*|"
+        r"не\s*отливант|полноразмер\w*|\bполн\b|флакон\w*|\bфл\b|full[\s-]?size|\bfull\b|"
         r"отливант\w*|отлив\b|\bотл\b|атомайзер\w*|пробник\w*|decant\w*|sample\w*|руб\.?|р\.?|₽|\(|\))",
         " ", rest, flags=re.IGNORECASE,
     )
@@ -112,12 +123,15 @@ def _parse_variant_line(line: str) -> tuple[str, float, bool | None] | None:
 def parse_message_payload(text: str) -> dict:
     lines = [line.strip() for line in text.strip().splitlines() if line.strip()]
     if len(lines) < 2:
-        raise ValueError("Слишком короткое сообщение. Пример:\nSauvage\n10 мл - 1100\n100 мл - 14000\nDior\nмуж")
+        raise ValueError(
+            "Слишком короткое сообщение. Пример:\n"
+            "Sauvage\n10 мл - 1100\n100 мл тестер - 9500\n100 мл - 14000\nDior\nмуж"
+        )
     name: str | None = None
     brand = ap.DEFAULT_BRAND
     category = ""
-    current_section: bool | None = None
-    variants: list[tuple[str, float, bool | None]] = []
+    current_section: str | None = None
+    variants: list[tuple[str, float, str | None]] = []
     other_lines: list[str] = []
 
     for line in lines:
@@ -152,10 +166,14 @@ def _build_edit_keyboard(product: dict) -> types.InlineKeyboardMarkup:
     kb = types.InlineKeyboardMarkup(row_width=3)
     p_hash = ap.product_id_hash(product.get("id", ""))
     for idx, v in enumerate(product.get("variants") or []):
-        is_dec = ap._variant_is_decant(v)
+        cur_type = ap._variant_type(v)
+        next_type = ap._next_available_variant_type(product, idx)
         vol = ap._clean_volume_from_label(v.get("label", ""))
-        btn_text = f"🔄 {vol}: Отливант → Полноразмер" if is_dec else f"🔄 {vol}: Полноразмер → Отливант"
-        kb.row(types.InlineKeyboardButton(text=btn_text, callback_data=f"tv:{p_hash}:{idx}"))
+        cur_title = ap.VARIANT_TYPE_TITLE.get(cur_type, cur_type)
+        if next_type:
+            next_title = ap.VARIANT_TYPE_TITLE.get(next_type, next_type)
+            btn_text = f"🔄 {vol}: {cur_title} → {next_title}"
+            kb.row(types.InlineKeyboardButton(text=btn_text, callback_data=f"tv:{p_hash}:{idx}"))
 
     cur_stock = product.get("stock", "ok")
     stock_label = ap.STOCK_STATES.get(cur_stock, "В наличии")
@@ -197,7 +215,8 @@ def cmd_start(message):
         message,
         "✨ <b>MORENO PARFUM — Загрузчик</b>\n"
         f"🤖 Gemini: {ai_status}\n"
-        f"💰 Округление вверх: отливанты до <b>{ap.ROUND_TO_DECANT} ₽</b>, полноразмеры до <b>{ap.ROUND_TO_FULLSIZE} ₽</b>\n\n"
+        f"💰 Округление вверх: отливанты/тестеры до <b>{ap.ROUND_TO_DECANT} ₽</b> (наценка 5%), полноразмеры до <b>{ap.ROUND_TO_FULLSIZE} ₽</b> (8%)\n"
+        "🧪 Тестеры подписывайте: <code>100 мл тестер - 9500</code> или строкой <code>Тестеры</code> выше.\n\n"
         "<b>Команды:</b>\n"
         "/list — список товаров\n"
         "/edit <code>id</code> — тип объёма, наличие, категория\n"
@@ -207,7 +226,7 @@ def cmd_start(message):
         "/testai — проверить Gemini API\n"
         "/fixbg — фото в .webp без фона\n"
         "/del <code>id</code> — удалить карточку\n"
-        "/delvar <code>id</code> <code>10 мл</code> — удалить объём\n"
+        "/delvar <code>id</code> <code>100 тестер</code> — удалить объём\n"
         "/id — ваш Telegram ID",
         parse_mode="HTML",
     )
@@ -247,13 +266,19 @@ def cmd_recalc(message):
 def cmd_price(message):
     if not is_admin(message):
         return
-    parts = message.text.split(maxsplit=3)
+    parts = message.text.split()
     if len(parts) < 4:
-        bot.reply_to(message, "Формат: <code>/price id объём цена</code>\nПример: <code>/price sauvage 100 16500</code>", parse_mode="HTML")
+        bot.reply_to(
+            message,
+            "Формат: <code>/price id объём цена</code>\n"
+            "Пример: <code>/price sauvage 100 16500</code> или <code>/price sauvage 100 тестер 9500</code>",
+            parse_mode="HTML",
+        )
         return
     try:
-        prod_id, vol_q = parts[1].strip(), parts[2].strip()
-        new_p = int(round(float(parts[3].replace(" ", "").replace(",", "."))))
+        prod_id = parts[1].strip()
+        vol_q = " ".join(parts[2:-1]).strip()
+        new_p = int(round(float(parts[-1].replace(",", "."))))
         res = ap.set_variant_price_manual(prod_id, vol_q, new_p, auto_publish=True)
     except Exception as err:
         bot.reply_to(message, f"❌ {esc(err)}", parse_mode="HTML")
@@ -349,9 +374,9 @@ def cmd_delvar(message):
         return
     parts = message.text.split(maxsplit=2)
     if len(parts) < 3:
-        bot.reply_to(message, "Формат: <code>/delvar id_товара 10 мл</code>", parse_mode="HTML")
+        bot.reply_to(message, "Формат: <code>/delvar id_товара 10 мл</code> или <code>/delvar id_товара 100 тестер</code>", parse_mode="HTML")
         return
-    prod_id, vol_query = parts[1].strip(), parts[2].strip().lower()
+    prod_id, vol_query = parts[1].strip(), parts[2].strip()
     with ap.CATALOG_LOCK:
         ap.backup_products_json("delvar")
         products = ap.load_products()
@@ -360,19 +385,29 @@ def cmd_delvar(message):
             bot.reply_to(message, f"❌ Товар <code>{esc(prod_id)}</code> не найден.", parse_mode="HTML")
             return
         variants = target.get("variants") or []
-        new_variants = [v for v in variants if vol_query not in v.get("label", "").lower()]
-        if len(new_variants) == len(variants):
-            bot.reply_to(message, f"❌ Объём «{esc(parts[2])}» не найден.", parse_mode="HTML")
+        matched = ap._match_variant(variants, vol_query)
+        if not matched:
+            bot.reply_to(message, f"❌ Объём «{esc(vol_query)}» не найден.", parse_mode="HTML")
             return
+        new_variants = [v for v in variants if v is not matched]
         if not new_variants:
             products = [p for p in products if p.get("id") != prod_id]
             ok, msg = ap.save_products(products, commit_msg=f"bot: delete {prod_id}")
             bot.reply_to(message, f"🗑 Удалён последний объём — карточка удалена.\n{_publish_status_line(ok, msg)}", parse_mode="HTML")
             return
         target["variants"] = new_variants
+        meta = target.get("_meta") or {}
+        meta_vars = dict(meta.get("variants") or {})
+        meta_vars.pop(str(matched.get("label") or ""), None)
+        if meta_vars:
+            target["_meta"] = {"variants": meta_vars}
         ap._sync_card_primary_display(target)
         ok, msg = ap.save_products(products, commit_msg=f"bot: remove variant {prod_id}")
-        bot.reply_to(message, f"✂️ Объём удалён из <b>{esc(target['name'])}</b>.\n{_publish_status_line(ok, msg)}", parse_mode="HTML")
+        bot.reply_to(
+            message,
+            f"✂️ Объём «{esc(matched['label'])}» удалён из <b>{esc(target['name'])}</b>.\n{_publish_status_line(ok, msg)}",
+            parse_mode="HTML",
+        )
 
 
 @bot.callback_query_handler(func=lambda call: bool(call.data and call.data.startswith(("tv:", "st:", "ct:"))))
@@ -390,7 +425,7 @@ def on_edit_callback(call):
     try:
         if action == "tv":
             res = ap.toggle_variant_type(target["id"], int(parts[2]), auto_publish=True)
-            kind = "отливант" if res["new_is_decant"] else "полноразмер"
+            kind = ap.VARIANT_TYPE_RU.get(res["new_type"], res["new_type"])
             note = f"✅ {esc(res['old_label'])} → <b>{esc(res['new_label'])}</b> ({kind}, <b>{fmt_rub(res['new_price'])} ₽</b>)\n{_publish_status_line(res['publish_ok'], res['publish_msg'])}"
             toast = f"{kind}: {fmt_rub(res['new_price'])} ₽"
         elif action == "st":
@@ -433,13 +468,13 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
         untyped_for_ai: list[tuple[str, float, float]] = []
         known_context: list[tuple[float, float, bool]] = []
 
-        for idx, (vol_raw, base_price, is_dec) in enumerate(payload["variants"]):
+        for idx, (vol_raw, base_price, vtype) in enumerate(payload["variants"]):
             ml, _ = ap.parse_volume_ml(vol_raw)
-            if is_dec is None:
+            if vtype is None:
                 untyped_indices.append(idx)
                 untyped_for_ai.append((vol_raw, ml, base_price))
-            else:
-                known_context.append((ml, base_price, is_dec))
+            elif vtype in ("decant", "fullsize"):
+                known_context.append((ml, base_price, vtype == "decant"))
 
         if untyped_for_ai:
             status_msg = bot.reply_to(message, "⏳ Проверяю объёмы в сети и считаю цены...")
@@ -448,12 +483,12 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
             for local_i, orig_idx in enumerate(untyped_indices):
                 dec_flag, reason = ai_cls_info["decisions"][local_i]
                 vr, bp, _ = resolved[orig_idx]
-                resolved[orig_idx] = (vr, bp, dec_flag)
+                resolved[orig_idx] = (vr, bp, "decant" if dec_flag else "fullsize")
                 reasons_by_idx[orig_idx] = reason
             payload["variants"] = resolved
 
         total_vars = len(payload["variants"])
-        for idx, (volume_raw, base_price, is_decant) in enumerate(payload["variants"]):
+        for idx, (volume_raw, base_price, vtype) in enumerate(payload["variants"]):
             res = ap.add_perfume(
                 name=payload["name"],
                 volume_raw=volume_raw,
@@ -461,7 +496,7 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
                 photo_input=temp_photo_path if idx == 0 else "",
                 brand=payload["brand"],
                 category_override=payload["category"],
-                is_decant_override=is_decant,
+                variant_type_override=vtype,
                 use_ai=(idx == 0),
                 auto_publish=(idx == total_vars - 1),
             )
@@ -490,7 +525,7 @@ def handle_add_product(message, text: str, temp_photo_path: str = ""):
     header = "🔄 <b>Карточка обновлена!</b>" if was_existing_card else "✅ <b>Новая карточка добавлена!</b>"
 
     added_lines = [
-        f" • <b>{esc(r['variant_label'])}</b> ({'отливант' if r['is_decant'] else 'полноразмер'}"
+        f" • <b>{esc(r['variant_label'])}</b> ({ap.VARIANT_TYPE_RU.get(r['variant_type'], r['variant_type'])}"
         f"{f' — <i>{esc(reasons_by_idx[i])}</i>' if i in reasons_by_idx else ''}): "
         f"{fmt_rub(r['calc']['base_price'])} ₽ → <b>{fmt_rub(r['calc']['final_price'])} ₽</b>"
         for i, r in enumerate(results)
@@ -524,7 +559,7 @@ def on_photo(message):
     if not is_admin(message):
         return
     if not message.caption:
-        bot.reply_to(message, "Добавьте подпись к фото:\n<code>Sauvage\n10 мл - 1100\n100 мл - 14000\nDior</code>", parse_mode="HTML")
+        bot.reply_to(message, "Добавьте подпись к фото:\n<code>Sauvage\n10 мл - 1100\n100 мл тестер - 9500\n100 мл - 14000\nDior</code>", parse_mode="HTML")
         return
     file_info = bot.get_file(message.photo[-1].file_id)
     ext = Path(file_info.file_path).suffix or ".jpg"
