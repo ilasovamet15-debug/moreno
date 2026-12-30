@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "for-her-edp",
+    "brand": "NARCISO RODRIGUEZ",
+    "name": "For Her EDP",
+    "category": "women",
+    "volume": "50 мл",
+    "price": 6200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/for-her-edp.webp",
+    "color": "#E9CEC9",
+    "colorLight": "#EEDAD6",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "floral",
+      "cozy"
+    ],
+    "description": "Культовый мускусный аромат, воплощающий чувственность и элегантность современной женщины. Гармонично сочетает цветочные и древесные аккорды с глубоким звучанием амбры.",
+    "notes": {
+      "top": "роза, персик",
+      "heart": "мускус, амбра",
+      "base": "пачули, сандал"
+    },
+    "variants": [
+      {
+        "label": "30 мл",
+        "price": 5000
+      },
+      {
+        "label": "50 мл",
+        "price": 6200
+      }
+    ]
+  },
+  {
     "id": "acqua-di-gio-pour-homme-edt",
     "brand": "GIORGIO ARMANI",
     "name": "Acqua di Gio Pour Homme EDT",
