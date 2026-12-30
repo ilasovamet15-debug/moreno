@@ -1,6 +1,39 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "bitter-peach-edp",
+    "brand": "TOM FORD",
+    "name": "Bitter Peach EDP",
+    "category": "unisex",
+    "volume": "10 мл",
+    "price": 2800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/bitter-peach-edp.webp",
+    "color": "#DF9568",
+    "colorLight": "#E7AF8D",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "cozy"
+    ],
+    "description": "Роскошный и чувственный восточно-фруктовый аромат, сочетающий в себе спелую сладость персика и глубокие пряные ноты. Композиция пленяет своей соблазнительной и насыщенной многогранностью.",
+    "notes": {
+      "top": "Персик, красный апельсин, кардамон, гелиотроп",
+      "heart": "Ром, коньяк, давана, жасмин",
+      "base": "Индонезийские пачули, бобы тонка, сандал, ваниль, кашмеран, бензоин, стиракс, лабданум"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2800
+      }
+    ]
+  },
+  {
     "id": "fahrenheit-edt",
     "brand": "DIOR",
     "name": "Fahrenheit EDT",
@@ -214,8 +247,8 @@ window.MORENO_PRODUCTS = [
         "price": 1600
       },
       {
-        "label": "30 мл",
-        "price": 3800
+        "label": "30 мл (тестер)",
+        "price": 3600
       },
       {
         "label": "50 мл",
