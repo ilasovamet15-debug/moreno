@@ -1,6 +1,96 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "coco-mademoiselle-edp",
+    "brand": "CHANEL",
+    "name": "Coco Mademoiselle EDP",
+    "category": "women",
+    "volume": "35 мл",
+    "price": 12800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/coco-mademoiselle-edp.webp",
+    "color": "#E9C8B4",
+    "colorLight": "#EED5C6",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "floral",
+      "evening"
+    ],
+    "description": "Легендарный восточно-свежий аромат с цитрусовым началом и чувственным цветочным сердцем. Воплощение независимой и элегантной женщины.",
+    "notes": {
+      "top": "апельсин, мандарин, бергамот, цвет апельсина",
+      "heart": "турецкая роза, жасмин, мимоза, иланг-иланг",
+      "base": "пачули, белый мускус, ваниль, ветивер, опопонакс, бобы тонка"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3200
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4500
+      },
+      {
+        "label": "35 мл",
+        "price": 12800
+      }
+    ]
+  },
+  {
+    "id": "angels-share-edp",
+    "brand": "KILIAN",
+    "name": "Angels' Share EDP",
+    "category": "unisex",
+    "volume": "20 мл",
+    "price": 7400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/angels-share-edp.webp",
+    "color": "#C09460",
+    "colorLight": "#CFAE87",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "evening",
+      "amber",
+      "cozy"
+    ],
+    "description": "Роскошный восточно-гурманский аромат, вдохновленный коньячными погребами основателя бренда. Композиция раскрывается опьяняющими нотами коньяка, теплой корицы и изысканного дуба.",
+    "notes": {
+      "top": "Коньяк",
+      "heart": "Корица, дуб, бобы тонка",
+      "base": "Пралине, ваниль, сандал"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1900
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 4700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 7400
+      }
+    ]
+  },
+  {
     "id": "bal-d-afrique-edp",
     "brand": "BYREDO",
     "name": "Bal d'Afrique EDP",
