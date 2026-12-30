@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "VERSACE",
     "name": "Bright Crystal EDT",
     "category": "women",
-    "volume": "15 мл",
-    "price": 1600,
+    "volume": "90 мл",
+    "price": 7600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/bright-crystal-edt.webp",
@@ -30,6 +30,18 @@ window.MORENO_PRODUCTS = [
       {
         "label": "15 мл (отливант)",
         "price": 1600
+      },
+      {
+        "label": "30 мл",
+        "price": 3800
+      },
+      {
+        "label": "50 мл",
+        "price": 5000
+      },
+      {
+        "label": "90 мл",
+        "price": 7600
       }
     ]
   },
