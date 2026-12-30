@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "1-million-edt",
+    "brand": "PACO RABANNE",
+    "name": "1 Million EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 7600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/1-million-edt.webp",
+    "color": "#C1A26B",
+    "colorLight": "#D0B990",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "amber"
+    ],
+    "description": "Яркий и провокационный аромат для мужчин, сочетающий цитрусовые, пряные и кожаные ноты. Культовый парфюм, символизирующий успех и роскошь.",
+    "notes": {
+      "top": "мандарин, мята, грейпфрут",
+      "heart": "корица, специи, роза",
+      "base": "амбра, кожа, пачули, древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "50 мл",
+        "price": 5600
+      },
+      {
+        "label": "100 мл",
+        "price": 7600
+      }
+    ]
+  },
+  {
     "id": "bright-crystal-edt",
     "brand": "VERSACE",
     "name": "Bright Crystal EDT",
