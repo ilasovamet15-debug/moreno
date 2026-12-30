@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "mon-guerlain-edp",
+    "brand": "GUERLAIN",
+    "name": "Mon Guerlain EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 29400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/mon-guerlain-edp.webp",
+    "color": "#DDBBAE",
+    "colorLight": "#E5CCC2",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "floral",
+      "cozy"
+    ],
+    "description": "Восточный древесный аромат, воспевающий современную женственность, силу и чувственность. Вдохновлен образом Анжелины Джоли.",
+    "notes": {
+      "top": "Лаванда Карла, Бергамот",
+      "heart": "Жасмин Самбак, Ирис",
+      "base": "Таитянская ваниль, Австралийский сандал, Кумарин"
+    },
+    "variants": [
+      {
+        "label": "20 мл (отливант)",
+        "price": 7900
+      },
+      {
+        "label": "30 мл",
+        "price": 3800
+      },
+      {
+        "label": "50 мл",
+        "price": 17200
+      },
+      {
+        "label": "100 мл",
+        "price": 29400
+      }
+    ]
+  },
+  {
     "id": "eros-edt",
     "brand": "VERSACE",
     "name": "Eros EDT",
