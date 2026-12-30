@@ -1,6 +1,95 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "hacivat-extrait-de-parfum",
+    "brand": "NISHANE",
+    "name": "Hacivat Extrait de Parfum",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 25200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/hacivat-extrait-de-parfum.webp",
+    "color": "#CBBB95",
+    "colorLight": "#D8CCAF",
+    "concentration": "Extrait de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "мощный шлейф",
+    "mood": [
+      "fresh",
+      "bold",
+      "evening"
+    ],
+    "description": "Яркий и стойкий шипровый аромат с доминированием сочного ананаса и древесных нот. Воплощение элегантности, энергии и успеха.",
+    "notes": {
+      "top": "ананас, грейпфрут, бергамот",
+      "heart": "кедр, пачули, жасмин",
+      "base": "дубовый мох, древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "20 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "30 мл",
+        "price": 6400
+      },
+      {
+        "label": "50 мл",
+        "price": 12400
+      },
+      {
+        "label": "100 мл",
+        "price": 25200
+      }
+    ]
+  },
+  {
+    "id": "oud-wood-edp",
+    "brand": "TOM FORD",
+    "name": "Oud Wood EDP",
+    "category": "decants",
+    "volume": "20 мл",
+    "price": 7300,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/oud-wood-edp.webp",
+    "color": "#584E3E",
+    "colorLight": "#817A6E",
+    "concentration": "Отливант EDP",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Oud Wood EDP в стеклянном атомайзере 5 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 5100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 7300
+      }
+    ]
+  },
+  {
     "id": "1-million-edt",
     "brand": "PACO RABANNE",
     "name": "1 Million EDT",
