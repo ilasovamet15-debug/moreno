@@ -1,6 +1,47 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "y-edp",
+    "brand": "YVES SAINT LAURENT",
+    "name": "Y EDP",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 10000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/y-edp.webp",
+    "color": "#35495A",
+    "colorLight": "#677683",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "fresh",
+      "evening",
+      "bold"
+    ],
+    "description": "Мужественный и интенсивный аромат, воплощающий баланс свежести и силы. Создан для целеустремленных мужчин, стремящихся к успеху.",
+    "notes": {
+      "top": "Яблоко, Имбирь, Бергамот",
+      "heart": "Шалфей, Ягоды можжевельника, Герань",
+      "base": "Амбровое дерево, Бобы тонка, Кедр, Ветивер, Олибанум"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "100 мл",
+        "price": 10000
+      }
+    ]
+  },
+  {
     "id": "ombre-leather-edp",
     "brand": "TOM FORD",
     "name": "Ombre Leather EDP",
