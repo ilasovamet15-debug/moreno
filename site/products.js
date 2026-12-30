@@ -1,6 +1,95 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "sì-edp",
+    "brand": "GIORGIO ARMANI",
+    "name": "Sì EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 14200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/sì-edp.webp",
+    "color": "#E2C2AA",
+    "colorLight": "#E9D1BF",
+    "concentration": "Eau de Parfum",
+    "longevity": "7–9 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "romantic",
+      "evening",
+      "floral"
+    ],
+    "description": "Элегантный и современный шипровый аромат, сочетающий ноты спелой черной смородины, нежной майской розы и чувственной ванили. Создан для сильных, женственных и уверенных в себе женщин.",
+    "notes": {
+      "top": "листья черной смородины",
+      "heart": "майская роза, фрезия",
+      "base": "ваниль, пачули, амброксан, древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2400
+      },
+      {
+        "label": "30 мл",
+        "price": 4600
+      },
+      {
+        "label": "100 мл",
+        "price": 14200
+      }
+    ]
+  },
+  {
+    "id": "platinum-égoïste-edt",
+    "brand": "CHANEL",
+    "name": "Platinum Égoïste EDT",
+    "category": "decants",
+    "volume": "30 мл",
+    "price": 5800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/platinum-égoïste-edt.webp",
+    "color": "#D8D8D3",
+    "colorLight": "#E1E1DE",
+    "concentration": "Отливант EDP",
+    "longevity": "8–12 часов",
+    "sillage": "Умеренный",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Platinum Égoïste EDT в стеклянном атомайзере 10 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3300
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4300
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5800
+      }
+    ]
+  },
+  {
     "id": "y-le-parfum",
     "brand": "YVES SAINT LAURENT",
     "name": "Y Le Parfum",
