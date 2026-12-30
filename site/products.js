@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "rehab-edp",
+    "brand": "INITIO",
+    "name": "REHAB EDP",
+    "category": "unisex",
+    "volume": "90 мл",
+    "price": 19200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/rehab-edp.webp",
+    "color": "#CBC4B3",
+    "colorLight": "#D8D2C6",
+    "concentration": "Eau de Parfum",
+    "longevity": "8-10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "cozy",
+      "daily",
+      "woody"
+    ],
+    "description": "Rehab от Initio — это успокаивающий и изысканный древесно-фужерный аромат, который возвращает к истокам парфюмерного искусства. Композиция дарит ощущение абсолютного комфорта и гармонии благодаря богатому сочетанию натуральных компонентов.",
+    "notes": {
+      "top": "Бергамот, лаванда",
+      "heart": "Кедр, пачули, ветивер",
+      "base": "Мускус, сандал, ваниль"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1600
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3900
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4800
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 7200
+      },
+      {
+        "label": "90 мл",
+        "price": 19200
+      }
+    ]
+  },
+  {
     "id": "intense-cafe-edp",
     "brand": "MONTALE",
     "name": "Intense Cafe EDP",
