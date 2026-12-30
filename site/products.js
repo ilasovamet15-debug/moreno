@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "PARFUMS DE MARLY",
     "name": "Layton EDP",
     "category": "unisex",
-    "volume": "75 мл",
-    "price": 17800,
+    "volume": "125 мл",
+    "price": 20800,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/layton-edp.webp",
@@ -45,6 +45,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "75 мл",
         "price": 17800
+      },
+      {
+        "label": "125 мл",
+        "price": 20800
       }
     ]
   },
