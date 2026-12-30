@@ -1,6 +1,39 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "l-imperatrice-3-edt",
+    "brand": "DOLCE & GABBANA",
+    "name": "L'Imperatrice 3 EDT",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 5000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/l-imperatrice-3-edt.webp",
+    "color": "#E5CAC4",
+    "colorLight": "#EBD7D2",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "fresh",
+      "romantic",
+      "daily"
+    ],
+    "description": "Яркий и сочный фруктово-цветочный аромат, вдохновленный таинственной картой Таро. Сочетает в себе ноты экзотических фруктов и чувственных цветов.",
+    "notes": {
+      "top": "Киви, ревень, розовый перец",
+      "heart": "Арбуз, цикламен, жасмин",
+      "base": "Лимонное дерево, мускус, сандал"
+    },
+    "variants": [
+      {
+        "label": "100 мл",
+        "price": 5000
+      }
+    ]
+  },
+  {
     "id": "coco-mademoiselle-edp",
     "brand": "CHANEL",
     "name": "Coco Mademoiselle EDP",
