@@ -1,6 +1,47 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "intense-cafe-edp",
+    "brand": "MONTALE",
+    "name": "Intense Cafe EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 7000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/intense-cafe-edp.webp",
+    "color": "#8F584F",
+    "colorLight": "#AB817B",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "сильный шлейф",
+    "mood": [
+      "cozy",
+      "evening",
+      "bold"
+    ],
+    "description": "Насыщенный и гурманский аромат, в котором богатые ноты обжаренного кофе гармонично переплетаются с нежной розой и теплой ванилью. Обладает исключительной стойкостью и окутывает уютным, притягательным шлейфом.",
+    "notes": {
+      "top": "Цветочные ноты",
+      "heart": "Кофе, Роза",
+      "base": "Амбра, Белый мускус, Ваниль, Коричневый сахар"
+    },
+    "variants": [
+      {
+        "label": "30 мл (отливант)",
+        "price": 2300
+      },
+      {
+        "label": "50 мл",
+        "price": 4800
+      },
+      {
+        "label": "100 мл",
+        "price": 7000
+      }
+    ]
+  },
+  {
     "id": "layton-edp",
     "brand": "PARFUMS DE MARLY",
     "name": "Layton EDP",
@@ -2811,8 +2852,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/good-girl-gone-bad-edp.webp",
-    "color": "#CFB48D",
-    "colorLight": "#DBC6A9",
+    "color": "#C9B28A",
+    "colorLight": "#D6C5A7",
     "concentration": "Eau de Parfum",
     "longevity": "8–10 часов",
     "sillage": "умеренный шлейф",
@@ -2838,11 +2879,11 @@ window.MORENO_PRODUCTS = [
       },
       {
         "label": "20 мл (отливант)",
-        "price": 6700
+        "price": 6900
       },
       {
         "label": "30 мл (отливант)",
-        "price": 12600
+        "price": 12900
       },
       {
         "label": "10 мл",
