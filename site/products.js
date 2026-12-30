@@ -1,6 +1,82 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "eros-edt",
+    "brand": "VERSACE",
+    "name": "Eros EDT",
+    "category": "unisex",
+    "volume": "50 мл",
+    "price": 5000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/eros-edt.webp",
+    "color": "#356F78",
+    "colorLight": "#679399",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный полноразмерный флакон Eros EDT (30 мл). Проверка батч-кода перед отправкой.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "30 мл",
+        "price": 3600
+      },
+      {
+        "label": "50 мл",
+        "price": 5000
+      }
+    ]
+  },
+  {
+    "id": "idôle-edp",
+    "brand": "LANCÔME",
+    "name": "Idôle EDP",
+    "category": "unisex",
+    "volume": "50 мл",
+    "price": 9400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/idôle-edp.webp",
+    "color": "#E9C5BC",
+    "colorLight": "#EED3CC",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Шлейфовый",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Idôle EDP в стеклянном атомайзере 20 мл.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "20 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 4800
+      },
+      {
+        "label": "50 мл",
+        "price": 9400
+      }
+    ]
+  },
+  {
     "id": "angel-edp",
     "brand": "MUGLER",
     "name": "Angel EDP",
