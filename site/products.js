@@ -49,15 +49,15 @@ window.MORENO_PRODUCTS = [
     "id": "oud-wood-edp",
     "brand": "TOM FORD",
     "name": "Oud Wood EDP",
-    "category": "decants",
-    "volume": "20 мл",
-    "price": 7300,
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 28800,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/oud-wood-edp.webp",
     "color": "#584E3E",
     "colorLight": "#817A6E",
-    "concentration": "Отливант EDP",
+    "concentration": "Eau de Parfum",
     "longevity": "8–12 часов",
     "sillage": "Шлейфовый",
     "mood": [
@@ -86,6 +86,18 @@ window.MORENO_PRODUCTS = [
       {
         "label": "20 мл (отливант)",
         "price": 7300
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 9900
+      },
+      {
+        "label": "50 мл",
+        "price": 17000
+      },
+      {
+        "label": "100 мл",
+        "price": 28800
       }
     ]
   },
