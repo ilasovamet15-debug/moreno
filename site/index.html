@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102131000" />
+  <link rel="stylesheet" href="styles.css?v=20270102132500" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -96,7 +96,7 @@
             <h2 class="section-title">Ароматы недели</h2>
             <div class="weekly-meta-row">
               <span class="weekly-date-pill" id="weekly-date-badge">Обновляется каждый понедельник</span>
-              <span class="weekly-group-sub">5 женских · 5 мужских · 3 особых аромата</span>
+              <span class="weekly-group-sub">5 лучших · 5 женских · 5 мужских</span>
             </div>
           </div>
 
@@ -379,7 +379,7 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20270102131000"></script>
+  <script src="products.js?v=20270102132500"></script>
 
   <script>
     (() => {
@@ -1262,7 +1262,7 @@
       function pickWeeklyProducts() {
         const info = getWeeklySeedInfo();
         const inStock = PRODUCTS.filter(p => p && p.stock !== 'out');
-        const source = inStock.length >= 13 ? inStock : PRODUCTS.filter(Boolean);
+        const source = inStock.length >= 15 ? inStock : PRODUCTS.filter(Boolean);
         const used = new Set();
 
         const pickFrom = (candidates, count, salt) => {
@@ -1285,27 +1285,29 @@
           men.push(...pickFrom(source.filter(p => p.category === 'unisex'), 5 - men.length, 'men-pad'));
         }
 
-        const specialPreferred = source.filter(p => p.category === 'unisex' || p.category === 'sets');
-        const special = pickFrom(specialPreferred, 3, 'special');
-        if (special.length < 3) {
-          special.push(...pickFrom(source, 3 - special.length, 'special-pad'));
+        const bestPreferred = source.filter(p => p.category === 'unisex' || p.category === 'sets');
+        const best = pickFrom(bestPreferred, 5, 'best');
+        if (best.length < 5) {
+          best.push(...pickFrom(source, 5 - best.length, 'best-pad'));
         }
 
-        return { info, women, men, special };
+        return { info, best, women, men };
       }
 
-      function renderWeeklyCard(p) {
+      function renderWeeklyCard(p, isHit = false) {
         const variantsList = getProductVariants(p);
         const primary = variantsList.find(v => v.price === Number(p.price)) || variantsList[variantsList.length - 1];
         const minPrice = variantsList.length ? Math.min(...variantsList.map(v => v.price)) : primary.price;
         const showFrom = variantsList.length > 1 && minPrice < primary.price;
         const stockClass = p.stock === 'out' ? 'out' : (p.stock === 'low' ? 'low' : 'ok');
         const badge = shortConcentration(p.concentration);
+        const catLabel = isHit ? (getCategoryLabel(p.category) || 'Выбор недели') : '';
 
         return `
-          <article class="weekly-card">
+          <article class="weekly-card${isHit ? ' is-hit' : ''}">
             <div class="weekly-card-visual" data-open-product="${escapeHTML(p.id)}">
               ${badge ? `<span class="card-conc-badge">${escapeHTML(badge)}</span>` : ''}
+              ${catLabel ? `<span class="weekly-hit-badge">${escapeHTML(catLabel)}</span>` : ''}
               ${renderProductVisual(p, 94)}
             </div>
             <div class="weekly-card-brand">${escapeHTML(p.brand)}</div>
@@ -1325,40 +1327,10 @@
         `;
       }
 
-      function renderWeeklySpecialCard(p, idx) {
-        const variantsList = getProductVariants(p);
-        const primary = variantsList.find(v => v.price === Number(p.price)) || variantsList[variantsList.length - 1];
-        const minPrice = variantsList.length ? Math.min(...variantsList.map(v => v.price)) : primary.price;
-        const showFrom = variantsList.length > 1 && minPrice < primary.price;
-        const tags = ['Выбор недели', 'Особый акцент', 'Редкое звучание'];
-        const catLabel = getCategoryLabel(p.category) || tags[idx % tags.length];
-
-        return `
-          <article class="weekly-special-card">
-            <div class="weekly-special-visual" data-open-product="${escapeHTML(p.id)}">
-              ${renderProductVisual(p, 76)}
-            </div>
-            <div style="min-width: 0;">
-              <span class="weekly-special-tag">${escapeHTML(catLabel)}</span>
-              <div class="weekly-card-brand">${escapeHTML(p.brand)}</div>
-              <h4 class="weekly-card-title" data-open-product="${escapeHTML(p.id)}" style="margin-bottom: 4px;">${escapeHTML(p.name)}</h4>
-              <div style="font-size: 0.74rem; color: var(--text-secondary);">${escapeHTML(p.volume || primary.label)}</div>
-              <div class="weekly-special-bottom">
-                <div class="card-price-wrap">
-                  <div class="weekly-card-price">${formatPrice(primary.price)}</div>
-                  ${showFrom ? `<span class="card-price-from">от ${formatPrice(minPrice)}</span>` : ''}
-                </div>
-                <button type="button" class="btn-primary weekly-card-btn" data-add-cart="${escapeHTML(p.id)}">В корзину</button>
-              </div>
-            </div>
-          </article>
-        `;
-      }
-
       function renderWeeklyShowcase() {
         const body = document.getElementById('weekly-showcase-body');
         if (!body) return;
-        const { info, women, men, special } = pickWeeklyProducts();
+        const { info, best, women, men } = pickWeeklyProducts();
 
         const dateBadge = document.getElementById('weekly-date-badge');
         if (dateBadge) {
@@ -1375,6 +1347,20 @@
         }
 
         body.innerHTML = `
+          ${best.length ? `
+            <div class="weekly-group">
+              <div class="weekly-group-head">
+                <div class="weekly-group-title-wrap">
+                  <span class="weekly-group-dot"></span>
+                  <h3 class="weekly-group-title">Лучшие ароматы недели</h3>
+                  <span class="weekly-group-sub">${best.length} избранных композиций</span>
+                </div>
+                <button type="button" class="weekly-group-link" data-open-catalog-cat="all">Весь каталог →</button>
+              </div>
+              <div class="weekly-grid-5">${best.map(p => renderWeeklyCard(p, true)).join('')}</div>
+            </div>
+          ` : ''}
+
           ${women.length ? `
             <div class="weekly-group">
               <div class="weekly-group-head">
@@ -1385,12 +1371,12 @@
                 </div>
                 <button type="button" class="weekly-group-link" data-open-catalog-cat="women">Все женские →</button>
               </div>
-              <div class="weekly-grid-5">${women.map(renderWeeklyCard).join('')}</div>
+              <div class="weekly-grid-5">${women.map(p => renderWeeklyCard(p, false)).join('')}</div>
             </div>
           ` : ''}
 
           ${men.length ? `
-            <div class="weekly-group">
+            <div class="weekly-group" style="margin-bottom: 24px;">
               <div class="weekly-group-head">
                 <div class="weekly-group-title-wrap">
                   <span class="weekly-group-dot"></span>
@@ -1399,21 +1385,7 @@
                 </div>
                 <button type="button" class="weekly-group-link" data-open-catalog-cat="men">Все мужские →</button>
               </div>
-              <div class="weekly-grid-5">${men.map(renderWeeklyCard).join('')}</div>
-            </div>
-          ` : ''}
-
-          ${special.length ? `
-            <div class="weekly-group" style="margin-bottom: 24px;">
-              <div class="weekly-group-head">
-                <div class="weekly-group-title-wrap">
-                  <span class="weekly-group-dot"></span>
-                  <h3 class="weekly-group-title">Особая подборка</h3>
-                  <span class="weekly-group-sub">${special.length} разных аромата недели</span>
-                </div>
-                <button type="button" class="weekly-group-link" data-open-catalog-cat="all">Весь каталог →</button>
-              </div>
-              <div class="weekly-grid-3">${special.map((p, i) => renderWeeklySpecialCard(p, i)).join('')}</div>
+              <div class="weekly-grid-5">${men.map(p => renderWeeklyCard(p, false)).join('')}</div>
             </div>
           ` : ''}
         `;
