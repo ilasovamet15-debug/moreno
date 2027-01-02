@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "le-gemme-tygar-edp",
+    "brand": "BVLGARI",
+    "name": "Le Gemme Tygar EDP",
+    "category": "men",
+    "volume": "125 мл",
+    "price": 55200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/le-gemme-tygar-edp.webp",
+    "color": "#C1A376",
+    "colorLight": "#D0BA98",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "fresh",
+      "evening",
+      "bold"
+    ],
+    "description": "Роскошный и контрастный аромат, вдохновленный индийским тигровым глазом, сочетающий свежесть цитрусовых и теплоту амбровых нот. Создан мастером-парфюмером Жаком Кавалье.",
+    "notes": {
+      "top": "Грейпфрут",
+      "heart": "Имбирь",
+      "base": "Амбровый аккорд и древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 4100
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 6000
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 7800
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 15700
+      },
+      {
+        "label": "50 мл (отливант)",
+        "price": 31600
+      },
+      {
+        "label": "125 мл",
+        "price": 55200
+      }
+    ]
+  },
+  {
     "id": "dior-homme-intense-edp",
     "brand": "DIOR",
     "name": "Dior Homme Intense EDP",
