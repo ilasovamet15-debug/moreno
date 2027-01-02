@@ -1,6 +1,47 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "twilly-d-hermès-edp",
+    "brand": "HERMÈS",
+    "name": "Twilly d'Hermès EDP",
+    "category": "women",
+    "volume": "85 мл",
+    "price": 6400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/twilly-d-hermès-edp.webp",
+    "color": "#D69F91",
+    "colorLight": "#E0B7AC",
+    "concentration": "Eau de Parfum",
+    "longevity": "7–9 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "bold",
+      "floral",
+      "daily"
+    ],
+    "description": "Яркий и дерзкий цветочный аромат для свободных духом молодых женщин. Сочетает в себе пикантность имбиря, нежность туберозы и теплоту сандалового дерева.",
+    "notes": {
+      "top": "имбирь, бергамот, горький апельсин",
+      "heart": "тубероза, жасмин, цветок апельсина",
+      "base": "сандал, ваниль"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "85 мл",
+        "price": 6400
+      }
+    ]
+  },
+  {
     "id": "the-tragedy-of-lord-george-edp",
     "brand": "PENHALIGON'S",
     "name": "The Tragedy of Lord George EDP",
