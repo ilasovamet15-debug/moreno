@@ -42,8 +42,8 @@ window.MORENO_PRODUCTS = [
     "brand": "MANCERA",
     "name": "Cedrat Boise EDP",
     "category": "unisex",
-    "volume": "20 мл",
-    "price": 2100,
+    "volume": "120 мл",
+    "price": 7600,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/cedrat-boise-edp.webp",
@@ -71,6 +71,18 @@ window.MORENO_PRODUCTS = [
       {
         "label": "20 мл (отливант)",
         "price": 2100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "60 мл",
+        "price": 6200
+      },
+      {
+        "label": "120 мл",
+        "price": 7600
       }
     ]
   },
