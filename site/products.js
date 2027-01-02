@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "miss-dior-edp",
+    "brand": "DIOR",
+    "name": "Miss Dior EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 14600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/miss-dior-edp.webp",
+    "color": "#F1BFC0",
+    "colorLight": "#F4CFCF",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "floral",
+      "daily"
+    ],
+    "description": "Элегантный и чувственный аромат, воплощающий образ современной любви. Композиция раскрывается яркими цветочными нотами с акцентом на бархатистую розу и ландыш.",
+    "notes": {
+      "top": "Ландыш, пион, ирис",
+      "heart": "Столистная роза, персик, абрикос",
+      "base": "Ваниль, мускус, бобы тонка, сандал, бензоин"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2500
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4600
+      },
+      {
+        "label": "30 мл",
+        "price": 3800
+      },
+      {
+        "label": "100 мл",
+        "price": 14600
+      }
+    ]
+  },
+  {
     "id": "le-male-elixir-parfum",
     "brand": "JEAN PAUL GAULTIER",
     "name": "Le Male Elixir Parfum",
