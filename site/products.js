@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "the-tragedy-of-lord-george-edp",
+    "brand": "PENHALIGON'S",
+    "name": "The Tragedy of Lord George EDP",
+    "category": "men",
+    "volume": "75 мл",
+    "price": 18400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/the-tragedy-of-lord-george-edp.webp",
+    "color": "#8C7956",
+    "colorLight": "#A89A80",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "woody",
+      "amber"
+    ],
+    "description": "Благородный и сдержанный древесно-амбровый аромат с благородным звучанием коньяка, щедро приправленный теплыми специями и древесными нотами. Воплощение аристократизма и британского характера.",
+    "notes": {
+      "top": "Бренди",
+      "heart": "Древесные ноты, Бобы тонка",
+      "base": "Амбра, Амброксид"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 3600
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 5000
+      },
+      {
+        "label": "75 мл",
+        "price": 18400
+      }
+    ]
+  },
+  {
     "id": "cassiopea-extrait",
     "brand": "TIZIANA TERENZI",
     "name": "Cassiopea Extrait",
