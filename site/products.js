@@ -1,6 +1,51 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "le-male-elixir-parfum",
+    "brand": "JEAN PAUL GAULTIER",
+    "name": "Le Male Elixir Parfum",
+    "category": "men",
+    "volume": "75 мл",
+    "price": 10800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/le-male-elixir-parfum.webp",
+    "color": "#886947",
+    "colorLight": "#A58E75",
+    "concentration": "Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "сильный шлейф",
+    "mood": [
+      "evening",
+      "bold",
+      "cozy"
+    ],
+    "description": "Интенсивный и соблазнительный восточно-древесный аромат для мужчин. Сочетает в себе свежесть мяты и лаванды с теплотой ванили и бензоина.",
+    "notes": {
+      "top": "Мята и Лаванда",
+      "heart": "Бензоин и Специи",
+      "base": "Ваниль, Бобы тонка и Мед"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 4800
+      },
+      {
+        "label": "75 мл",
+        "price": 10800
+      }
+    ]
+  },
+  {
     "id": "erba-pura-edp",
     "brand": "XERJOFF",
     "name": "Erba Pura EDP",
