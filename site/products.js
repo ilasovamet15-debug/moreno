@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "herod-edp",
+    "brand": "PARFUMS DE MARLY",
+    "name": "Herod EDP",
+    "category": "men",
+    "volume": "75 мл",
+    "price": 24400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/herod-edp.webp",
+    "color": "#887974",
+    "colorLight": "#A59A96",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный теплый шлейф",
+    "mood": [
+      "evening",
+      "cozy",
+      "amber"
+    ],
+    "description": "Изысканный и благородный восточно-древесный аромат, построенный вокруг благородных нот табачного листа, ванили и специй. Создает ощущение тепла, роскоши и респектабельности.",
+    "notes": {
+      "top": "Корица, перец",
+      "heart": "Табак, ладан, лабданум, османтус",
+      "base": "Ваниль, кедр, ветивер, мускус, изо-э-супер, нагармота"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4300
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 6200
+      },
+      {
+        "label": "75 мл",
+        "price": 24400
+      }
+    ]
+  },
+  {
     "id": "noir-extreme-edp",
     "brand": "TOM FORD",
     "name": "Noir Extreme EDP",
