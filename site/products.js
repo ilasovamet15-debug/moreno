@@ -1,6 +1,80 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "pure-musc-for-her-edp",
+    "brand": "NARCISO RODRIGUEZ",
+    "name": "Pure Musc For Her EDP",
+    "category": "women",
+    "volume": "50 мл",
+    "price": 7200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/pure-musc-for-her-edp.webp",
+    "color": "#CECECE",
+    "colorLight": "#DADADA",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "Умеренный, обволакивающий шлейф",
+    "mood": [
+      "floral",
+      "cozy",
+      "daily"
+    ],
+    "description": "Чистый и чувственный цветочно-мускусный аромат, в котором нежный аккорд белых цветов раскрывается вокруг фирменного мускусного сердца. Бархатистая база из кашмерана придает композиции теплоту и интимное звучание второй кожи.",
+    "notes": {
+      "top": "Жасмин, апельсиновый цвет",
+      "heart": "Мускус",
+      "base": "Кашмеран, амбра, пачули"
+    },
+    "variants": [
+      {
+        "label": "30 мл",
+        "price": 6600
+      },
+      {
+        "label": "50 мл",
+        "price": 7200
+      }
+    ]
+  },
+  {
+    "id": "cedrat-boise-edp",
+    "brand": "MANCERA",
+    "name": "Cedrat Boise EDP",
+    "category": "unisex",
+    "volume": "20 мл",
+    "price": 2100,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/cedrat-boise-edp.webp",
+    "color": "#B5A46E",
+    "colorLight": "#C7BA92",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "fresh",
+      "woody",
+      "daily"
+    ],
+    "description": "Яркий и динамичный цитрусово-древесный аромат с сочными фруктовыми нотами и благородной кожаной базой. Универсальная и комплиментарная композиция для любого случая.",
+    "notes": {
+      "top": "Сицилийский лимон, черная смородина, бергамот, пряности",
+      "heart": "Фруктовые ноты, водный жасмин, лист пачули",
+      "base": "Кедр, сандаловое дерево, кожа, мох, белый мускус, ваниль"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 1600
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 2100
+      }
+    ]
+  },
+  {
     "id": "roses-musk-edp",
     "brand": "MONTALE",
     "name": "Roses Musk EDP",
