@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102163559" />
+  <link rel="stylesheet" href="styles.css?v=20270102141500" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -54,6 +54,7 @@
           <a href="#home" class="nav-link active" data-nav-view="home">Главная</a>
           <a href="#catalog" class="nav-link" data-nav-view="catalog">Каталог <span class="nav-count-badge" id="nav-catalog-count"></span></a>
           <a href="#brands" class="nav-link" data-nav-view="catalog" data-scroll-to="brands">Бренды</a>
+          <a href="#reviews" class="nav-link" data-nav-view="home" data-scroll-to="reviews">Отзывы</a>
           <a href="#delivery" class="nav-link" data-nav-view="home" data-scroll-to="delivery">Доставка и оплата</a>
           <a href="#contacts" class="nav-link" data-nav-view="home" data-scroll-to="contacts">Контакты</a>
           <a href="#sommelier" class="nav-sommelier-btn" data-nav-view="home" data-scroll-to="sommelier">Сомелье</a>
@@ -113,6 +114,17 @@
           </div>
         </div>
       </section>
+
+    <section class="page-section" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Реальные впечатления</div>
+          <h2 class="section-title">Отзывы клиентов</h2>
+          <p class="section-desc">Каждый отзыв проверяется вручную перед публикацией на сайте.</p>
+        </div>
+        <div id="reviews-showcase"></div>
+      </div>
+    </section>
 
     <section class="page-section" id="delivery">
       <div class="container">
@@ -282,6 +294,7 @@
           <a href="#home" class="nav-link" data-nav-view="home">Главная</a>
           <a href="#catalog" class="nav-link" data-nav-view="catalog">Каталог</a>
           <a href="#brands" class="nav-link" data-nav-view="catalog" data-scroll-to="brands">Бренды</a>
+          <a href="#reviews" class="nav-link" data-nav-view="home" data-scroll-to="reviews">Отзывы</a>
           <a href="#delivery" class="nav-link" data-nav-view="home" data-scroll-to="delivery">Доставка</a>
           <a href="https://t.me/dopyst1mm" target="_blank" rel="noopener noreferrer" class="nav-link">@dopyst1mm</a>
         </div>
@@ -347,6 +360,23 @@
     </div>
   </div>
 
+  <div class="modal-wrap" id="review-modal" aria-hidden="true">
+    <div class="modal-dialog checkout-dialog" role="dialog" aria-modal="true" aria-label="Оставить отзыв">
+      <div class="sheet-handle"></div>
+      <button type="button" class="close-btn modal-close-abs" data-close-overlay aria-label="Закрыть">✕</button>
+      <div id="review-modal-content"></div>
+    </div>
+  </div>
+
+  <div class="modal-wrap" id="lightbox-modal" aria-hidden="true">
+    <div class="modal-dialog lightbox-dialog" role="dialog" aria-modal="true" aria-label="Фото отзыва">
+      <div class="sheet-handle"></div>
+      <button type="button" class="close-btn modal-close-abs" data-close-overlay aria-label="Закрыть">✕</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="Фото из отзыва" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
   <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Наверх">↑</button>
   <a href="https://t.me/dopyst1mm" target="_blank" rel="noopener noreferrer" class="floating-tg-pill" aria-label="Написать консьержу @dopyst1mm">
     <span>@dopyst1mm</span>
@@ -379,7 +409,8 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20270102163559"></script>
+  <script src="products.js?v=20270102141500"></script>
+  <script src="reviews.js?v=20270102141500"></script>
 
   <script>
     (() => {
@@ -390,6 +421,9 @@
          ---------------------------------------------------------------------- */
       const TELEGRAM_USER = 'dopyst1mm';
       const TELEGRAM_BASE_URL = `https://t.me/${TELEGRAM_USER}`;
+      const REVIEWS_TELEGRAM_USER = 'erase_me1';
+      const REVIEWS_TELEGRAM_BASE_URL = `https://t.me/${REVIEWS_TELEGRAM_USER}`;
+      const REVIEWS_PAGE_SIZE = 6;
       const STORAGE_KEY = 'moreno_parfum_v5';
       const MAX_TG_URL_TEXT = 1600;
       const MAX_FLOWER_PARTICLES = 220;
@@ -635,6 +669,10 @@
         ? window.MORENO_PRODUCTS
         : DEFAULT_PRODUCTS;
 
+      const REVIEWS = Array.isArray(window.MORENO_REVIEWS)
+        ? window.MORENO_REVIEWS.filter(r => r && typeof r === 'object' && String(r.text || '').trim())
+        : [];
+
       const KNOWN_BRAND_META = {
         'Atelier Nord': { origin: 'Стокгольм', desc: 'Минималистичная северная парфюмерия с чистыми древесными и цветочными аккордами.' },
         'Maison Aube': { origin: 'Париж', desc: 'Изысканные пудровые и амбровые композиции, вдохновлённые утренним светом.' },
@@ -786,7 +824,10 @@
         oneClickItem: null,
         quizStarted: false,
         quizStep: 0,
-        quizAnswers: []
+        quizAnswers: [],
+        reviewsVisible: REVIEWS_PAGE_SIZE,
+        reviewRating: 5,
+        reviewProductId: ''
       };
 
       let svgUidCounter = 0;
@@ -1036,24 +1077,26 @@
       }
 
       let tgLock = false;
-      function openTelegram(text, toastMsg) {
+      function openTelegram(text, toastMsg, targetUser = TELEGRAM_USER) {
         if (tgLock) return;
         tgLock = true;
         setTimeout(() => { tgLock = false; }, 900);
 
+        const handle = targetUser === REVIEWS_TELEGRAM_USER ? REVIEWS_TELEGRAM_USER : TELEGRAM_USER;
+        const baseUrl = handle === REVIEWS_TELEGRAM_USER ? REVIEWS_TELEGRAM_BASE_URL : TELEGRAM_BASE_URL;
         const cleanFull = String(text ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F\u200B-\u200D\uFEFF]/g, '');
         copyText(cleanFull);
 
         let urlText = cleanFull;
         if (urlText.length > MAX_TG_URL_TEXT) {
           urlText = `${urlText.slice(0, MAX_TG_URL_TEXT - 45)}\n...(полный текст скопирован в буфер)`;
-          showToast('Полный заказ скопирован в буфер — вставьте в чат @dopyst1mm');
+          showToast(`Полный текст скопирован в буфер — вставьте в чат @${handle}`);
         } else if (toastMsg) {
           showToast(toastMsg);
         }
 
-        const safeUrl = `${TELEGRAM_BASE_URL}?text=${encodeURIComponent(urlText)}`;
-        if (safeUrl.startsWith(TELEGRAM_BASE_URL)) {
+        const safeUrl = `${baseUrl}?text=${encodeURIComponent(urlText)}`;
+        if (safeUrl.startsWith(baseUrl)) {
           window.open(safeUrl, '_blank', 'noopener,noreferrer');
         }
       }
@@ -1747,6 +1790,208 @@
         updateProductModalInfo();
       }
 
+      function renderStarsHTML(rating) {
+        const r = Math.min(5, Math.max(1, Math.round(Number(rating) || 5)));
+        let out = '';
+        for (let i = 1; i <= 5; i++) {
+          out += i <= r ? '<span>★</span>' : '<span class="star-empty">★</span>';
+        }
+        return `<span class="reviews-stars" aria-label="Оценка ${r} из 5">${out}</span>`;
+      }
+
+      function formatReviewDate(dateStr) {
+        const s = String(dateStr || '').trim();
+        if (!s) return '';
+        const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (!m) return s;
+        const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+        const monIdx = Math.max(0, Math.min(11, Number(m[2]) - 1));
+        return `${Number(m[3])} ${months[monIdx]} ${m[1]}`;
+      }
+
+      function getReviewsForProduct(productId) {
+        if (!productId) return [];
+        return REVIEWS.filter(r => r.productId === productId);
+      }
+
+      function renderReviews() {
+        const container = document.getElementById('reviews-showcase');
+        if (!container) return;
+
+        if (!REVIEWS.length) {
+          container.innerHTML = `
+            <div class="reviews-empty-card">
+              <h3 class="reviews-empty-title">Будьте первым, кто поделится впечатлением</h3>
+              <p class="reviews-empty-desc">Уже заказывали в MORENO PARFUM? Расскажите о стойкости, шлейфе и доставке — после быстрой проверки ваш отзыв появится здесь.</p>
+              <button type="button" class="btn-primary" data-open-review="" style="min-height: 46px; padding: 11px 24px;">Оставить отзыв</button>
+            </div>
+          `;
+          return;
+        }
+
+        const avg = REVIEWS.reduce((sum, r) => sum + Math.min(5, Math.max(1, Number(r.rating) || 5)), 0) / REVIEWS.length;
+        const shown = REVIEWS.slice(0, state.reviewsVisible);
+        const remaining = REVIEWS.length - shown.length;
+
+        container.innerHTML = `
+          <div class="reviews-summary-bar">
+            <div class="reviews-score-wrap">
+              <div class="reviews-score-num">${avg.toFixed(1)}</div>
+              <div>
+                ${renderStarsHTML(Math.round(avg))}
+                <div class="reviews-score-meta">${REVIEWS.length} ${pluralRu(REVIEWS.length, 'подтверждённый отзыв', 'подтверждённых отзыва', 'подтверждённых отзывов')}</div>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" data-open-review="" style="min-height: 44px; padding: 10px 22px;">Оставить отзыв</button>
+          </div>
+
+          <div class="reviews-grid">
+            ${shown.map(r => {
+              const linkedProduct = r.productId ? getProductById(r.productId) : null;
+              const tagTitle = linkedProduct
+                ? `${linkedProduct.brand} — ${linkedProduct.name}`
+                : (r.productName || '');
+              const tagFull = [tagTitle, r.volume].filter(Boolean).join(' • ');
+              const dateText = formatReviewDate(r.date);
+              return `
+                <article class="review-card">
+                  <div class="review-card-top">
+                    <div>
+                      <div class="review-author">${escapeHTML(r.author || 'Покупатель')}</div>
+                      ${dateText ? `<div class="review-date">${escapeHTML(dateText)}</div>` : ''}
+                    </div>
+                    ${renderStarsHTML(r.rating)}
+                  </div>
+                  <p class="review-text">${escapeHTML(r.text)}</p>
+                  ${r.photo ? `
+                    <div>
+                      <button type="button" class="review-photo-btn" data-lightbox-src="${escapeHTML(r.photo)}" data-lightbox-cap="${escapeHTML([r.author, tagFull].filter(Boolean).join(' — '))}" aria-label="Увеличить фото отзыва">
+                        <img src="${escapeHTML(r.photo)}" alt="Фото отзыва ${escapeHTML(r.author || '')}" loading="lazy" decoding="async" />
+                      </button>
+                    </div>
+                  ` : ''}
+                  <div class="review-card-foot">
+                    ${tagFull
+                      ? (linkedProduct
+                        ? `<button type="button" class="review-product-tag" data-open-product="${escapeHTML(linkedProduct.id)}">${escapeHTML(tagFull)}</button>`
+                        : `<span class="review-product-tag">${escapeHTML(tagFull)}</span>`)
+                      : '<span></span>'}
+                    ${r.verified !== false ? '<span class="review-verified">✓ Проверен</span>' : ''}
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+
+          ${remaining > 0 ? `
+            <div class="reviews-more-wrap">
+              <button type="button" class="btn-secondary" data-reviews-more style="min-height: 44px; padding: 10px 26px;">
+                Показать ещё (${Math.min(REVIEWS_PAGE_SIZE, remaining)} из ${remaining})
+              </button>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function buildReviewMessageText() {
+        const author = sanitizeInput(document.getElementById('rv-name')?.value, 60);
+        const prodId = document.getElementById('rv-product')?.value || '';
+        const vol = sanitizeInput(document.getElementById('rv-volume')?.value, 40);
+        const text = sanitizeInput(document.getElementById('rv-text')?.value, 800);
+        const prod = prodId ? getProductById(prodId) : null;
+        const stars = '★'.repeat(state.reviewRating) + '☆'.repeat(5 - state.reviewRating);
+
+        const lines = ['⭐ Новый отзыв для сайта MORENO PARFUM:', ''];
+        lines.push(`Имя: ${author || '—'}`);
+        lines.push(`Оценка: ${state.reviewRating}/5 (${stars})`);
+        if (prod) {
+          lines.push(`Аромат: ${prod.brand} — ${prod.name} [id: ${prod.id}]`);
+        } else {
+          lines.push('Аромат: Общий отзыв о магазине');
+        }
+        if (vol) lines.push(`Объём: ${vol}`);
+        lines.push('', `Отзыв: ${text || '—'}`);
+        lines.push('', '(Если хотите прикрепить фото флакона — отправьте его следующим сообщением)');
+        return lines.join('
+');
+      }
+
+      function updateReviewPreview() {
+        const el = document.getElementById('rv-preview');
+        if (el) el.textContent = buildReviewMessageText();
+      }
+
+      function renderReviewModal(preselectedProductId = '') {
+        state.reviewRating = 5;
+        state.reviewProductId = preselectedProductId || '';
+        const box = document.getElementById('review-modal-content');
+        if (!box) return;
+
+        const sortedProducts = PRODUCTS.slice().sort((a, b) =>
+          `${a.brand} ${a.name}`.localeCompare(`${b.brand} ${b.name}`)
+        );
+
+        box.innerHTML = `
+          <h2 style="font-family: var(--font-serif); font-size: 1.9rem; color: var(--accent); margin-bottom: 6px; line-height: 1.15;">Оставить отзыв</h2>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">Отзыв отправится модератору <strong>@${REVIEWS_TELEGRAM_USER}</strong> и после проверки появится на сайте.</p>
+
+          <div class="form-group">
+            <label class="form-label">Ваша оценка *</label>
+            <div class="star-picker" id="rv-stars">
+              ${[1, 2, 3, 4, 5].map(n => `
+                <button type="button" class="star-pick-btn ${n <= state.reviewRating ? 'active' : ''}" data-rv-star="${n}" aria-label="Оценка ${n}">★</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="checkout-row-2">
+            <div class="form-group">
+              <label class="form-label" for="rv-name">Ваше имя *</label>
+              <input class="form-input" id="rv-name" type="text" maxlength="60" placeholder="Анна" />
+              <span class="form-error-msg" id="rv-name-err"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="rv-volume">Объём / формат</label>
+              <input class="form-input" id="rv-volume" type="text" maxlength="40" placeholder="10 мл, 50 мл или тестер" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rv-product">Аромат</label>
+            <select class="form-input" id="rv-product">
+              <option value="">Общий отзыв о бутике</option>
+              ${sortedProducts.map(p => `
+                <option value="${escapeHTML(p.id)}" ${p.id === state.reviewProductId ? 'selected' : ''}>${escapeHTML(p.brand)} — ${escapeHTML(p.name)}</option>
+              `).join('')}
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rv-text">Ваш отзыв *</label>
+            <textarea class="form-input" id="rv-text" rows="3" maxlength="800" placeholder="Поделитесь впечатлением об аромате, стойкости и доставке..."></textarea>
+            <span class="form-error-msg" id="rv-text-err"></span>
+          </div>
+
+          <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Предпросмотр сообщения для @${REVIEWS_TELEGRAM_USER}:</div>
+          <div class="order-preview" id="rv-preview"></div>
+
+          <div class="checkout-actions">
+            <button type="button" class="btn-secondary" data-rv-copy style="min-height: 48px;">Скопировать текст</button>
+            <button type="button" class="btn-primary" data-rv-send style="min-height: 48px;">Отправить в @${REVIEWS_TELEGRAM_USER} →</button>
+          </div>
+        `;
+        updateReviewPreview();
+      }
+
+      function openLightbox(src, caption) {
+        const img = document.getElementById('lightbox-img');
+        const cap = document.getElementById('lightbox-caption');
+        if (!img) return;
+        img.src = src;
+        if (cap) cap.textContent = caption || '';
+        openOverlay('lightbox-modal');
+      }
+
       function updateProductModalInfo() {
         const p = getProductById(state.modalProductId);
         if (!p) return;
@@ -1792,6 +2037,41 @@
             <button type="button" class="btn-primary" data-modal-add style="width: 100%; min-height: 48px;">Добавить в корзину</button>
             <button type="button" class="btn-secondary" data-modal-oneclick style="width: 100%; min-height: 46px;">Купить в 1 клик (@dopyst1mm)</button>
           </div>
+          ${(() => {
+            const prodReviews = getReviewsForProduct(p.id);
+            if (!prodReviews.length) {
+              return `
+                <div class="modal-reviews-section" style="padding-top: 14px; margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">Уже пробовали этот аромат?</span>
+                  <button type="button" class="modal-review-add-link" data-open-review="${escapeHTML(p.id)}">Оставить отзыв →</button>
+                </div>
+              `;
+            }
+            return `
+              <div class="modal-reviews-section">
+                <div class="modal-reviews-head">
+                  <span class="modal-reviews-title">Отзывы об аромате (${prodReviews.length})</span>
+                  <button type="button" class="modal-review-add-link" data-open-review="${escapeHTML(p.id)}">+ Оставить отзыв</button>
+                </div>
+                <div class="modal-review-list">
+                  ${prodReviews.slice(0, 4).map(r => `
+                    <div class="modal-review-item">
+                      <div class="modal-review-top">
+                        <strong>${escapeHTML(r.author || 'Покупатель')}${r.volume ? ` · ${escapeHTML(r.volume)}` : ''}</strong>
+                        ${renderStarsHTML(r.rating)}
+                      </div>
+                      <p class="review-text" style="font-size: 0.82rem;">${escapeHTML(r.text)}</p>
+                      ${r.photo ? `
+                        <button type="button" class="review-photo-btn" style="width: 60px; height: 60px;" data-lightbox-src="${escapeHTML(r.photo)}" data-lightbox-cap="${escapeHTML(`${r.author || 'Покупатель'} — ${p.brand} ${p.name}`)}">
+                          <img src="${escapeHTML(r.photo)}" alt="Фото отзыва" loading="lazy" decoding="async" />
+                        </button>
+                      ` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          })()}
         `;
       }
 
@@ -1917,7 +2197,7 @@
       }
 
       function isAnyOverlayOpen() {
-        return ['cart-drawer', 'fav-drawer', 'product-modal', 'checkout-modal', 'search-overlay']
+        return ['cart-drawer', 'fav-drawer', 'product-modal', 'checkout-modal', 'review-modal', 'lightbox-modal', 'search-overlay']
           .some(id => document.getElementById(id)?.classList.contains('open'));
       }
 
@@ -1964,7 +2244,7 @@
 
       function closeAllOverlays(restoreScroll = true, targetTab = '') {
         backdrop.classList.remove('open');
-        ['cart-drawer', 'fav-drawer', 'product-modal', 'checkout-modal', 'search-overlay'].forEach(id => {
+        ['cart-drawer', 'fav-drawer', 'product-modal', 'checkout-modal', 'review-modal', 'lightbox-modal', 'search-overlay'].forEach(id => {
           const el = document.getElementById(id);
           if (!el) return;
           el.classList.remove('open');
@@ -2501,7 +2781,9 @@
           document.getElementById('fav-drawer'),
           document.getElementById('search-overlay'),
           document.querySelector('#product-modal .modal-dialog'),
-          document.querySelector('#checkout-modal .modal-dialog')
+          document.querySelector('#checkout-modal .modal-dialog'),
+          document.querySelector('#review-modal .modal-dialog'),
+          document.querySelector('#lightbox-modal .modal-dialog')
         ].filter(Boolean);
 
         sheetTargets.forEach(sheet => {
@@ -2743,6 +3025,7 @@
             state.quizStep = 0;
             state.quizAnswers = [];
             renderSommelier();
+        renderReviews();
             return;
           }
 
@@ -2781,6 +3064,67 @@
             return;
           }
 
+          const openReviewBtn = target.closest('[data-open-review]');
+          if (openReviewBtn) {
+            renderReviewModal(openReviewBtn.dataset.openReview || '');
+            openOverlay('review-modal');
+            return;
+          }
+
+          const starBtn = target.closest('[data-rv-star]');
+          if (starBtn) {
+            state.reviewRating = Math.min(5, Math.max(1, Number(starBtn.dataset.rvStar) || 5));
+            document.querySelectorAll('[data-rv-star]').forEach(b => {
+              b.classList.toggle('active', Number(b.dataset.rvStar) <= state.reviewRating);
+            });
+            updateReviewPreview();
+            return;
+          }
+
+          if (target.closest('[data-rv-copy]')) {
+            copyText(buildReviewMessageText()).then(ok => {
+              showToast(ok ? 'Текст отзыва скопирован в буфер' : 'Не удалось скопировать — выделите текст вручную');
+            });
+            return;
+          }
+
+          if (target.closest('[data-rv-send]')) {
+            const nameEl = document.getElementById('rv-name');
+            const textEl = document.getElementById('rv-text');
+            const nameVal = sanitizeInput(nameEl?.value, 60);
+            const textVal = sanitizeInput(textEl?.value, 800);
+            let valid = true;
+
+            if (nameVal.length < 2) {
+              nameEl?.classList.add('input-error');
+              document.getElementById('rv-name-err').textContent = 'Введите имя (минимум 2 символа)';
+              valid = false;
+            }
+            if (textVal.length < 5) {
+              textEl?.classList.add('input-error');
+              document.getElementById('rv-text-err').textContent = 'Напишите пару слов об аромате или сервисе';
+              valid = false;
+            }
+            if (!valid) {
+              showToast('Проверьте имя и текст отзыва');
+              return;
+            }
+            openTelegram(buildReviewMessageText(), `Отзыв скопирован — открываем @${REVIEWS_TELEGRAM_USER}`, REVIEWS_TELEGRAM_USER);
+            return;
+          }
+
+          if (target.closest('[data-reviews-more]')) {
+            state.reviewsVisible += REVIEWS_PAGE_SIZE;
+            renderReviews();
+            return;
+          }
+
+          const lbBtn = target.closest('[data-lightbox-src]');
+          if (lbBtn) {
+            openLightbox(lbBtn.dataset.lightboxSrc, lbBtn.dataset.lightboxCap || '');
+            return;
+          }
+
           const faqBtn = target.closest('[data-faq]');
           if (faqBtn) {
             faqBtn.closest('.faq-item').classList.toggle('open');
@@ -2792,6 +3136,11 @@
           if (e.target.id === 'sort-select') {
             state.sort = e.target.value;
             renderCatalog();
+            return;
+          }
+
+          if (e.target.id === 'rv-product') {
+            updateReviewPreview();
             return;
           }
 
@@ -2831,6 +3180,11 @@
             e.target.classList.remove('input-error');
             const err = document.getElementById(`${e.target.id}-err`);
             if (err) err.textContent = '';
+          } else if (['rv-name', 'rv-volume', 'rv-text'].includes(e.target.id)) {
+            e.target.classList.remove('input-error');
+            const err = document.getElementById(`${e.target.id}-err`);
+            if (err) err.textContent = '';
+            updateReviewPreview();
           }
         });
 
@@ -2919,7 +3273,7 @@
           setActiveView('catalog');
         } else if (initHash === 'brands') {
           setActiveView('catalog', 'brands');
-        } else if (initHash === 'sommelier' || initHash === 'delivery' || initHash === 'contacts') {
+        } else if (initHash === 'sommelier' || initHash === 'reviews' || initHash === 'delivery' || initHash === 'contacts') {
           setActiveView('home', initHash);
         } else if (initHash && getProductById(initHash)) {
           renderProductModal(initHash);
