@@ -1,6 +1,42 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "armani-code-edt",
+    "brand": "GIORGIO ARMANI",
+    "name": "Armani Code EDT",
+    "category": "unisex",
+    "volume": "30 мл",
+    "price": 3400,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/armani-code-edt.webp",
+    "color": "#2D3846",
+    "colorLight": "#616974",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "Умеренный",
+    "mood": [
+      "daily",
+      "evening"
+    ],
+    "description": "Оригинальный аромат Armani Code EDT. Проверка батч-кода перед отправкой.",
+    "notes": {
+      "top": "Уточняйте у консьержа",
+      "heart": "Оригинальная композиция",
+      "base": "Стойкий шлейф"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "30 мл",
+        "price": 3400
+      }
+    ]
+  },
+  {
     "id": "man-eau-fraîche-edt",
     "brand": "VERSACE",
     "name": "Man Eau Fraîche EDT",
