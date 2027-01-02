@@ -1,6 +1,104 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "h24-edt",
+    "brand": "HERMÈS",
+    "name": "H24 EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 6800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/h24-edt.webp",
+    "color": "#D0CFB2",
+    "colorLight": "#DBDBC5",
+    "concentration": "Eau de Toilette",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный, свежий",
+    "mood": [
+      "fresh",
+      "daily",
+      "bold"
+    ],
+    "description": "Первый ароматический и современный мужской парфюм от Hermès, созданный парфюмером Кристин Нажель. Сочетает в себе ноты шалфея, высокотехнологичного нарцисса и металлического розового дерева.",
+    "notes": {
+      "top": "Шалфей",
+      "heart": "Нарцисс",
+      "base": "Розовое дерево"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1500
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 3300
+      },
+      {
+        "label": "50 мл",
+        "price": 4400
+      },
+      {
+        "label": "100 мл",
+        "price": 6800
+      }
+    ]
+  },
+  {
+    "id": "grand-soir-edp",
+    "brand": "MAISON FRANCIS KURKDJIAN",
+    "name": "Grand Soir EDP",
+    "category": "unisex",
+    "volume": "70 мл",
+    "price": 21200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/grand-soir-edp.webp",
+    "color": "#CA8D4D",
+    "colorLight": "#D7A979",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "Шлейфовый, интенсивный",
+    "mood": [
+      "evening",
+      "amber",
+      "cozy"
+    ],
+    "description": "Роскошный восточно-амбровый аромат, созданный для вечерних выходов и прохладной погоды. Он окутывает теплом ванили, бензоина и лабданума.",
+    "notes": {
+      "top": "Испанский лабданум",
+      "heart": "Бензоин из Сиама, сиамский бензоин",
+      "base": "Бобы тонка, ваниль, амбра"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 6000
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 7800
+      },
+      {
+        "label": "70 мл",
+        "price": 21200
+      }
+    ]
+  },
+  {
     "id": "pure-musc-for-her-edp",
     "brand": "NARCISO RODRIGUEZ",
     "name": "Pure Musc For Her EDP",
