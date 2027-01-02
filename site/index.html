@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102142000" />
+  <link rel="stylesheet" href="styles.css?v=20270102144500" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -409,8 +409,8 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20270102142000"></script>
-  <script src="reviews.js?v=20270102142000"></script>
+  <script src="products.js?v=20270102144500"></script>
+  <script src="reviews.js?v=20270102144500"></script>
 
   <script>
     (() => {
@@ -669,7 +669,7 @@
         ? window.MORENO_PRODUCTS
         : DEFAULT_PRODUCTS;
 
-      const REVIEWS = Array.isArray(window.MORENO_REVIEWS)
+      let REVIEWS = Array.isArray(window.MORENO_REVIEWS)
         ? window.MORENO_REVIEWS.filter(r => r && typeof r === 'object' && String(r.text || '').trim())
         : [];
 
@@ -827,7 +827,9 @@
         quizAnswers: [],
         reviewsVisible: REVIEWS_PAGE_SIZE,
         reviewRating: 5,
-        reviewProductId: ''
+        reviewProductId: '',
+        reviewPhotoDataUrl: '',
+        reviewSubmitting: false
       };
 
       let svgUidCounter = 0;
@@ -1893,36 +1895,89 @@
         `;
       }
 
-      function buildReviewMessageText() {
-        const author = sanitizeInput(document.getElementById('rv-name')?.value, 60);
-        const prodId = document.getElementById('rv-product')?.value || '';
-        const vol = sanitizeInput(document.getElementById('rv-volume')?.value, 40);
-        const text = sanitizeInput(document.getElementById('rv-text')?.value, 800);
-        const prod = prodId ? getProductById(prodId) : null;
-        const stars = '★'.repeat(state.reviewRating) + '☆'.repeat(5 - state.reviewRating);
-
-        const lines = ['⭐ Новый отзыв для сайта MORENO PARFUM:', ''];
-        lines.push(`Имя: ${author || '—'}`);
-        lines.push(`Оценка: ${state.reviewRating}/5 (${stars})`);
-        if (prod) {
-          lines.push(`Аромат: ${prod.brand} — ${prod.name} [id: ${prod.id}]`);
-        } else {
-          lines.push('Аромат: Общий отзыв о магазине');
+      async function fetchReviewsFromApi() {
+        try {
+          const res = await fetch('/api/reviews', { cache: 'no-store' });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.reviews)) return;
+          const staticList = Array.isArray(window.MORENO_REVIEWS) ? window.MORENO_REVIEWS : [];
+          const seen = new Set();
+          const merged = [];
+          [...data.reviews, ...staticList].forEach(r => {
+            if (!r || typeof r !== 'object' || !String(r.text || '').trim()) return;
+            const key = r.id || `${r.author}|${r.date}|${r.text.slice(0, 30)}`;
+            if (seen.has(key)) return;
+            seen.add(key);
+            merged.push(r);
+          });
+          REVIEWS = merged;
+          renderReviews();
+        fetchReviewsFromApi();
+          if (state.modalProductId && document.getElementById('product-modal')?.classList.contains('open')) {
+            updateProductModalInfo();
+          }
+        } catch (err) {
+          /* fallback to local REVIEWS */
         }
-        if (vol) lines.push(`Объём: ${vol}`);
-        lines.push('', `Отзыв: ${text || '—'}`);
-        lines.push('', '(Если хотите прикрепить фото флакона — отправьте его следующим сообщением)');
-        return lines.join('\n');
       }
 
-      function updateReviewPreview() {
-        const el = document.getElementById('rv-preview');
-        if (el) el.textContent = buildReviewMessageText();
+      function compressReviewPhoto(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !/^image\//i.test(file.type)) {
+            reject(new Error('Выберите изображение (JPG, PNG или WebP).'));
+            return;
+          }
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Не удалось прочитать файл.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Некорректное изображение.'));
+            img.onload = () => {
+              const maxSide = 900;
+              const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+              const cw = Math.max(1, Math.round(img.width * scale));
+              const ch = Math.max(1, Math.round(img.height * scale));
+              const canvas = document.createElement('canvas');
+              canvas.width = cw;
+              canvas.height = ch;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, cw, ch);
+              let out = canvas.toDataURL('image/webp', 0.8);
+              if (!out.startsWith('data:image/webp')) {
+                out = canvas.toDataURL('image/jpeg', 0.82);
+              }
+              if (out.length > 760000) {
+                out = canvas.toDataURL('image/jpeg', 0.68);
+              }
+              resolve(out);
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function renderReviewPhotoPreview() {
+        const wrap = document.getElementById('rv-photo-preview');
+        if (!wrap) return;
+        if (!state.reviewPhotoDataUrl) {
+          wrap.innerHTML = '';
+          return;
+        }
+        wrap.innerHTML = `
+          <div class="rv-photo-preview-wrap">
+            <img src="${state.reviewPhotoDataUrl}" class="rv-photo-thumb" alt="Превью" />
+            <button type="button" class="btn-secondary" data-rv-remove-photo style="padding: 6px 11px; font-size: 0.74rem;">Убрать</button>
+          </div>
+        `;
       }
 
       function renderReviewModal(preselectedProductId = '') {
         state.reviewRating = 5;
         state.reviewProductId = preselectedProductId || '';
+        state.reviewPhotoDataUrl = '';
+        state.reviewSubmitting = false;
         const box = document.getElementById('review-modal-content');
         if (!box) return;
 
@@ -1932,7 +1987,9 @@
 
         box.innerHTML = `
           <h2 style="font-family: var(--font-serif); font-size: 1.9rem; color: var(--accent); margin-bottom: 6px; line-height: 1.15;">Оставить отзыв</h2>
-          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">Отзыв отправится модератору <strong>@${REVIEWS_TELEGRAM_USER}</strong> и после проверки появится на сайте.</p>
+          <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 18px;">Напишите отзыв прямо здесь — после быстрой модерации он появится на сайте.</p>
+
+          <input type="text" id="rv-hp" class="rv-hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="form-group">
             <label class="form-label">Ваша оценка *</label>
@@ -1971,15 +2028,97 @@
             <span class="form-error-msg" id="rv-text-err"></span>
           </div>
 
-          <div style="font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px;">Предпросмотр сообщения для @${REVIEWS_TELEGRAM_USER}:</div>
-          <div class="order-preview" id="rv-preview"></div>
-
-          <div class="checkout-actions">
-            <button type="button" class="btn-secondary" data-rv-copy style="min-height: 48px;">Скопировать текст</button>
-            <button type="button" class="btn-primary" data-rv-send style="min-height: 48px;">Отправить в @${REVIEWS_TELEGRAM_USER} →</button>
+          <div class="form-group">
+            <label class="form-label">Фото флакона (необязательно)</label>
+            <div class="rv-upload-row">
+              <label class="rv-file-label" for="rv-photo">
+                <span>📷 Прикрепить фото</span>
+              </label>
+              <input type="file" id="rv-photo" accept="image/*" style="display: none;" />
+              <div id="rv-photo-preview"></div>
+            </div>
+            <span class="form-error-msg" id="rv-photo-err"></span>
           </div>
+
+          <button type="button" class="btn-primary" id="rv-submit-btn" data-rv-send style="width: 100%; min-height: 48px;">Отправить отзыв на модерацию</button>
         `;
-        updateReviewPreview();
+      }
+
+      async function submitSiteReview() {
+        if (state.reviewSubmitting) return;
+        const nameEl = document.getElementById('rv-name');
+        const textEl = document.getElementById('rv-text');
+        const submitBtn = document.getElementById('rv-submit-btn');
+        const author = sanitizeInput(nameEl?.value, 60);
+        const text = sanitizeInput(textEl?.value, 800);
+        const volume = sanitizeInput(document.getElementById('rv-volume')?.value, 40);
+        const prodId = document.getElementById('rv-product')?.value || '';
+        const hpVal = document.getElementById('rv-hp')?.value || '';
+        const prod = prodId ? getProductById(prodId) : null;
+        let valid = true;
+
+        if (author.length < 2) {
+          nameEl?.classList.add('input-error');
+          document.getElementById('rv-name-err').textContent = 'Введите имя (минимум 2 символа)';
+          valid = false;
+        }
+        if (text.length < 5) {
+          textEl?.classList.add('input-error');
+          document.getElementById('rv-text-err').textContent = 'Напишите пару слов об аромате или сервисе';
+          valid = false;
+        }
+        if (!valid) {
+          showToast('Проверьте имя и текст отзыва');
+          return;
+        }
+
+        state.reviewSubmitting = true;
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Отправляем...';
+        }
+
+        try {
+          const res = await fetch('/api/reviews', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              author,
+              rating: state.reviewRating,
+              productId: prod ? prod.id : '',
+              productName: prod ? `${prod.brand} — ${prod.name}` : '',
+              volume,
+              text,
+              photoDataUrl: state.reviewPhotoDataUrl || '',
+              website: hpVal
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || 'Не удалось отправить отзыв. Попробуйте чуть позже.');
+          }
+
+          const box = document.getElementById('review-modal-content');
+          if (box) {
+            box.innerHTML = `
+              <div class="rv-success-box">
+                <div class="rv-success-icon">✓</div>
+                <h2 style="font-family: var(--font-serif); font-size: 1.9rem; color: var(--accent); margin-bottom: 8px;">Спасибо за отзыв!</h2>
+                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 22px;">Ваш отзыв отправлен на проверку модератору и сразу после одобрения появится на сайте.</p>
+                <button type="button" class="btn-primary" data-close-overlay style="min-height: 46px; padding: 10px 28px;">Готово</button>
+              </div>
+            `;
+          }
+          showToast('Отзыв отправлен на модерацию');
+        } catch (err) {
+          showToast(err.message || 'Ошибка отправки отзыва');
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить отзыв на модерацию';
+          }
+        } finally {
+          state.reviewSubmitting = false;
+        }
       }
 
       function openLightbox(src, caption) {
@@ -3075,39 +3214,19 @@
             document.querySelectorAll('[data-rv-star]').forEach(b => {
               b.classList.toggle('active', Number(b.dataset.rvStar) <= state.reviewRating);
             });
-            updateReviewPreview();
             return;
           }
 
-          if (target.closest('[data-rv-copy]')) {
-            copyText(buildReviewMessageText()).then(ok => {
-              showToast(ok ? 'Текст отзыва скопирован в буфер' : 'Не удалось скопировать — выделите текст вручную');
-            });
+          if (target.closest('[data-rv-remove-photo]')) {
+            state.reviewPhotoDataUrl = '';
+            const inp = document.getElementById('rv-photo');
+            if (inp) inp.value = '';
+            renderReviewPhotoPreview();
             return;
           }
 
           if (target.closest('[data-rv-send]')) {
-            const nameEl = document.getElementById('rv-name');
-            const textEl = document.getElementById('rv-text');
-            const nameVal = sanitizeInput(nameEl?.value, 60);
-            const textVal = sanitizeInput(textEl?.value, 800);
-            let valid = true;
-
-            if (nameVal.length < 2) {
-              nameEl?.classList.add('input-error');
-              document.getElementById('rv-name-err').textContent = 'Введите имя (минимум 2 символа)';
-              valid = false;
-            }
-            if (textVal.length < 5) {
-              textEl?.classList.add('input-error');
-              document.getElementById('rv-text-err').textContent = 'Напишите пару слов об аромате или сервисе';
-              valid = false;
-            }
-            if (!valid) {
-              showToast('Проверьте имя и текст отзыва');
-              return;
-            }
-            openTelegram(buildReviewMessageText(), `Отзыв скопирован — открываем @${REVIEWS_TELEGRAM_USER}`, REVIEWS_TELEGRAM_USER);
+            submitSiteReview();
             return;
           }
 
@@ -3137,8 +3256,26 @@
             return;
           }
 
-          if (e.target.id === 'rv-product') {
-            updateReviewPreview();
+          if (e.target.id === 'rv-photo') {
+            const file = e.target.files && e.target.files[0];
+            const errEl = document.getElementById('rv-photo-err');
+            if (errEl) errEl.textContent = '';
+            if (!file) {
+              state.reviewPhotoDataUrl = '';
+              renderReviewPhotoPreview();
+              return;
+            }
+            compressReviewPhoto(file)
+              .then(dataUrl => {
+                state.reviewPhotoDataUrl = dataUrl;
+                renderReviewPhotoPreview();
+              })
+              .catch(err => {
+                state.reviewPhotoDataUrl = '';
+                e.target.value = '';
+                if (errEl) errEl.textContent = err.message || 'Ошибка загрузки фото';
+                renderReviewPhotoPreview();
+              });
             return;
           }
 
@@ -3182,7 +3319,6 @@
             e.target.classList.remove('input-error');
             const err = document.getElementById(`${e.target.id}-err`);
             if (err) err.textContent = '';
-            updateReviewPreview();
           }
         });
 
