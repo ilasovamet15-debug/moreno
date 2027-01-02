@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "roses-musk-edp",
+    "brand": "MONTALE",
+    "name": "Roses Musk EDP",
+    "category": "women",
+    "volume": "50 мл",
+    "price": 5800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/roses-musk-edp.webp",
+    "color": "#BC7079",
+    "colorLight": "#CC939A",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–12 часов",
+    "sillage": "умеренный и шлейфовый",
+    "mood": [
+      "romantic",
+      "floral",
+      "daily"
+    ],
+    "description": "Легендарный и узнаваемый аромат, построенный на гармоничном созвучии болгарской розы, чувственного мускуса и драгоценной амбры. Создает элегантный и притягательный шлейф, который держится на коже весь день.",
+    "notes": {
+      "top": "роза",
+      "heart": "жасмин",
+      "base": "мускус, амбра"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1100
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 2600
+      },
+      {
+        "label": "20 мл",
+        "price": 2200
+      },
+      {
+        "label": "50 мл",
+        "price": 5800
+      }
+    ]
+  },
+  {
     "id": "twilly-d-hermès-edp",
     "brand": "HERMÈS",
     "name": "Twilly d'Hermès EDP",
