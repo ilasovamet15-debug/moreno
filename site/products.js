@@ -1,6 +1,84 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "green-irish-tweed-edp",
+    "brand": "CREED",
+    "name": "Green Irish Tweed EDP",
+    "category": "men",
+    "volume": "10 мл",
+    "price": 2600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/green-irish-tweed-edp.webp",
+    "color": "#373737",
+    "colorLight": "#696969",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "Умеренный шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "woody"
+    ],
+    "description": "Легендарный классический аромат, сочетающий свежесть зеленых нот и благородство древесных аккордов. Воплощает элегантность и спортивный стиль загородного отдыха.",
+    "notes": {
+      "top": "Ирис, лимонная вербена",
+      "heart": "Листья фиалки",
+      "base": "Серая амбра, сандаловое дерево"
+    },
+    "variants": [
+      {
+        "label": "5 мл (отливант)",
+        "price": 1400
+      },
+      {
+        "label": "10 мл (отливант)",
+        "price": 2600
+      }
+    ]
+  },
+  {
+    "id": "love-don-t-be-shy-edp",
+    "brand": "KILIAN",
+    "name": "Love, Don't Be Shy EDP",
+    "category": "women",
+    "volume": "100 мл",
+    "price": 30200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/love-don-t-be-shy-edp.webp",
+    "color": "#CCAF8C",
+    "colorLight": "#D8C3A8",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "cozy",
+      "evening"
+    ],
+    "description": "Соблазнительный и сладкий аромат, сочетающий нежность цвеска апельсина с гурманскими нотами маршмеллоу и ванили. Искушающая композиция для тех, кто ищет чувственное и запоминающееся звучание.",
+    "notes": {
+      "top": "нероли, бергамот, розовый перец, кориандр",
+      "heart": "апельсиновый цвет, жимолость, жасмин, ирис, роза",
+      "base": "маршмеллоу, ваниль, карамель, сахар, мускус, цибетин, лабданум"
+    },
+    "variants": [
+      {
+        "label": "30 мл (отливант)",
+        "price": 12900
+      },
+      {
+        "label": "50 мл",
+        "price": 21400
+      },
+      {
+        "label": "100 мл",
+        "price": 30200
+      }
+    ]
+  },
+  {
     "id": "black-orchid-edp",
     "brand": "TOM FORD",
     "name": "Black Orchid EDP",
