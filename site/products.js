@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "un-jardin-sur-le-nil-edt",
+    "brand": "HERMÈS",
+    "name": "Un Jardin sur le Nil EDT",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 8000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/un-jardin-sur-le-nil-edt.webp",
+    "color": "#B4D4BE",
+    "colorLight": "#C6DECE",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный, свежий",
+    "mood": [
+      "fresh",
+      "daily",
+      "romantic"
+    ],
+    "description": "Легкий и бодрящий ароматический сад, вдохновленный зелеными берегами Нила. Сочетает в себе сочные цитрусовые ноты, водную свежесть и древесные аккорды.",
+    "notes": {
+      "top": "Зеленый манго, грейпфрут, томат и морковь",
+      "heart": "Лотос, камыш, апельсин, пион и гиацинт",
+      "base": "Мускус, ирис, лабданум, корица и ладан"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1300
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 1800
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 2700
+      },
+      {
+        "label": "30 мл",
+        "price": 4000
+      },
+      {
+        "label": "50 мл",
+        "price": 5400
+      },
+      {
+        "label": "100 мл",
+        "price": 8000
+      }
+    ]
+  },
+  {
     "id": "herod-edp",
     "brand": "PARFUMS DE MARLY",
     "name": "Herod EDP",
