@@ -1,6 +1,43 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "millésime-impérial-edp",
+    "brand": "CREED",
+    "name": "Millésime Impérial EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 23200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/millésime-impérial-edp.webp",
+    "color": "#D4B883",
+    "colorLight": "#DEC9A2",
+    "concentration": "Eau de Parfum",
+    "longevity": "6–8 часов",
+    "sillage": "умеренный свежий шлейф",
+    "mood": [
+      "fresh",
+      "daily",
+      "amber"
+    ],
+    "description": "Изысканный цитрусово-морской аромат, вдохновленный средиземноморскими цитрусовыми садами и роскошными дворцами. Сочетает в себе прохладные морские ноты, фруктовые акценты и теплые древесно-амбровые оттенки.",
+    "notes": {
+      "top": "Морские ноты, Бергамот, Зеленый мандарин",
+      "heart": "Ирис, Лимон, Мандарин",
+      "base": "Мускус, Морской аккорд, Сандал, Кедр"
+    },
+    "variants": [
+      {
+        "label": "50 мл",
+        "price": 19600
+      },
+      {
+        "label": "100 мл",
+        "price": 23200
+      }
+    ]
+  },
+  {
     "id": "armani-code-edt",
     "brand": "GIORGIO ARMANI",
     "name": "Armani Code EDT",
