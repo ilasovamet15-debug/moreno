@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102160252" />
+  <link rel="stylesheet" href="styles.css?v=20270102131000" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -51,11 +51,12 @@
 
       <div class="header-nav-wrap" id="header-nav-wrap">
         <nav class="header-nav" aria-label="Основная навигация">
-          <a href="#catalog" class="nav-link">Каталог</a>
-          <a href="#brands" class="nav-link">Бренды</a>
-          <a href="#delivery" class="nav-link">Доставка и оплата</a>
-          <a href="#contacts" class="nav-link">Контакты</a>
-          <a href="#sommelier" class="nav-sommelier-btn">Сомелье</a>
+          <a href="#home" class="nav-link active" data-nav-view="home">Главная</a>
+          <a href="#catalog" class="nav-link" data-nav-view="catalog">Каталог <span class="nav-count-badge" id="nav-catalog-count"></span></a>
+          <a href="#brands" class="nav-link" data-nav-view="catalog" data-scroll-to="brands">Бренды</a>
+          <a href="#delivery" class="nav-link" data-nav-view="home" data-scroll-to="delivery">Доставка и оплата</a>
+          <a href="#contacts" class="nav-link" data-nav-view="home" data-scroll-to="contacts">Контакты</a>
+          <a href="#sommelier" class="nav-sommelier-btn" data-nav-view="home" data-scroll-to="sommelier">Сомелье</a>
         </nav>
       </div>
     </div>
@@ -63,71 +64,55 @@
 
   <!-- MAIN CONTENT -->
   <main>
-    <section class="catalog-section" id="catalog">
-      <div class="container">
-        <div class="hero-header">
-          <div class="hero-eyebrow">Нишевая и люксовая парфюмерия</div>
-          <div class="hero-tagline-wrap">
-            <span class="hero-line"></span>
-            <h1 class="hero-tagline">Оригинал, который чувствуется</h1>
-            <span class="hero-line right"></span>
-          </div>
-          <div class="hero-highlights" aria-label="Преимущества бутика">
-            <span>100% оригинал</span>
-            <span>Проверка батч-кода</span>
-            <span>Отливанты от 10 мл</span>
-            <span>Доставка СДЭК по РФ</span>
-          </div>
-        </div>
-
-        <div class="catalog-controls">
-          <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Категории ароматов">
-            <button type="button" class="filter-pill active" data-category="all">Все</button>
-            <button type="button" class="filter-pill" data-category="women">Женщинам</button>
-            <button type="button" class="filter-pill" data-category="men">Мужчинам</button>
-            <button type="button" class="filter-pill" data-category="unisex">Унисекс</button>
-            <button type="button" class="filter-pill" data-category="decants">Отливанты</button>
-            <button type="button" class="filter-pill" data-category="testers">Тестеры</button>
-            <button type="button" class="filter-pill" data-category="sets">Наборы</button>
+    <!-- HOME VIEW -->
+    <div id="view-home" class="view-panel">
+      <section class="home-hero-section" id="home">
+        <div class="container">
+          <div class="hero-header home-hero-compact">
+            <div class="hero-eyebrow">Нишевая и люксовая парфюмерия</div>
+            <div class="hero-tagline-wrap">
+              <span class="hero-line"></span>
+              <h1 class="hero-tagline">Оригинал, который чувствуется</h1>
+              <span class="hero-line right"></span>
+            </div>
+            <div class="hero-highlights" aria-label="Преимущества бутика">
+              <span>100% оригинал</span>
+              <span>Проверка батч-кода</span>
+              <span>Отливанты от 10 мл</span>
+              <span>Доставка СДЭК по РФ</span>
+            </div>
           </div>
 
-          <div class="sort-wrap">
-            <span class="catalog-count" id="catalog-count"></span>
-            <select id="sort-select" class="sort-select" aria-label="Сортировка">
-              <option value="popular">По популярности</option>
-              <option value="price-asc">Сначала дешевле</option>
-              <option value="price-desc">Сначала дороже</option>
-              <option value="name">По алфавиту</option>
-            </select>
+          <div id="sommelier">
+            <div class="sommelier-box sommelier-card-featured" id="sommelier-box"></div>
           </div>
         </div>
+      </section>
 
-        <div class="brand-chip-wrap" id="brand-filter-indicator"></div>
-        <div class="product-grid" id="product-grid"></div>
-      </div>
-    </section>
+      <section class="weekly-section" id="weekly-showcase">
+        <div class="container">
+          <div class="weekly-head">
+            <div class="section-eyebrow">Еженедельная витрина</div>
+            <h2 class="section-title">Ароматы недели</h2>
+            <div class="weekly-meta-row">
+              <span class="weekly-date-pill" id="weekly-date-badge">Обновляется каждый понедельник</span>
+              <span class="weekly-group-sub">5 женских · 5 мужских · 3 особых аромата</span>
+            </div>
+          </div>
 
-    <section class="page-section" id="brands">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Парфюмерные дома</div>
-          <h2 class="section-title">Коллекция брендов</h2>
-          <p class="section-desc">Нажмите на любой парфюмерный дом, чтобы отфильтровать его композиции в каталоге.</p>
+          <div id="weekly-showcase-body"></div>
+
+          <div class="catalog-cta-banner">
+            <div>
+              <h3 class="catalog-cta-title">Хотите посмотреть весь ассортимент?</h3>
+              <p class="catalog-cta-sub" id="catalog-cta-sub">Полная коллекция оригинальной парфюмерии, отливанты, тестеры и фильтры по брендам.</p>
+            </div>
+            <button type="button" class="catalog-cta-btn" data-nav-view="catalog">
+              Открыть полный каталог →
+            </button>
+          </div>
         </div>
-        <div class="brands-grid" id="brands-grid"></div>
-      </div>
-    </section>
-
-    <section class="page-section" id="sommelier">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-eyebrow">Персональный подбор</div>
-          <h2 class="section-title">Парфюмерный Сомелье</h2>
-          <p class="section-desc">Ответьте на 3 вопроса — мы подберём идеальную композицию под ваше настроение и сезон.</p>
-        </div>
-        <div class="sommelier-box" id="sommelier-box"></div>
-      </div>
-    </section>
+      </section>
 
     <section class="page-section" id="delivery">
       <div class="container">
@@ -229,6 +214,61 @@
         </div>
       </div>
     </section>
+    </div>
+
+    <!-- CATALOG VIEW -->
+    <div id="view-catalog" class="view-panel" hidden>
+      <section class="catalog-section" id="catalog">
+        <div class="container">
+          <div class="catalog-tab-header">
+            <div>
+              <div class="section-eyebrow">Полный ассортимент</div>
+              <h1 class="catalog-tab-title">Каталог ароматов</h1>
+            </div>
+            <div class="catalog-tab-actions">
+              <button type="button" class="btn-secondary" data-nav-view="home">← На главную</button>
+              <button type="button" class="btn-primary" data-nav-view="home" data-scroll-to="sommelier">Подобрать с Сомелье</button>
+            </div>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="filter-pills" id="filter-pills" role="tablist" aria-label="Категории ароматов">
+              <button type="button" class="filter-pill active" data-category="all">Все</button>
+              <button type="button" class="filter-pill" data-category="women">Женщинам</button>
+              <button type="button" class="filter-pill" data-category="men">Мужчинам</button>
+              <button type="button" class="filter-pill" data-category="unisex">Унисекс</button>
+              <button type="button" class="filter-pill" data-category="decants">Отливанты</button>
+              <button type="button" class="filter-pill" data-category="testers">Тестеры</button>
+              <button type="button" class="filter-pill" data-category="sets">Наборы</button>
+            </div>
+
+            <div class="sort-wrap">
+              <span class="catalog-count" id="catalog-count"></span>
+              <select id="sort-select" class="sort-select" aria-label="Сортировка">
+                <option value="popular">По популярности</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+                <option value="name">По алфавиту</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="brand-chip-wrap" id="brand-filter-indicator"></div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="page-section" id="brands">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-eyebrow">Парфюмерные дома</div>
+            <h2 class="section-title">Коллекция брендов</h2>
+            <p class="section-desc">Нажмите на любой парфюмерный дом, чтобы отфильтровать его композиции в каталоге.</p>
+          </div>
+          <div class="brands-grid" id="brands-grid"></div>
+        </div>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -239,9 +279,10 @@
           <div class="footer-sub">Оригинал, который чувствуется • © 2026</div>
         </div>
         <div class="footer-links">
-          <a href="#catalog" class="nav-link">Каталог</a>
-          <a href="#brands" class="nav-link">Бренды</a>
-          <a href="#delivery" class="nav-link">Доставка</a>
+          <a href="#home" class="nav-link" data-nav-view="home">Главная</a>
+          <a href="#catalog" class="nav-link" data-nav-view="catalog">Каталог</a>
+          <a href="#brands" class="nav-link" data-nav-view="catalog" data-scroll-to="brands">Бренды</a>
+          <a href="#delivery" class="nav-link" data-nav-view="home" data-scroll-to="delivery">Доставка</a>
           <a href="https://t.me/dopyst1mm" target="_blank" rel="noopener noreferrer" class="nav-link">@dopyst1mm</a>
         </div>
       </div>
@@ -312,13 +353,13 @@
   </a>
 
   <nav class="mobile-tab-bar" id="mobile-tab-bar" aria-label="Мобильная навигация">
-    <button type="button" class="tab-bar-btn active" data-tab="catalog">
+    <button type="button" class="tab-bar-btn active" data-tab="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+      <span>Главная</span>
+    </button>
+    <button type="button" class="tab-bar-btn" data-tab="catalog">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg>
       <span>Каталог</span>
-    </button>
-    <button type="button" class="tab-bar-btn" data-tab="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"></circle><line x1="20" y1="20" x2="16.4" y2="16.4"></line></svg>
-      <span>Поиск</span>
     </button>
     <button type="button" class="tab-bar-btn" data-tab="sommelier">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"></path></svg>
@@ -338,7 +379,7 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20270102160252"></script>
+  <script src="products.js?v=20270102131000"></script>
 
   <script>
     (() => {
@@ -653,27 +694,78 @@
 
       const SOMMELIER_STEPS = [
         {
+          id: 'gender',
+          label: 'Для кого',
+          question: 'Для кого подбираем аромат?',
+          options: [
+            { key: 'women', title: 'Женский', sub: 'Нежные, цветочные и чувственные композиции' },
+            { key: 'men', title: 'Мужской', sub: 'Свежие, древесные и статусные акценты' },
+            { key: 'unisex', title: 'Унисекс', sub: 'Современная ниша вне строгих рамок' },
+            { key: 'any', title: 'Не имеет значения', sub: 'Главное — само звучание и характер' }
+          ]
+        },
+        {
+          id: 'mood',
+          label: 'Настроение',
           question: 'Какое настроение вы ищете в аромате?',
           options: [
-            { key: 'fresh', title: 'Свежесть и чистота', sub: 'Ирис, нероли, зелёный инжир' },
-            { key: 'romantic', title: 'Нежность и романтика', sub: 'Бархатная роза, пион, мускус' },
-            { key: 'evening', title: 'Глубина и статус', sub: 'Кедр, амбра, уд и пряности' }
+            { key: 'fresh', title: 'Свежесть и чистота', sub: 'Воздух, лёгкость и эффект белой рубашки' },
+            { key: 'romantic', title: 'Нежность и романтика', sub: 'Бархатные лепестки, мягкий мускус, шёлк' },
+            { key: 'cozy', title: 'Уют и тепло', sub: 'Обволакивающая ваниль, мягкие специи' },
+            { key: 'evening', title: 'Глубина и статус', sub: 'Харизма, магнетизм, выразительный след' }
           ]
         },
         {
+          id: 'family',
+          label: 'Семейство нот',
           question: 'Какое семейство нот вам ближе?',
           options: [
-            { key: 'floral', title: 'Цветочные и пудровые', sub: 'Мягкий шлейф и элегантность' },
-            { key: 'woody', title: 'Древесные и зелёные', sub: 'Кедр, ветивер, лист инжира' },
-            { key: 'amber', title: 'Амбровые и тёплые', sub: 'Ваниль, смолы, бобы тонка' }
+            { key: 'floral', title: 'Цветочные и фруктовые', sub: 'Роза, пион, жасмин, ирис, спелый персик' },
+            { key: 'woody', title: 'Древесные и пряные', sub: 'Кедр, сандал, ветивер, кардамон, кожа' },
+            { key: 'amber', title: 'Амбровые и гурманские', sub: 'Амбра, ваниль, бобы тонка, смолы, уд' },
+            { key: 'citrus', title: 'Цитрусовые и зелёные', sub: 'Бергамот, грейпфрут, нероли, морской бриз' }
           ]
         },
         {
-          question: 'Для какого повода выбираете парфюм?',
+          id: 'season',
+          label: 'Сезон',
+          question: 'На какой сезон выбираете парфюм?',
           options: [
-            { key: 'daily', title: 'На каждый день', sub: 'Комфортный и универсальный' },
-            { key: 'cozy', title: 'Для уюта и прохлады', sub: 'Согревающий, обволакивающий' },
-            { key: 'bold', title: 'На вечер и выход', sub: 'Запоминающийся, яркий шлейф' }
+            { key: 'warm', title: 'Весна и лето', sub: 'Лёгкие, искрящиеся и освежающие ноты' },
+            { key: 'cold', title: 'Осень и зима', sub: 'Тёплые, плотные и согревающие аккорды' },
+            { key: 'all', title: 'Круглый год', sub: 'Универсальное звучание в любую погоду' }
+          ]
+        },
+        {
+          id: 'sillage',
+          label: 'Шлейф',
+          question: 'Какая интенсивность шлейфа вам комфортна?',
+          options: [
+            { key: 'soft', title: 'Близко к коже', sub: 'Деликатный, тонкий и интимный аромат' },
+            { key: 'moderate', title: 'Умеренный шлейф', sub: 'Заметный, гармоничный и ненавязчивый' },
+            { key: 'strong', title: 'Яркий и длинный', sub: 'Максимальная стойкость и внимание окружающих' }
+          ]
+        },
+        {
+          id: 'occasion',
+          label: 'Повод',
+          question: 'Для какого повода ищете композицию?',
+          options: [
+            { key: 'daily', title: 'На каждый день', sub: 'Уместен в офисе, на прогулке и встречах' },
+            { key: 'date', title: 'На свидание', sub: 'Чувственный и притягательный акцент' },
+            { key: 'bold', title: 'На вечер и выход', sub: 'Запоминающийся, торжественный образ' },
+            { key: 'gift', title: 'В подарок', sub: 'Узнаваемая классика или подарочный набор' }
+          ]
+        },
+        {
+          id: 'format',
+          label: 'Формат',
+          question: 'Какой формат вам интересен?',
+          options: [
+            { key: 'decant', title: 'Отливант от 10 мл', sub: 'Познакомиться с ароматом и носить с собой' },
+            { key: 'fullsize', title: 'Полноразмерный флакон', sub: 'Основной аромат в вашу коллекцию' },
+            { key: 'tester', title: 'Тестер', sub: 'Оригинальный флакон по выгодной цене' },
+            { key: 'any', title: 'Посмотреть все варианты', sub: 'Выберу объём уже в карточке аромата' }
           ]
         }
       ];
@@ -682,6 +774,7 @@
          2. STATE & HELPERS
          ---------------------------------------------------------------------- */
       const state = {
+        view: 'home',
         category: 'all',
         sort: 'popular',
         activeBrand: '',
@@ -691,6 +784,7 @@
         modalVariantIdx: 0,
         checkoutMode: 'cart',
         oneClickItem: null,
+        quizStarted: false,
         quizStep: 0,
         quizAnswers: []
       };
@@ -1137,19 +1231,344 @@
         `).join('');
       }
 
+      function getWeeklySeedInfo() {
+        const now = new Date();
+        // Московское время (UTC+3), обновление каждый понедельник в 00:00 МСК
+        const msk = new Date(now.getTime() + 3 * 3600 * 1000);
+        const day = msk.getUTCDay() || 7;
+        const monday = new Date(Date.UTC(msk.getUTCFullYear(), msk.getUTCMonth(), msk.getUTCDate() - (day - 1)));
+        const sunday = new Date(monday.getTime() + 6 * 86400 * 1000);
+
+        const thursday = new Date(monday.getTime() + 3 * 86400 * 1000);
+        const yearStart = new Date(Date.UTC(thursday.getUTCFullYear(), 0, 1));
+        const weekNum = Math.ceil((((thursday - yearStart) / 86400000) + 1) / 7);
+        const seedKey = `${thursday.getUTCFullYear()}-W${String(weekNum).padStart(2, '0')}`;
+
+        const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+        const fmt = d => `${d.getUTCDate()} ${months[d.getUTCMonth()]}`;
+        return { seedKey, weekNum, rangeLabel: `${fmt(monday)} — ${fmt(sunday)}` };
+      }
+
+      function weeklyHash(seedKey, salt, id) {
+        const str = `${seedKey}|${salt}|${id}`;
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function pickWeeklyProducts() {
+        const info = getWeeklySeedInfo();
+        const inStock = PRODUCTS.filter(p => p && p.stock !== 'out');
+        const source = inStock.length >= 13 ? inStock : PRODUCTS.filter(Boolean);
+        const used = new Set();
+
+        const pickFrom = (candidates, count, salt) => {
+          const sorted = candidates
+            .filter(p => !used.has(p.id))
+            .slice()
+            .sort((a, b) => weeklyHash(info.seedKey, salt, a.id) - weeklyHash(info.seedKey, salt, b.id));
+          const chosen = sorted.slice(0, count);
+          chosen.forEach(p => used.add(p.id));
+          return chosen;
+        };
+
+        const women = pickFrom(source.filter(p => p.category === 'women'), 5, 'women');
+        if (women.length < 5) {
+          women.push(...pickFrom(source.filter(p => p.category === 'unisex'), 5 - women.length, 'women-pad'));
+        }
+
+        const men = pickFrom(source.filter(p => p.category === 'men'), 5, 'men');
+        if (men.length < 5) {
+          men.push(...pickFrom(source.filter(p => p.category === 'unisex'), 5 - men.length, 'men-pad'));
+        }
+
+        const specialPreferred = source.filter(p => p.category === 'unisex' || p.category === 'sets');
+        const special = pickFrom(specialPreferred, 3, 'special');
+        if (special.length < 3) {
+          special.push(...pickFrom(source, 3 - special.length, 'special-pad'));
+        }
+
+        return { info, women, men, special };
+      }
+
+      function renderWeeklyCard(p) {
+        const variantsList = getProductVariants(p);
+        const primary = variantsList.find(v => v.price === Number(p.price)) || variantsList[variantsList.length - 1];
+        const minPrice = variantsList.length ? Math.min(...variantsList.map(v => v.price)) : primary.price;
+        const showFrom = variantsList.length > 1 && minPrice < primary.price;
+        const stockClass = p.stock === 'out' ? 'out' : (p.stock === 'low' ? 'low' : 'ok');
+        const badge = shortConcentration(p.concentration);
+
+        return `
+          <article class="weekly-card">
+            <div class="weekly-card-visual" data-open-product="${escapeHTML(p.id)}">
+              ${badge ? `<span class="card-conc-badge">${escapeHTML(badge)}</span>` : ''}
+              ${renderProductVisual(p, 94)}
+            </div>
+            <div class="weekly-card-brand">${escapeHTML(p.brand)}</div>
+            <h4 class="weekly-card-title" data-open-product="${escapeHTML(p.id)}">${escapeHTML(p.name)}</h4>
+            <div class="weekly-card-meta">
+              <span>${escapeHTML(p.volume || primary.label)}</span>
+              <span class="card-stock ${stockClass}"><span class="stock-dot"></span>${escapeHTML(p.stock === 'low' ? 'Мало' : (p.stock === 'out' ? 'Нет' : 'В наличии'))}</span>
+            </div>
+            <div class="weekly-card-footer">
+              <div class="card-price-wrap">
+                <div class="weekly-card-price">${formatPrice(primary.price)}</div>
+                ${showFrom ? `<span class="card-price-from">от ${formatPrice(minPrice)}</span>` : ''}
+              </div>
+              <button type="button" class="btn-primary weekly-card-btn" data-add-cart="${escapeHTML(p.id)}">В корзину</button>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderWeeklySpecialCard(p, idx) {
+        const variantsList = getProductVariants(p);
+        const primary = variantsList.find(v => v.price === Number(p.price)) || variantsList[variantsList.length - 1];
+        const minPrice = variantsList.length ? Math.min(...variantsList.map(v => v.price)) : primary.price;
+        const showFrom = variantsList.length > 1 && minPrice < primary.price;
+        const tags = ['Выбор недели', 'Особый акцент', 'Редкое звучание'];
+        const catLabel = getCategoryLabel(p.category) || tags[idx % tags.length];
+
+        return `
+          <article class="weekly-special-card">
+            <div class="weekly-special-visual" data-open-product="${escapeHTML(p.id)}">
+              ${renderProductVisual(p, 76)}
+            </div>
+            <div style="min-width: 0;">
+              <span class="weekly-special-tag">${escapeHTML(catLabel)}</span>
+              <div class="weekly-card-brand">${escapeHTML(p.brand)}</div>
+              <h4 class="weekly-card-title" data-open-product="${escapeHTML(p.id)}" style="margin-bottom: 4px;">${escapeHTML(p.name)}</h4>
+              <div style="font-size: 0.74rem; color: var(--text-secondary);">${escapeHTML(p.volume || primary.label)}</div>
+              <div class="weekly-special-bottom">
+                <div class="card-price-wrap">
+                  <div class="weekly-card-price">${formatPrice(primary.price)}</div>
+                  ${showFrom ? `<span class="card-price-from">от ${formatPrice(minPrice)}</span>` : ''}
+                </div>
+                <button type="button" class="btn-primary weekly-card-btn" data-add-cart="${escapeHTML(p.id)}">В корзину</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderWeeklyShowcase() {
+        const body = document.getElementById('weekly-showcase-body');
+        if (!body) return;
+        const { info, women, men, special } = pickWeeklyProducts();
+
+        const dateBadge = document.getElementById('weekly-date-badge');
+        if (dateBadge) {
+          dateBadge.textContent = `Неделя #${info.weekNum} • ${info.rangeLabel} • Обновление в понедельник`;
+        }
+
+        const totalCount = PRODUCTS.length;
+        const navBadge = document.getElementById('nav-catalog-count');
+        if (navBadge) navBadge.textContent = String(totalCount);
+
+        const ctaSub = document.getElementById('catalog-cta-sub');
+        if (ctaSub) {
+          ctaSub.textContent = `В каталоге ${totalCount} ${pluralRu(totalCount, 'оригинальный аромат', 'оригинальных аромата', 'оригинальных ароматов')}, отливанты от 10 мл, тестеры и коллекция брендов.`;
+        }
+
+        body.innerHTML = `
+          ${women.length ? `
+            <div class="weekly-group">
+              <div class="weekly-group-head">
+                <div class="weekly-group-title-wrap">
+                  <span class="weekly-group-dot"></span>
+                  <h3 class="weekly-group-title">Женские ароматы</h3>
+                  <span class="weekly-group-sub">${women.length} избранных на эту неделю</span>
+                </div>
+                <button type="button" class="weekly-group-link" data-open-catalog-cat="women">Все женские →</button>
+              </div>
+              <div class="weekly-grid-5">${women.map(renderWeeklyCard).join('')}</div>
+            </div>
+          ` : ''}
+
+          ${men.length ? `
+            <div class="weekly-group">
+              <div class="weekly-group-head">
+                <div class="weekly-group-title-wrap">
+                  <span class="weekly-group-dot"></span>
+                  <h3 class="weekly-group-title">Мужские ароматы</h3>
+                  <span class="weekly-group-sub">${men.length} избранных на эту неделю</span>
+                </div>
+                <button type="button" class="weekly-group-link" data-open-catalog-cat="men">Все мужские →</button>
+              </div>
+              <div class="weekly-grid-5">${men.map(renderWeeklyCard).join('')}</div>
+            </div>
+          ` : ''}
+
+          ${special.length ? `
+            <div class="weekly-group" style="margin-bottom: 24px;">
+              <div class="weekly-group-head">
+                <div class="weekly-group-title-wrap">
+                  <span class="weekly-group-dot"></span>
+                  <h3 class="weekly-group-title">Особая подборка</h3>
+                  <span class="weekly-group-sub">${special.length} разных аромата недели</span>
+                </div>
+                <button type="button" class="weekly-group-link" data-open-catalog-cat="all">Весь каталог →</button>
+              </div>
+              <div class="weekly-grid-3">${special.map((p, i) => renderWeeklySpecialCard(p, i)).join('')}</div>
+            </div>
+          ` : ''}
+        `;
+      }
+
+      function setActiveView(viewName, scrollTargetId = '') {
+        const targetView = viewName === 'catalog' ? 'catalog' : 'home';
+        state.view = targetView;
+
+        const homeEl = document.getElementById('view-home');
+        const catalogEl = document.getElementById('view-catalog');
+        if (homeEl) homeEl.hidden = targetView !== 'home';
+        if (catalogEl) catalogEl.hidden = targetView !== 'catalog';
+
+        document.querySelectorAll('.header-nav .nav-link[data-nav-view]').forEach(link => {
+          const isMainTabLink = !link.dataset.scrollTo;
+          link.classList.toggle('active', isMainTabLink && link.dataset.navView === targetView);
+        });
+
+        setActiveMobileTab(scrollTargetId === 'sommelier' ? 'sommelier' : targetView);
+
+        if (targetView === 'catalog') {
+          renderCatalog();
+        }
+
+        if (scrollTargetId) {
+          requestAnimationFrame(() => {
+            const target = document.getElementById(scrollTargetId);
+            if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function scoreProductForSommelier(p, answersMap) {
+        let score = 0;
+        const moods = Array.isArray(p.mood) ? p.mood : [];
+        const notesText = `${p.notes?.top || ''} ${p.notes?.heart || ''} ${p.notes?.base || ''} ${p.description || ''}`.toLowerCase();
+        const sillageText = `${p.sillage || ''} ${p.concentration || ''}`.toLowerCase();
+
+        // 1. Gender
+        const g = answersMap.gender;
+        if (g === 'any') score += 16;
+        else if (p.category === g) score += 28;
+        else if (p.category === 'unisex') score += 16;
+
+        // 2. Mood
+        const m = answersMap.mood;
+        if (m && moods.includes(m)) score += 18;
+        else if (m === 'cozy' && /ваниль|амбр|бобы тонка|сандал|кашемир|кориц|табак/.test(notesText)) score += 13;
+        else if (m === 'fresh' && /цитрус|бергамот|морск|свеж|мята|нероли|чай|инжир|грейпфрут/.test(notesText)) score += 13;
+        else if (m === 'romantic' && /роз|пион|жасмин|персик|мускус|малин|личи|ирис/.test(notesText)) score += 13;
+        else if (m === 'evening' && /уд|кож|шафран|ладан|пачули|амбр|табак|ром|коньяк/.test(notesText)) score += 13;
+
+        // 3. Family
+        const fam = answersMap.family;
+        if (fam === 'floral') {
+          if (moods.includes('floral')) score += 14;
+          if (/роз|пион|жасмин|ирис|персик|фрези|магноли|цветоч|фиалк|груш|личи|тубероз/.test(notesText)) score += 10;
+        } else if (fam === 'woody') {
+          if (moods.includes('woody')) score += 14;
+          if (/кедр|сандал|ветивер|древес|пачули|уд|кож|можжевел|кардамон|перец/.test(notesText)) score += 10;
+        } else if (fam === 'amber') {
+          if (moods.includes('amber')) score += 14;
+          if (/амбр|ваниль|бобы тонка|бензоин|лабданум|смол|карамел|пралин|мед|коньяк/.test(notesText)) score += 10;
+        } else if (fam === 'citrus') {
+          if (moods.includes('fresh')) score += 14;
+          if (/бергамот|цитрус|лимон|мандарин|грейпфрут|нероли|апельсин|морск|зелен|инжир/.test(notesText)) score += 10;
+        }
+
+        // 4. Season
+        const sea = answersMap.season;
+        if (sea === 'all') score += 8;
+        else if (sea === 'warm' && (moods.includes('fresh') || moods.includes('floral') || /цитрус|бергамот|нероли|морск|пион|груш|личи/.test(notesText))) score += 10;
+        else if (sea === 'cold' && (moods.includes('cozy') || moods.includes('amber') || moods.includes('evening') || /ваниль|амбр|уд|табак|кожа|специ|кориц/.test(notesText))) score += 10;
+
+        // 5. Sillage
+        const sil = answersMap.sillage;
+        if (sil === 'soft' && /интим|тонк|нежн|воздуш|чист|лёгк|edt|toilette/.test(sillageText)) score += 10;
+        else if (sil === 'moderate' && /умерен|уверен|сбалансир|edp|parfum/.test(sillageText)) score += 10;
+        else if (sil === 'strong' && /сильн|мощн|глубок|интенсив|extrait|ярк|шлейфов/.test(sillageText)) score += 10;
+        else score += 4;
+
+        // 6. Occasion
+        const occ = answersMap.occasion;
+        if (occ === 'daily' && moods.includes('daily')) score += 10;
+        else if (occ === 'date' && (moods.includes('romantic') || moods.includes('evening'))) score += 10;
+        else if (occ === 'bold' && (moods.includes('bold') || moods.includes('evening'))) score += 10;
+        else if (occ === 'gift' && (p.category === 'sets' || moods.includes('daily') || moods.includes('romantic'))) score += 10;
+
+        // 7. Format
+        const fmt = answersMap.format;
+        if (fmt === 'decant' && hasDecantOption(p)) score += 8;
+        else if (fmt === 'tester' && hasTesterOption(p)) score += 8;
+        else if (fmt === 'fullsize' && getProductVariants(p).some(v => !isDecantVariant(v) && !isTesterVariant(v))) score += 6;
+        else if (fmt === 'any') score += 5;
+
+        if (p.stock === 'out') score -= 25;
+        return score;
+      }
+
       function renderSommelier() {
         const box = document.getElementById('sommelier-box');
+        if (!box) return;
+
+        if (!state.quizStarted) {
+          box.innerHTML = `
+            <div class="sommelier-intro">
+              <div>
+                <div class="sommelier-intro-badge">Интерактивный подбор • 7 шагов</div>
+                <h2 class="sommelier-intro-title">Парфюмерный Сомелье —<br /><em>Найдите свой аромат за 7 шагов</em></h2>
+                <p class="sommelier-intro-desc">Ответьте на 7 коротких вопросов о настроении, любимых нотах, сезоне, шлейфе и удобном формате — мы подберём 3 идеальные композиции из каталога MORENO PARFUM.</p>
+                <div class="sommelier-intro-actions">
+                  <button type="button" class="btn-primary" data-quiz-start style="min-height: 46px; padding: 11px 24px;">Пройти тест у Сомелье →</button>
+                  <button type="button" class="btn-secondary" data-nav-view="catalog" style="min-height: 46px; padding: 11px 20px;">Смотреть весь каталог</button>
+                </div>
+              </div>
+              <div class="sommelier-intro-art" aria-hidden="true">
+                <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="152" cy="96" r="72" fill="#582338" fill-opacity="0.06" />
+                  <circle cx="88" cy="116" r="44" fill="#9E6E80" fill-opacity="0.08" />
+                  <rect x="122" y="28" width="44" height="20" rx="4" stroke="#582338" stroke-width="1.6" fill="#FCFBF8" />
+                  <rect x="134" y="48" width="20" height="12" stroke="#582338" stroke-width="1.6" fill="#F5ECEF" />
+                  <rect x="104" y="60" width="80" height="104" rx="14" stroke="#582338" stroke-width="1.8" fill="#FCFBF8" />
+                  <rect x="118" y="84" width="52" height="44" rx="6" stroke="#9E6E80" stroke-width="1.2" fill="#F7EFF2" />
+                  <line x1="128" y1="101" x2="160" y2="101" stroke="#582338" stroke-width="1.5" stroke-linecap="round" />
+                  <line x1="134" y1="112" x2="154" y2="112" stroke="#9E6E80" stroke-width="1.3" stroke-linecap="round" />
+                  <rect x="64" y="76" width="24" height="12" rx="3" stroke="#7B4359" stroke-width="1.5" fill="#FCFBF8" />
+                  <rect x="52" y="88" width="48" height="76" rx="12" stroke="#7B4359" stroke-width="1.6" fill="#FCFBF8" />
+                  <circle cx="76" cy="126" r="11" stroke="#9E6E80" stroke-width="1.2" fill="#F5ECEF" />
+                  <path d="M98 34 L101 41 L108 44 L101 47 L98 54 L95 47 L88 44 L95 41 Z" fill="#582338" fill-opacity="0.45" />
+                  <circle cx="196" cy="54" r="3" fill="#9E6E80" fill-opacity="0.55" />
+                </svg>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
         if (state.quizStep < SOMMELIER_STEPS.length) {
           const step = SOMMELIER_STEPS[state.quizStep];
           const pct = Math.round(((state.quizStep + 1) / SOMMELIER_STEPS.length) * 100);
+          const colsClass = step.options.length === 4 ? 'cols-4' : (step.options.length === 2 ? 'cols-2' : '');
           box.innerHTML = `
-            <div class="quiz-progress">
-              <span>Шаг ${state.quizStep + 1} из ${SOMMELIER_STEPS.length}</span>
-              <span>${pct}%</span>
+            <div class="quiz-header-bar">
+              <button type="button" class="quiz-back-btn" data-quiz-back>← ${state.quizStep === 0 ? 'В начало' : 'Назад'}</button>
+              <div class="quiz-progress" style="margin: 0; gap: 12px;">
+                <span>Шаг ${state.quizStep + 1} из ${SOMMELIER_STEPS.length}</span>
+                <span>${pct}%</span>
+              </div>
             </div>
             <div class="quiz-bar"><div class="quiz-bar-fill" style="width: ${pct}%;"></div></div>
             <h3 class="quiz-question">${escapeHTML(step.question)}</h3>
-            <div class="quiz-options">
+            <div class="quiz-options ${colsClass}">
               ${step.options.map((opt, idx) => `
                 <button type="button" class="quiz-option" data-quiz-answer="${escapeHTML(opt.key)}">
                   <span class="quiz-option-num">0${idx + 1}</span>
@@ -1160,45 +1579,73 @@
             </div>
           `;
         } else {
-          const nonDecants = PRODUCTS.filter(p => p.category !== 'decants');
-          const pool = nonDecants.length ? nonDecants : PRODUCTS;
-          const scored = pool
-            .map(p => ({
-              product: p,
-              score: state.quizAnswers.reduce((s, ans) => s + (Array.isArray(p.mood) && p.mood.includes(ans) ? 1 : 0), 0)
-            }))
-            .sort((a, b) => b.score - a.score)
-            .slice(0, 2)
-            .map(x => x.product);
+          const answersMap = {};
+          const summaryParts = [];
+          SOMMELIER_STEPS.forEach((step, idx) => {
+            const ansKey = state.quizAnswers[idx];
+            answersMap[step.id] = ansKey;
+            const optObj = step.options.find(o => o.key === ansKey);
+            if (optObj) summaryParts.push(`${step.label}: ${optObj.title}`);
+          });
 
-          if (!scored.length) {
+          const pool = PRODUCTS.filter(Boolean);
+          const ranked = pool
+            .map(p => ({ product: p, raw: scoreProductForSommelier(p, answersMap) }))
+            .sort((a, b) => b.raw - a.raw);
+          const top3 = ranked.slice(0, 3);
+          const maxRaw = Math.max(1, top3[0]?.raw || 1);
+
+          if (!top3.length) {
             box.innerHTML = `<p style="text-align: center; color: var(--text-secondary);">Каталог пока пуст. Напишите консьержу @dopyst1mm — поможем подобрать аромат вручную.</p>`;
             return;
           }
 
+          const fmtChoice = answersMap.format;
+          const getPreferredOffer = p => {
+            const vars = getProductVariants(p);
+            if (fmtChoice === 'decant') {
+              const d = vars.find(isDecantVariant);
+              if (d) return d;
+            } else if (fmtChoice === 'tester') {
+              const t = vars.find(isTesterVariant);
+              if (t) return t;
+            }
+            return vars.find(v => v.price === Number(p.price)) || vars[vars.length - 1];
+          };
+
+          const tgPayload = `${top3.map(x => `${x.product.brand} ${x.product.name}`).join(', ')} | ${summaryParts.join('; ')}`;
+
           box.innerHTML = `
             <div style="text-align: center;">
-              <div class="section-eyebrow">Ваш персональный подбор</div>
-              <h3 class="quiz-question" style="margin-bottom: 8px;">Эти ароматы созданы для вас</h3>
+              <div class="section-eyebrow">Ваш персональный подбор по 7 параметрам</div>
+              <h3 class="quiz-question" style="margin-bottom: 6px;">Эти ароматы подойдут вам лучше всего</h3>
+              <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 4px;">${escapeHTML(summaryParts.slice(0, 4).join(' • '))}</p>
             </div>
-            <div class="quiz-results-grid">
-              ${scored.map(p => `
-                <div class="quiz-result-card">
-                  <div class="quiz-thumb">${renderProductVisual(p, 64)}</div>
-                  <div style="flex: 1; min-width: 0;">
-                    <div class="cart-item-brand">${escapeHTML(p.brand)}</div>
-                    <div style="font-family: var(--font-serif); font-size: 1.32rem; font-weight: 600; color: var(--text-primary); line-height: 1.15;">${escapeHTML(p.name)}</div>
-                    <div style="font-size: 0.88rem; font-weight: 700; color: var(--accent); margin: 4px 0 10px; font-variant-numeric: tabular-nums;">${formatPrice(p.price)}</div>
-                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                      <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 0.76rem;" data-open-product="${escapeHTML(p.id)}">Подробнее</button>
-                      <button type="button" class="btn-secondary" style="padding: 7px 14px; font-size: 0.76rem;" data-add-cart="${escapeHTML(p.id)}">В корзину</button>
+            <div class="quiz-results-grid cols-3">
+              ${top3.map((item, idx) => {
+                const p = item.product;
+                const offer = getPreferredOffer(p);
+                const matchPct = Math.min(99, Math.max(76, Math.round(82 + (item.raw / maxRaw) * 16 - idx * 2)));
+                return `
+                  <div class="quiz-result-card">
+                    <div class="quiz-thumb" data-open-product="${escapeHTML(p.id)}" style="cursor: pointer;">${renderProductVisual(p, 64)}</div>
+                    <div style="flex: 1; min-width: 0;">
+                      <span class="quiz-match-pill">${matchPct}% совпадение</span>
+                      <div class="cart-item-brand">${escapeHTML(p.brand)}</div>
+                      <div style="font-family: var(--font-serif); font-size: 1.24rem; font-weight: 600; color: var(--text-primary); line-height: 1.15; cursor: pointer;" data-open-product="${escapeHTML(p.id)}">${escapeHTML(p.name)}</div>
+                      <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 2px;">${escapeHTML(offer.label)}</div>
+                      <div style="font-size: 0.9rem; font-weight: 700; color: var(--accent); margin: 4px 0 10px; font-variant-numeric: tabular-nums;">${formatPrice(offer.price)}</div>
+                      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 0.74rem;" data-open-product="${escapeHTML(p.id)}">Подробнее</button>
+                        <button type="button" class="btn-secondary" style="padding: 6px 12px; font-size: 0.74rem;" data-add-cart="${escapeHTML(p.id)}">В корзину</button>
+                      </div>
                     </div>
                   </div>
-                </div>
-              `).join('')}
+                `;
+              }).join('')}
             </div>
             <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-              <button type="button" class="btn-primary" data-sommelier-tg="${escapeHTML(scored.map(p => p.name).join(', '))}">Обсудить подбор с @dopyst1mm</button>
+              <button type="button" class="btn-primary" data-sommelier-tg="${escapeHTML(tgPayload)}">Обсудить подбор с @dopyst1mm</button>
               <button type="button" class="btn-secondary" data-quiz-reset>Пройти заново</button>
             </div>
           `;
@@ -1219,7 +1666,7 @@
             <div style="text-align: center; padding: 52px 16px; color: var(--text-secondary);">
               <p style="font-family: var(--font-serif); font-size: 1.55rem; color: var(--accent); margin-bottom: 8px;">Корзина пока пуста</p>
               <p style="font-size: 0.88rem; margin-bottom: 20px;">Выберите аромат из каталога или пройдите подбор у Сомелье.</p>
-              <button type="button" class="btn-primary" data-close-overlay>Перейти в каталог</button>
+              <button type="button" class="btn-primary" data-nav-view="catalog" data-close-overlay>Перейти в каталог</button>
             </div>
           `;
           footer.innerHTML = '';
@@ -1543,7 +1990,7 @@
         else if (id === 'cart-drawer') setActiveMobileTab('cart');
       }
 
-      function closeAllOverlays(restoreScroll = true, targetTab = 'catalog') {
+      function closeAllOverlays(restoreScroll = true, targetTab = '') {
         backdrop.classList.remove('open');
         ['cart-drawer', 'fav-drawer', 'product-modal', 'checkout-modal', 'search-overlay'].forEach(id => {
           const el = document.getElementById(id);
@@ -1556,7 +2003,7 @@
         clearMistCanvas();
         if (restoreScroll) {
           unlockBodyScroll();
-          setActiveMobileTab(targetTab);
+          setActiveMobileTab(targetTab || state.view);
         }
       }
 
@@ -2058,16 +2505,15 @@
             if (!btn) return;
             const tab = btn.dataset.tab;
 
-            if (tab === 'catalog') {
+            if (tab === 'home') {
+              closeAllOverlays(true, 'home');
+              setActiveView('home');
+            } else if (tab === 'catalog') {
               closeAllOverlays(true, 'catalog');
-              document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+              setActiveView('catalog');
             } else if (tab === 'sommelier') {
               closeAllOverlays(true, 'sommelier');
-              document.getElementById('sommelier').scrollIntoView({ behavior: 'smooth' });
-            } else if (tab === 'search') {
-              openOverlay('search-overlay');
-              renderSearch(document.getElementById('live-search-input').value);
-              setTimeout(() => document.getElementById('live-search-input').focus(), 200);
+              setActiveView('home', 'sommelier');
             } else if (tab === 'fav') {
               renderFavorites();
               openOverlay('fav-drawer');
@@ -2132,8 +2578,27 @@
         document.addEventListener('click', e => {
           const target = e.target;
 
+          const navViewBtn = target.closest('[data-nav-view]');
+          if (navViewBtn) {
+            e.preventDefault();
+            if (target.closest('[data-close-overlay]')) closeAllOverlays(true, navViewBtn.dataset.navView);
+            document.getElementById('header-nav-wrap')?.classList.remove('mobile-open');
+            setActiveView(navViewBtn.dataset.navView, navViewBtn.dataset.scrollTo || '');
+            return;
+          }
+
           if (target.closest('[data-close-overlay]') || target === backdrop) {
             closeAllOverlays();
+            return;
+          }
+
+          const openCatBtn = target.closest('[data-open-catalog-cat]');
+          if (openCatBtn) {
+            const cat = openCatBtn.dataset.openCatalogCat || 'all';
+            state.activeBrand = '';
+            state.category = cat;
+            document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.category === cat));
+            setActiveView('catalog');
             return;
           }
 
@@ -2150,8 +2615,7 @@
             state.activeBrand = brandCard.dataset.selectBrand;
             state.category = 'all';
             document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.category === 'all'));
-            renderCatalog();
-            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+            setActiveView('catalog', 'catalog');
             return;
           }
 
@@ -2302,15 +2766,36 @@
             return;
           }
 
+          if (target.closest('[data-quiz-start]')) {
+            state.quizStarted = true;
+            state.quizStep = 0;
+            state.quizAnswers = [];
+            renderSommelier();
+            return;
+          }
+
+          if (target.closest('[data-quiz-back]')) {
+            if (state.quizStep <= 0) {
+              state.quizStarted = false;
+              state.quizAnswers = [];
+            } else {
+              state.quizStep -= 1;
+              state.quizAnswers.pop();
+            }
+            renderSommelier();
+            return;
+          }
+
           const quizAns = target.closest('[data-quiz-answer]');
           if (quizAns) {
-            state.quizAnswers.push(quizAns.dataset.quizAnswer);
+            state.quizAnswers[state.quizStep] = quizAns.dataset.quizAnswer;
             state.quizStep += 1;
             renderSommelier();
             return;
           }
 
           if (target.closest('[data-quiz-reset]')) {
+            state.quizStarted = true;
             state.quizStep = 0;
             state.quizAnswers = [];
             renderSommelier();
@@ -2446,6 +2931,7 @@
          ---------------------------------------------------------------------- */
       window.addEventListener('DOMContentLoaded', () => {
         loadState();
+        renderWeeklyShowcase();
         renderCatalog();
         renderBrands();
         renderSommelier();
@@ -2457,7 +2943,16 @@
         initMobileUX();
         initEvents();
         const initHash = decodeURIComponent((location.hash || '').slice(1));
-        if (initHash && getProductById(initHash)) { renderProductModal(initHash); openOverlay('product-modal'); }
+        if (initHash === 'catalog') {
+          setActiveView('catalog');
+        } else if (initHash === 'brands') {
+          setActiveView('catalog', 'brands');
+        } else if (initHash === 'sommelier' || initHash === 'delivery' || initHash === 'contacts') {
+          setActiveView('home', initHash);
+        } else if (initHash && getProductById(initHash)) {
+          renderProductModal(initHash);
+          openOverlay('product-modal');
+        }
       });
     })();
   </script>

@@ -17,9 +17,9 @@
   --accent-soft: rgba(88, 35, 56, 0.08);
   --accent-border: rgba(88, 35, 56, 0.22);
 
-  --gold: #BFA27A;
-  --gold-light: #D8C3A5;
-  --gold-dark: #856840;
+  --gold: #9E6E80;
+  --gold-light: #DFC4CE;
+  --gold-dark: #7B4359;
 
   /* High-contrast warm ink scale (WCAG AA compliant) */
   --text-primary: #23181C;
@@ -1057,7 +1057,7 @@ main {
 
 .quiz-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--gold), var(--accent));
+  background: linear-gradient(90deg, #A35D77, var(--accent));
   transition: width 0.4s var(--ease-lux);
 }
 
@@ -2618,5 +2618,598 @@ main {
     left: 8px;
     padding: 2px 7px;
     font-size: 0.58rem;
+  }
+}
+/* === MORENO UPGRADE: Home / Catalog Views, 7-Step Sommelier & Weekly Showcase === */
+.view-panel[hidden] {
+  display: none !important;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link.active {
+  color: var(--accent);
+}
+
+.nav-link.active::after {
+  transform: scaleX(1);
+}
+
+.nav-count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-link.active .nav-count-badge {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFF;
+}
+
+/* Home Hero & Top Sommelier Section */
+.home-hero-section {
+  padding: 36px 0 42px;
+}
+
+.home-hero-compact {
+  margin-bottom: 28px;
+}
+
+.sommelier-card-featured {
+  max-width: 100%;
+  background: linear-gradient(135deg, #FCFBF8 0%, #F7EFF2 100%);
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 10px 34px rgba(88, 35, 56, 0.08);
+  padding: 38px 42px;
+}
+
+.sommelier-intro {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.sommelier-intro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.sommelier-intro-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.95rem, 3.2vw, 2.7rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.sommelier-intro-title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.sommelier-intro-desc {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 540px;
+  margin-bottom: 22px;
+}
+
+.sommelier-intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sommelier-intro-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.sommelier-intro-art svg {
+  width: 100%;
+  max-width: 230px;
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgba(88, 35, 56, 0.1));
+}
+
+.quiz-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.quiz-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--accent-border);
+  background: rgba(252, 251, 248, 0.8);
+  transition: background-color 0.2s ease;
+}
+
+.quiz-back-btn:hover {
+  background: var(--accent-soft);
+}
+
+.quiz-options.cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.quiz-options.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.quiz-results-grid.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.quiz-match-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.66rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+/* Weekly Showcase ("Ароматы недели") */
+.weekly-section {
+  padding: 20px 0 74px;
+}
+
+.weekly-head {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.weekly-meta-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.weekly-date-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.weekly-group {
+  margin-bottom: 38px;
+}
+
+.weekly-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.weekly-group-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.weekly-group-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  transform: translateY(-1px);
+}
+
+.weekly-group-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.weekly-group-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.weekly-group-link {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: gap 0.2s ease, opacity 0.2s ease;
+}
+
+.weekly-group-link:hover {
+  gap: 8px;
+  opacity: 0.85;
+}
+
+.weekly-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.weekly-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.34s var(--ease-lux), box-shadow 0.34s var(--ease-lux), border-color 0.25s ease;
+}
+
+.weekly-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--accent-border);
+}
+
+.weekly-card-visual {
+  position: relative;
+  height: 174px;
+  background: var(--bg-stage-radial);
+  border: 1px solid rgba(210, 199, 181, 0.45);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.weekly-card-visual .product-photo {
+  padding: 12px 10px 10px;
+}
+
+.weekly-card:hover .product-photo,
+.weekly-card:hover .bottle-wrap {
+  transform: translateY(-4px) scale(1.04);
+}
+
+.weekly-card-brand {
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weekly-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.15;
+  margin-bottom: 8px;
+  cursor: pointer;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.weekly-card-title:hover {
+  color: var(--accent);
+}
+
+.weekly-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.weekly-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.weekly-card-price {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.weekly-card-btn {
+  padding: 7px 12px;
+  font-size: 0.73rem;
+}
+
+/* 3 Special Horizontal Cards */
+.weekly-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.weekly-special-card {
+  background: linear-gradient(145deg, #FCFBF8 0%, #F7EFF2 100%);
+  border: 1px solid var(--accent-border);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.34s var(--ease-lux), box-shadow 0.34s var(--ease-lux), border-color 0.25s ease;
+}
+
+.weekly-special-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: var(--accent);
+}
+
+.weekly-special-visual {
+  width: 104px;
+  height: 128px;
+  background: var(--bg-stage-radial);
+  border: 1px solid rgba(88, 35, 56, 0.12);
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.weekly-special-visual .product-photo {
+  padding: 8px;
+}
+
+.weekly-special-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.weekly-special-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+/* Catalog CTA Banner on Home */
+.catalog-cta-banner {
+  margin-top: 12px;
+  background: linear-gradient(135deg, #582338 0%, #3A1423 100%);
+  color: #FAF8F4;
+  border-radius: var(--radius-modal);
+  padding: 32px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  box-shadow: inset 0 0 0 1px rgba(223, 196, 206, 0.22), 0 18px 42px rgba(54, 18, 32, 0.2);
+}
+
+.catalog-cta-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 500;
+  color: #FAF8F4;
+  line-height: 1.15;
+  margin-bottom: 6px;
+}
+
+.catalog-cta-sub {
+  font-size: 0.88rem;
+  color: rgba(250, 248, 244, 0.86);
+}
+
+.catalog-cta-btn {
+  background: #FAF8F4;
+  color: var(--accent);
+  padding: 13px 26px;
+  border-radius: var(--radius-pill);
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: transform 0.22s var(--ease-lux), box-shadow 0.22s ease, background-color 0.2s ease;
+}
+
+.catalog-cta-btn:hover {
+  background: #FFF;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+}
+
+/* Catalog Tab Top Bar */
+.catalog-tab-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+
+.catalog-tab-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  color: var(--accent);
+  line-height: 1.1;
+  margin-top: 6px;
+}
+
+.catalog-tab-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1180px) {
+  .weekly-grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .weekly-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .quiz-options.cols-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .sommelier-intro {
+    grid-template-columns: 1fr;
+  }
+  .sommelier-intro-art {
+    display: none;
+  }
+  .quiz-results-grid.cols-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .weekly-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sommelier-card-featured {
+    padding: 26px 20px;
+  }
+  .catalog-cta-banner {
+    padding: 26px 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-hero-section {
+    padding: 24px 0 32px;
+  }
+  .weekly-grid-5 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .weekly-card {
+    padding: 10px;
+  }
+  .weekly-card-visual {
+    height: 148px;
+  }
+  .weekly-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .weekly-card-btn {
+    width: 100%;
+    min-height: 38px;
+  }
+  .weekly-special-card {
+    grid-template-columns: 88px minmax(0, 1fr);
+    padding: 12px;
+    gap: 12px;
+  }
+  .weekly-special-visual {
+    width: 88px;
+    height: 108px;
+  }
+  .catalog-cta-btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .quiz-options.cols-4,
+  .quiz-options.cols-2 {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
