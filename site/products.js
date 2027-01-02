@@ -5,8 +5,8 @@ window.MORENO_PRODUCTS = [
     "brand": "CREED",
     "name": "Green Irish Tweed EDP",
     "category": "men",
-    "volume": "10 мл",
-    "price": 2600,
+    "volume": "100 мл",
+    "price": 26000,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/green-irish-tweed-edp.webp",
@@ -34,6 +34,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "10 мл (отливант)",
         "price": 2600
+      },
+      {
+        "label": "100 мл",
+        "price": 26000
       }
     ]
   },
