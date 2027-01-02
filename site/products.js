@@ -5,7 +5,7 @@ window.MORENO_PRODUCTS = [
     "brand": "GIORGIO ARMANI",
     "name": "Armani Code EDT",
     "category": "unisex",
-    "volume": "30 мл (тестер)",
+    "volume": "30 мл",
     "price": 3300,
     "stock": "ok",
     "stockText": "В наличии",
@@ -31,7 +31,7 @@ window.MORENO_PRODUCTS = [
         "price": 2100
       },
       {
-        "label": "30 мл (тестер)",
+        "label": "30 мл (отливант)",
         "price": 3300
       }
     ]
