@@ -54,8 +54,8 @@ window.MORENO_PRODUCTS = [
     "brand": "MAISON FRANCIS KURKDJIAN",
     "name": "Grand Soir EDP",
     "category": "unisex",
-    "volume": "70 мл",
-    "price": 21200,
+    "volume": "200 мл",
+    "price": 46400,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/grand-soir-edp.webp",
@@ -95,6 +95,10 @@ window.MORENO_PRODUCTS = [
       {
         "label": "70 мл",
         "price": 21200
+      },
+      {
+        "label": "200 мл",
+        "price": 46400
       }
     ]
   },
