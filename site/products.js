@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "noir-extreme-edp",
+    "brand": "TOM FORD",
+    "name": "Noir Extreme EDP",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 17800,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/noir-extreme-edp.webp",
+    "color": "#BA995D",
+    "colorLight": "#CBB285",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "amber",
+      "bold"
+    ],
+    "description": "Роскошный восточно-древесный аромат для мужчин, сочетающий ноты амбры, пряностей и гурманских аккордов. Раскрывается глубоким и чувственным звучанием, идеальным для прохладной погоды и особых случаев.",
+    "notes": {
+      "top": "мандарин, нероли, шафран, мускатный орех, кардамон",
+      "heart": "мастиковое дерево, роза, жасмин, цветы апельсина, кульфи",
+      "base": "амбра, сандаловое дерево, ваниль, древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2000
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2900
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3700
+      },
+      {
+        "label": "30 мл",
+        "price": 5400
+      },
+      {
+        "label": "50 мл",
+        "price": 15000
+      },
+      {
+        "label": "100 мл",
+        "price": 17800
+      }
+    ]
+  },
+  {
     "id": "le-gemme-tygar-edp",
     "brand": "BVLGARI",
     "name": "Le Gemme Tygar EDP",
