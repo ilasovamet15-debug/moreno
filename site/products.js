@@ -1,6 +1,42 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "rehab-extrait",
+    "brand": "INITIO PARFUMS PRIVÉS",
+    "name": "Rehab Extrait",
+    "category": "unisex",
+    "volume": "90 мл",
+    "price": 19600,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/rehab-extrait.webp",
+    "color": "#917760",
+    "colorLight": "#AC9987",
+    "concentration": "Extrait de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "cozy",
+      "daily"
+    ],
+    "description": "Изысканный и обволакивающий аромат с гармоничным звучанием древесных и пряных нот. Композиция создана для тех, кто ценит глубину, статус и абсолютный комфорт.",
+    "notes": {
+      "top": "Бергамот, Лаванда",
+      "heart": "Кедр, Ветивер, Пачули",
+      "base": "Мускус, Сандал, Ваниль"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "90 мл",
+        "price": 19600
+      }
+    ]
+  },
+  {
     "id": "h24-edt",
     "brand": "HERMÈS",
     "name": "H24 EDT",
