@@ -2366,7 +2366,7 @@ window.MORENO_PRODUCTS = [
     "name": "N°5 EDP",
     "category": "women",
     "volume": "100 мл",
-    "price": 14800,
+    "price": 15200,
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/n-5-edp.webp",
@@ -2401,7 +2401,7 @@ window.MORENO_PRODUCTS = [
       },
       {
         "label": "100 мл",
-        "price": 14800
+        "price": 15200
       }
     ]
   },
