@@ -1,6 +1,59 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "black-orchid-edp",
+    "brand": "TOM FORD",
+    "name": "Black Orchid EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 14200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/black-orchid-edp.webp",
+    "color": "#B4955C",
+    "colorLight": "#C6AF84",
+    "concentration": "Eau de Parfum",
+    "longevity": "8–10 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "evening",
+      "amber",
+      "bold"
+    ],
+    "description": "Роскошный и чувственный аромат с темными аккордами черной орхидеи, специй и насыщенных нот пачули. Создает глубокий и таинственный образ.",
+    "notes": {
+      "top": "Черный трюфель, бергамот, иланг-иланг, черная смородина",
+      "heart": "Черная орхидея, тубероза, фруктовые ноты, специи",
+      "base": "Пачули, ваниль, ладан, шоколад, сандал, ветивер"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 1700
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 2800
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 3800
+      },
+      {
+        "label": "30 мл",
+        "price": 7000
+      },
+      {
+        "label": "50 мл",
+        "price": 11800
+      },
+      {
+        "label": "100 мл",
+        "price": 14200
+      }
+    ]
+  },
+  {
     "id": "miss-dior-edp",
     "brand": "DIOR",
     "name": "Miss Dior EDP",
