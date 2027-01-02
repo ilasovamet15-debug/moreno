@@ -1,6 +1,47 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "man-eau-fraîche-edt",
+    "brand": "VERSACE",
+    "name": "Man Eau Fraîche EDT",
+    "category": "men",
+    "volume": "100 мл",
+    "price": 6000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/man-eau-fraîche-edt.webp",
+    "color": "#80B5D0",
+    "colorLight": "#9FC7DB",
+    "concentration": "Eau de Toilette",
+    "longevity": "4–6 часов",
+    "sillage": "умеренный, свежий",
+    "mood": [
+      "fresh",
+      "daily",
+      "bold"
+    ],
+    "description": "Элегантный и освежающий древесно-водный аромат для мужчин, создающий ощущение прохлады и свободы. Идеален для теплого времени года и повседневного использования.",
+    "notes": {
+      "top": "лимон, бергамот, карамбола, розовое дерево, кардамон",
+      "heart": "кедр, эстрагон, шалфей, перец",
+      "base": "мускус, древесина сикомора, амбра, шафран, древесные ноты"
+    },
+    "variants": [
+      {
+        "label": "30 мл",
+        "price": 3400
+      },
+      {
+        "label": "50 мл",
+        "price": 4200
+      },
+      {
+        "label": "100 мл",
+        "price": 6000
+      }
+    ]
+  },
+  {
     "id": "rehab-extrait",
     "brand": "INITIO PARFUMS PRIVÉS",
     "name": "Rehab Extrait",
@@ -2329,8 +2370,8 @@ window.MORENO_PRODUCTS = [
     "stock": "ok",
     "stockText": "В наличии",
     "image": "images/n-5-edp.webp",
-    "color": "#DFBB6C",
-    "colorLight": "#E7CC90",
+    "color": "#DCB35A",
+    "colorLight": "#E4C683",
     "concentration": "Eau de Parfum",
     "longevity": "8–12 часов",
     "sillage": "умеренный шлейф",
@@ -2346,6 +2387,14 @@ window.MORENO_PRODUCTS = [
       "base": "сандал, ваниль, дубовый мох, пачули, ветивер"
     },
     "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 4200
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 7500
+      },
       {
         "label": "50 мл",
         "price": 19000
