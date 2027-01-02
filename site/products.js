@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "erba-pura-edp",
+    "brand": "XERJOFF",
+    "name": "Erba Pura EDP",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 14200,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/erba-pura-edp.webp",
+    "color": "#398D91",
+    "colorLight": "#6AA9AC",
+    "concentration": "Eau de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "мощный шлейф",
+    "mood": [
+      "fresh",
+      "bold",
+      "evening"
+    ],
+    "description": "Яркий и сочный фруктово-цитрусовый аромат, переходящий в теплую и чувственную базу. Обладает исключительной стойкостью и узнаваемым шлейфом.",
+    "notes": {
+      "top": "Сицилийский апельсин, Сицилийский лимон, Калабрийский бергамот",
+      "heart": "Средиземноморские фрукты",
+      "base": "Белый мускус, Амбра, Мадагаскарская ваниль"
+    },
+    "variants": [
+      {
+        "label": "15 мл (отливант)",
+        "price": 2800
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4100
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5600
+      },
+      {
+        "label": "50 мл",
+        "price": 9000
+      },
+      {
+        "label": "100 мл",
+        "price": 14200
+      }
+    ]
+  },
+  {
     "id": "un-jardin-sur-le-nil-edt",
     "brand": "HERMÈS",
     "name": "Un Jardin sur le Nil EDT",
