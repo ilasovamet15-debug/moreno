@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20270102141500" />
+  <link rel="stylesheet" href="styles.css?v=20270102142000" />
 </head>
 <body>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
@@ -409,8 +409,8 @@
 
   <div class="toast-container" id="toast-container"></div>
 
-  <script src="products.js?v=20270102141500"></script>
-  <script src="reviews.js?v=20270102141500"></script>
+  <script src="products.js?v=20270102142000"></script>
+  <script src="reviews.js?v=20270102142000"></script>
 
   <script>
     (() => {
@@ -1912,8 +1912,7 @@
         if (vol) lines.push(`Объём: ${vol}`);
         lines.push('', `Отзыв: ${text || '—'}`);
         lines.push('', '(Если хотите прикрепить фото флакона — отправьте его следующим сообщением)');
-        return lines.join('
-');
+        return lines.join('\n');
       }
 
       function updateReviewPreview() {
@@ -3025,7 +3024,6 @@
             state.quizStep = 0;
             state.quizAnswers = [];
             renderSommelier();
-        renderReviews();
             return;
           }
 
@@ -3261,6 +3259,7 @@
         renderCatalog();
         renderBrands();
         renderSommelier();
+        renderReviews();
         renderCart();
         updateBadges();
         initSmartHeader();
