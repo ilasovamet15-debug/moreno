@@ -1,6 +1,55 @@
 // Автоматически обновляется скриптом add_perfume.py
 window.MORENO_PRODUCTS = [
   {
+    "id": "cassiopea-extrait",
+    "brand": "TIZIANA TERENZI",
+    "name": "Cassiopea Extrait",
+    "category": "unisex",
+    "volume": "100 мл",
+    "price": 17000,
+    "stock": "ok",
+    "stockText": "В наличии",
+    "image": "images/cassiopea-extrait.webp",
+    "color": "#C8B18E",
+    "colorLight": "#D5C4AA",
+    "concentration": "Extrait de Parfum",
+    "longevity": "10–12 часов",
+    "sillage": "умеренный шлейф",
+    "mood": [
+      "romantic",
+      "floral",
+      "cozy"
+    ],
+    "description": "Искрящийся и чувственный ароматический букет, вдохновленный созвездием Кассиопеи. Гармонично сочетает тропические фруктовые акценты с нежными цветочными нотами и теплой древесной базой.",
+    "notes": {
+      "top": "маракуйя, лимон, черная смородина, папоротник",
+      "heart": "гвоздика, ландыш, чайная роза",
+      "base": "мускус, бобы тонка, сандал"
+    },
+    "variants": [
+      {
+        "label": "10 мл (отливант)",
+        "price": 2100
+      },
+      {
+        "label": "15 мл (отливант)",
+        "price": 3100
+      },
+      {
+        "label": "20 мл (отливант)",
+        "price": 4400
+      },
+      {
+        "label": "30 мл (отливант)",
+        "price": 5500
+      },
+      {
+        "label": "100 мл",
+        "price": 17000
+      }
+    ]
+  },
+  {
     "id": "green-irish-tweed-edp",
     "brand": "CREED",
     "name": "Green Irish Tweed EDP",
